@@ -174,7 +174,20 @@ return view.extend({
 			var masq_src = uci.get('firewall', section_id, 'masq_src')
 			var masq_dest = uci.get('firewall', section_id, 'masq_dest')
 			if ((!family || family.indexOf('6') == -1) && (masq_src || masq_dest))
-				return _('Limited masquerading enabled');
+				return _('Limited ipv4 masquerading enabled');
+
+			return null;
+		};
+
+		o = s.taboption('general', form.Flag, 'masq6', _('IPv6 Masquerading'),
+			_('Enable network address and port translation IPv6 (NAT6 or NAPT6) for outbound traffic on this zone. This is typically enabled on the <em>wan</em> zone.'));
+		o.editable = true;
+		o.tooltip = function(section_id) {
+			var family = uci.get('firewall', section_id, 'family')
+			var masq_src = uci.get('firewall', section_id, 'masq_src')
+			var masq_dest = uci.get('firewall', section_id, 'masq_dest')
+			if ((!family || family.indexOf('6') >=0) && (masq_src || masq_dest))
+				return _('Limited ipv6 masquerading enabled');
 
 			return null;
 		};
@@ -238,20 +251,6 @@ return view.extend({
 		o.datatype = 'neg(cidr("true"))';
 		o.modalonly = true;
 		o.multiple = true;
-
-		if (fw4) {
-			o = s.taboption('advanced', form.Flag, 'masq6', _('IPv6 Masquerading'),
-				_('Enable network address and port translation IPv6 (NAT6 or NAPT6) for outbound traffic on this zone.'));
-			o.modalonly = true;
-			o.tooltip = function(section_id) {
-				const family = uci.get('firewall', section_id, 'family')
-				const masq_src = uci.get('firewall', section_id, 'masq_src')
-				const masq_dest = uci.get('firewall', section_id, 'masq_dest')
-				if ((!family || family.indexOf('6') >= 0) && (masq_src || masq_dest))
-					return _('Limited masquerading enabled');
-				return null;
-			};
-		}
 
 		o = s.taboption('advanced', form.ListValue, 'family', _('Restrict to address family'));
 		o.value('', _('IPv4 and IPv6'));

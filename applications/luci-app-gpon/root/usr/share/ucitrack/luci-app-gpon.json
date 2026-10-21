@@ -1,0 +1,4 @@
+{
+	"config": "gpon",
+	"init": "lan_link_mode"
+}

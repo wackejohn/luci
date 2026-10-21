@@ -1,0 +1,11 @@
+{
+	"luci-app-gpon": {
+		"description": "Grant access to GPON ONU configuration",
+		"read": {
+			"uci": [ "gpon", "optic", "sfp_eeprom", "network" ]
+		},
+		"write": {
+			"uci": [ "gpon", "optic", "sfp_eeprom", "network" ]
+		}
+	}
+}

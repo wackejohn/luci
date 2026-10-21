@@ -1104,6 +1104,16 @@ return baseclass.extend({
 		o.datatype = 'uinteger';
 		o.depends({ type: 'bridge', multicast_querier: '1' });
 
+		var board_name = (L.env.boardinfo && L.env.boardinfo.board_name) || L.env.board_name || "";
+
+		o = this.replaceOption(s, 'devgeneral', form.ListValue, 'sfp_speed', _('SFP link speed setting'));
+		o.value('10gbase-r', _('Default 10GbE'));
+		o.value('1000base-x', _('Enforce 1GbE'));
+		o.value('2500base-x', _('Enforce 2.5GbE'));
+
+		o.depends('name_simple', '10ge1');
+		o.depends('name_simple', '10ge2');
+
 		o = this.replaceOption(s, 'devgeneral', form.Value, 'mtu', _('MTU'));
 		o.datatype = 'range(576, 9200)';
 		o.validate = function(section_id, value) {

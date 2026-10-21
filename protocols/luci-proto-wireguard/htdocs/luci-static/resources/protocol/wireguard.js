@@ -166,6 +166,25 @@ return network.registerProtocol('wireguard', {
 		o.nocreate = true;
 		o.optional = true;
 
+		o = s.taboption('general', form.Value, 'gateway', _('Gateway'), _('Recommended. Gateway of the WireGuard interface.'));
+		o.datatype = 'ipaddr';
+		o.optional = true;
+        
+		o = s.taboption('general', form.Value, 'ip6gw', _('IPv6 Gateway'), _('Recommended. IPv6 Gateway of the WireGuard interface.'));
+		o.datatype = 'ipaddr';
+		o.optional = true;
+        
+		o = s.taboption('general', form.Value, 'delay', _('Delay Time'), _('Recommended. Delay Up the Wireguard interface.'));
+		o.datatype = 'timess';
+		o.optional = true;
+
+		o = s.taboption('general', form.Value, 'ip6subnet', _('IPv6 Subnet'), _('Recommended. IPv6 Subnet of the WireGuard interface.'));
+		o.datatype = 'ipaddr';
+		o.optional = true;
+
+		o = s.taboption('general', form.Flag, 'nohostroute', _('No Host Routes'), _('Optional. Do not create host routes to peers.'));
+		o.optional = true;
+
 		o = s.taboption('general', form.Button, '_import', _('Import configuration'), _('Imports settings from an existing WireGuard configuration file'));
 		o.inputtitle = _('Load configuration…');
 		o.onclick = function() {
@@ -173,6 +192,13 @@ return network.registerProtocol('wireguard', {
 		};
 
 		// -- advanced --------------------------------------------------------------------
+		o = s.taboption('advanced', form.Flag, 'defaultip6gw', _('Use default IPv6 gateway'), _('Optional. Create default ipv6 route to main routing table.'));
+		o.optional = true;
+
+		o = s.taboption('advanced', form.Value, 'metric6', _('IPv6 Metric'), _('Optional'));
+		o.datatype = 'uinteger';
+		o.placeholder = '0';
+		o.optional = true;
 
 		o = s.taboption('advanced', form.Value, 'mtu', _('MTU'), _('Optional. Maximum Transmission Unit of tunnel interface.'));
 		o.datatype = 'range(0,8940)';
@@ -341,6 +367,8 @@ return network.registerProtocol('wireguard', {
 					s.getOption('private_key').getUIElement(s.section).setValue(keypair.priv);
 					s.getOption('public_key').getUIElement(s.section).setValue(keypair.pub);
 					s.getOption('listen_port').getUIElement(s.section).setValue(config.interface_listenport || '');
+					if (config.interface_transport)
+						s.getOption('transport').getUIElement(s.section).setValue(config.interface_transport.toLowerCase());
 					s.getOption('addresses').getUIElement(s.section).setValue(config.interface_address);
 
 					if (config.interface_dns)
@@ -635,6 +663,17 @@ return network.registerProtocol('wireguard', {
 		o = ss.option(form.Flag, 'route_allowed_ips', _('Route Allowed IPs'), _('Optional. Create routes for Allowed IPs for this peer.'));
 		o.modalonly = true;
 
+		o = ss.option(form.Flag, 'obfuscate', _('Enable Obfuscatate'), _('Optional. Enable Obfuscatate for this peer.'));
+		o.modalonly = true;
+
+		o = ss.option(form.ListValue, 'transport', _('Transport Protocol'), _('Optional. Select the transport protocol for this peer.'));
+		o.modalonly = true;
+		o.value('', _('UDP'));
+		o.value('tcp', _('TCP'));
+
+		o = ss.option(form.Flag, 'update_route', _('Update Peer Route'), _('Optional. Update custom route for this peer.'));
+		o.modalonly = true;
+
 		o = ss.option(form.Value, 'endpoint_host', _('Endpoint Host'), _('Optional. Host of peer. Names are resolved prior to bringing up the interface.'));
 		o.placeholder = 'vpn.example.com';
 		o.datatype = 'host';
@@ -643,18 +682,18 @@ return network.registerProtocol('wireguard', {
 			const port = this.section.cfgvalue(section_id, 'endpoint_port');
 
 			return (host && port)
-				? '%h:%d'.format(host, port)
+				? '%h:%s'.format(host, port)
 				: (host
 					? '%h:*'.format(host)
 					: (port
-						? '*:%d'.format(port)
+						? '*:%s'.format(port)
 						: '*'));
 		};
 
 		o = ss.option(form.Value, 'endpoint_port', _('Endpoint Port'), _('Optional. Port of peer.'));
 		o.modalonly = true;
 		o.placeholder = '51820';
-		o.datatype = 'port';
+		o.datatype = 'portrange';
 
 		o = ss.option(form.Value, 'persistent_keepalive', _('Persistent Keep Alive'), _('Optional. Seconds between keep alive messages. Default is 0 (disabled). Recommended value if this device is behind a NAT is 25.'));
 		o.modalonly = true;
@@ -674,6 +713,7 @@ return network.registerProtocol('wireguard', {
 			const prv = this.section.formvalue(section_id, 'private_key');
 			const psk = this.section.formvalue(section_id, 'preshared_key');
 			const eport = this.section.formvalue(section_id, 'endpoint_port');
+			const trans = this.section.formvalue(section_id, 'transport');
 			const keep = this.section.formvalue(section_id, 'persistent_keepalive');
 
 			// If endpoint is IPv6 we must escape it with []
@@ -686,6 +726,7 @@ return network.registerProtocol('wireguard', {
 				'PrivateKey = ' + prv,
 				eips && eips.length ? 'Address = ' + eips.join(', ') : '# Address not defined',
 				eport ? 'ListenPort = ' + eport : '# ListenPort not defined',
+				trans ? 'Transport = ' + trans : '# Transport not defined',
 				dns && dns.length ? 'DNS = ' + dns.join(', ') : '# DNS not defined',
 				'',
 				'[Peer]',

@@ -57,11 +57,17 @@ function handleInterfaceDetails(iface) {
 }
 
 function handlePeerDetails(peer) {
+	var isObf = (peer.obfuscation === 'enabled' || peer.obfuscation === '1' || peer.obfuscation === true || peer.obfuscated === '1' || peer.obfuscated === true);
+	var obfStatus = isObf ? E('span', { 'style': 'color:#46a546; font-weight:bold' }, _('Enabled')) : E('span', { 'style': 'color:#999' }, _('Disabled'));
+	var transportStatus = (peer.transport === 'tcp') ? E('span', { 'style': 'color:#007bff; font-weight:bold' }, 'TCP') : E('span', { 'style': 'color:#6c757d; font-weight:bold' }, 'UDP');
+
 	ui.showModal(_('Peer Details'), [
 		ui.itemlist(E([]), [
 			_('Description'), peer.name,
 			_('Public Key'), E('code', [ peer.public_key ]),
 			_('Endpoint'), peer.endpoint,
+			_('Transport'), transportStatus,
+			_('Obfuscation'), obfStatus,
 			_('Allowed IPs'), (Array.isArray(peer.allowed_ips) && peer.allowed_ips.length) ? peer.allowed_ips.join(', ') : E('em', _('none')),
 			_('Received Data'), '%1024mB'.format(peer.transfer_rx),
 			_('Transmitted Data'), '%1024mB'.format(peer.transfer_tx),
@@ -81,7 +87,9 @@ function renderPeerTable(instanceName, peers) {
 	var t = new L.ui.Table(
 		[
 			_('Peer'),
+			_('Transport'),
 			_('Endpoint'),
+			_('Obfuscation'),
 			_('Data Received'),
 			_('Data Transmitted'),
 			_('Latest Handshake')
@@ -95,6 +103,13 @@ function renderPeerTable(instanceName, peers) {
 	);
 
 	t.update(peers.map(function(peer) {
+		var isObf = (peer.obfuscation === 'enabled' || peer.obfuscation === '1' || peer.obfuscation === true || peer.obfuscated === '1' || peer.obfuscated === true);
+		var obfLabel = isObf ? E('span', { 'style': 'color:#46a546; font-weight:bold' }, _('Enabled')) : E('span', { 'style': 'color:#999' }, _('Disabled'));
+		var transportBadge = E('span', {
+			'class': 'label',
+			'style': (peer.transport === 'tcp') ? 'background-color: #007bff; color: white;' : 'background-color: #6c757d; color: white;'
+		}, (peer.transport === 'tcp') ? 'TCP' : 'UDP');
+
 		return [
 			[
 				peer.name || '',
@@ -113,7 +128,9 @@ function renderPeerTable(instanceName, peers) {
 					])
 				])
 			],
+			transportBadge,
 			peer.endpoint,
+			obfLabel,
 			[ +peer.transfer_rx, '%1024mB'.format(+peer.transfer_rx) ],
 			[ +peer.transfer_tx, '%1024mB'.format(+peer.transfer_tx) ],
 			[ +peer.latest_handshake, timestampToStr(+peer.latest_handshake) ]

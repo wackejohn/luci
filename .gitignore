@@ -19,3 +19,6 @@ docs/**/*.*
 **eslint.config**
 !eslint.config.mjs
 .DS_Store
+modules/luci-base/src/plural_formula.*
+*.bak
+*_bak*

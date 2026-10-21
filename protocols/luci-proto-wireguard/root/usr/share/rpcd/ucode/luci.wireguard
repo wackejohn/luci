@@ -108,7 +108,9 @@ const methods = {
 							latest_handshake: record[5],
 							transfer_rx: record[6],
 							transfer_tx: record[7],
-							persistent_keepalive: record[8]
+							persistent_keepalive: record[8],
+							obfuscation: record[9],
+							transport: (record[10] && trim(record[10]) == 'tcp') ? 'tcp' : 'udp'
 						};
 
 						if (record[3] != '(none)' && length(record[4]))

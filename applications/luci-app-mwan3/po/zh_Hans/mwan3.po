@@ -831,3 +831,1299 @@ msgstr "不可达（拒绝）"
 
 #~ msgid "Grant UCI access for luci-app-mwan3"
 #~ msgstr "允许 luci-app-mwan3 访问相关资源"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:231
+msgid " members"
+msgstr " 个成员"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:92
+msgid "(all traffic)"
+msgstr "（全部流量）"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:91
+msgid "(none - interface offline)"
+msgstr "（无 - 接口离线）"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:382
+msgid "(none)"
+msgstr "（无）"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:459
+msgid "+ Add interface"
+msgstr "+ 添加接口"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:570
+msgid "+ Add tier"
+msgstr "+ 添加梯队"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:493
+msgid "- New policy -"
+msgstr "- 新建策略 -"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:65
+msgid "1:1 translation pool"
+msgstr "1:1 转换池"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:107
+msgid "A carried ULA segment must lie inside fc00::/7"
+msgstr "承载的 ULA 网段必须位于 fc00::/7 范围内"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:58
+msgid "A set with this name already exists"
+msgstr "已存在同名的集合"
+
+#: htdocs/luci-static/resources/mwan3/components.js:120
+#: htdocs/luci-static/resources/mwan3/components.js:122
+msgid "Absent"
+msgstr "缺失"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:114
+msgid ""
+"Action taken for the traffic of an IPv6 WAN that tracking has declared down. Translate carries that traffic over a surviving WAN, translating its source addresses so they are valid there. Deprecate instead marks the failed WAN's prefix deprecated in router advertisements, so devices prefer a surviving prefix and leave natively with no translation at all."
+msgstr ""
+"当跟踪检测到 IPv6 WAN 离线时执行的操作。“转换 (Translate)”会将该流量通过仍存活的 WAN 发送，并转换其源地址以使其在新链路上有效。“废弃 (Deprecate)”则会在路由器通告（RA）中将失效 WAN 的前缀标记为已废弃，使客户端优先使用可用前缀进行原生通信而无需任何转换。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:18
+msgid "Active"
+msgstr "活跃"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:223
+msgid "Add..."
+msgstr "添加..."
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:93
+msgid "Address"
+msgstr "地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:373
+msgid "Address family"
+msgstr "地址族"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:234
+msgid "All members offline - last resort"
+msgstr "所有成员离线 - 兜底行为"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:196
+msgid ""
+"All three rules must be present when an interface is online, and on IPv4-family interfaces a fourth, the source rule, is expected too. The iif rule handles traffic coming back in from the WAN (return path). The fwmark rule handles traffic going out to the WAN (forward path). The unreachable rule is a safety net that catches packets marked for this interface when the fwmark lookup cannot route them. The source rule handles traffic the router originates from the WAN's own address, keeping its replies on the right WAN. A missing iif rule means return traffic may route incorrectly or be dropped. A missing fwmark rule means policy routing is completely non-functional for that interface. A missing unreachable rule means packets for a down interface may be silently misrouted. A missing source rule means router-originated traffic sourced from the WAN's own address may egress the wrong WAN. An interface shown offline after a soft tracker failure keeps all of these rules; mwan3 steers traffic away from it in the firewall policy. A hard ifdown then removes the iif, fwmark and source rules and flushes its routing table, but the unreachable rule is a service-lifetime backstop and stays until mwan3 is stopped."
+msgstr ""
+"当接口在线时，必须同时存在前三条规则；对于 IPv4 接口，还应存在第四条规则（源地址规则）。iif 规则处理从该 WAN 进入的响应流量（回程路径）；fwmark 规则处理发往该 WAN 的出站流量（去程路径）；unreachable 规则作为安全兜底，在 fwmark 查表无法路由时捕获标记给该接口的数据包；source 规则处理路由器自身以该 WAN 地址为源地址发起的流量，确保回复报文走正确的 WAN 出口。缺少 iif 规则可能导致回程流量错误路由或丢弃；缺少 fwmark 规则会导致该接口的策略路由完全失效；缺少 unreachable 规则可能导致发往离线接口的数据包被错误路由；缺少 source 规则会导致路由器本地流量从错误的 WAN 发出。链路跟踪故障导致的离线会保留这些规则并通过防火墙策略避开该接口；物理 down 事件会清理 iif、fwmark 和 source 规则并清空路由表，但 unreachable 规则作为全局兜底始终保留，直到 mwan3 服务停止。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:116
+msgid ""
+"All traffic assigned to this policy will use the last-resort behaviour."
+msgstr "分配给此策略的所有流量都将使用兜底处理方式。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:316
+msgid "Also matched (shadowed by first rule)"
+msgstr "同时匹配（被第一条规则覆盖）"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:181
+msgid "At least one interface entry is required"
+msgstr "至少需要添加一个接口条目"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:129
+msgid ""
+"Automatically track the next hop peer. Applies only to point to point connections."
+msgstr "自动跟踪下一跳对端网关，仅适用于点对点（P2P）连接。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:72
+msgid ""
+"Base priority for per-interface fwmark lookup ip rules. Must be at least %d above IIF rule base."
+msgstr "接口 fwmark 查表 IP 规则的基准优先级。必须比 IIF 规则基准至少高出 %d。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:94
+msgid ""
+"Base priority for per-interface fwmark unreachable ip rules. Must be at least %d above Fwmark rule base."
+msgstr "接口 fwmark 不可达 IP 规则的基准优先级。必须比 Fwmark 规则基准至少高出 %d。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:52
+msgid ""
+"Base priority for per-interface incoming interface ip rules. Default preserves historical behaviour."
+msgstr "接口入接口（iif）IP 规则的基准优先级。默认值保留原有历史行为。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:146
+msgid "Bypass networks"
+msgstr "绕过网络"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:93
+msgid "Bytes"
+msgstr "字节数"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:232
+msgid ""
+"Cannot create member \"%s\": name already in use with different settings. Rename or remove it first."
+msgstr "无法创建成员 \"%s\"：该名称已被使用且设置不同。请先重命名或删除现有成员。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:37
+msgid ""
+"Cannot delete IP set \"%s\": referenced by rule(s): %s. Remove those rule references first."
+msgstr "无法删除 IP 集合 \"%s\"：已被规则引用：%s。请先解除相关规则的引用。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:98
+msgid ""
+"Carry ULA addressed LAN segments by 1:1 translation as well, which the delegated prefixes never cover. Enter auto to carry every ULA segment the router assigns or has delegated downstream, or a ULA prefix to name one directly, such as a segment behind a downstream router."
+msgstr ""
+"同时通过 1:1 转换承载使用 ULA（唯一本地地址）的 LAN 网段，这些网段不被委托前缀覆盖。输入 auto 可承载路由器分配或向下游委托的每个 ULA 网段；亦可直接输入具体的 ULA 前缀（例如下游路由器后的网段）。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:66
+msgid ""
+"Carry the traffic of the other IPv6 WANs on this interface by 1:1 prefix translation, giving each carried LAN segment its own stable target prefix. Enter auto to carve the targets out of this interface's own delegation, or a prefix routed to this interface to carve out of that instead. Leave blank to carry foreign traffic by masquerade."
+msgstr ""
+"在此接口上通过 1:1 前缀转换承载其它 IPv6 WAN 的流量，为每个承载的 LAN 网段提供稳定的目标前缀。输入 auto 可从此接口自身的委托前缀中自动划分目标；亦可输入路由到此接口的前缀来进行划分。留空则通过伪装（Masquerade / NAT66）承载外部流量。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:167
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:172
+msgid "Collapse"
+msgstr "收起"
+
+#: root/usr/share/luci/menu.d/luci-app-mwan3.json:131
+msgid "Configuration"
+msgstr "配置诊断"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:208
+msgid "Configuration looks consistent. No issues detected."
+msgstr "配置一致性良好，未检测到任何问题。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:441
+msgid "Could not resolve destination hostname"
+msgstr "无法解析目标主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:430
+msgid "Could not resolve source hostname"
+msgstr "无法解析源主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:112
+msgid "Counters"
+msgstr "计数器"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:147
+msgid "Delete failed: "
+msgstr "删除失败："
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:150
+msgid "Delete selected"
+msgstr "删除所选项"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:292
+msgid "Delete unused member definitions"
+msgstr "删除未使用的成员定义"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:118
+msgid "Deprecate"
+msgstr "废弃 (Deprecate)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:250
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:136
+msgid "Destination"
+msgstr "目标"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:353
+msgid "Destination IP/Name"
+msgstr "目标 IP / 主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:284
+msgid "Destination NFT set"
+msgstr "目标 NFT 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:297
+msgid ""
+"Destination NFT set and destination address both match destination - use one or the other"
+msgstr "目标 NFT 集合与目标地址均用于匹配目标，请二选一"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:304
+msgid "Destination NFT set is IPv4 but source address is IPv6"
+msgstr "目标 NFT 集合为 IPv4，但源地址为 IPv6"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:302
+msgid "Destination NFT set is IPv6 but source address is IPv4"
+msgstr "目标 NFT 集合为 IPv6，但源地址为 IPv4"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:164
+msgid ""
+"Destination address must be IPv4 when family is set to IPv4 only"
+msgstr "当地址族设为仅 IPv4 时，目标地址必须为 IPv4"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:166
+msgid ""
+"Destination address must be IPv6 when family is set to IPv6 only"
+msgstr "当地址族设为仅 IPv6 时，目标地址必须为 IPv6"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:163
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:205
+msgid "Dismiss"
+msgstr "忽略"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:86
+msgid ""
+"Domain names resolved by dnsmasq and added to the set at runtime (eg \"youtube.com\")"
+msgstr "由 dnsmasq 在运行时解析并自动添加到集合中的域名（例如 \"youtube.com\"）"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:85
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:193
+msgid "Domains"
+msgstr "域名列表"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:20
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:46
+msgid "Down"
+msgstr "离线"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:118
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:159
+msgid "Empty address in comma-separated list"
+msgstr "逗号分隔列表中存在空地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:322
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:117
+msgid "Enable"
+msgstr "启用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:125
+msgid "Enables debug level logging for mwan3"
+msgstr "为 mwan3 启用调试（Debug）级别的详细日志"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:91
+msgid "Enter an IPv6 prefix with a length between /1 and /64"
+msgstr "请输入长度介于 /1 到 /64 之间的 IPv6 前缀"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:73
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:105
+msgid ""
+"Enter auto or an IPv6 prefix with a length between /1 and /64"
+msgstr "请输入 auto 或长度介于 /1 到 /64 之间的 IPv6 前缀"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:340
+msgid ""
+"Enter traffic parameters to simulate which mwan3 rule matches and which policy would handle the traffic. IP fields accept addresses or hostnames - hostnames are resolved via the local DNS server. Rules with a constraint on a field you leave blank will not match."
+msgstr ""
+"输入流量参数以模拟将匹配哪条 mwan3 规则以及哪个策略将处理该流量。IP 字段支持输入地址或主机名（主机名将通过本地 DNS 服务器解析）。如果留空某个字段，则对该字段有匹配条件的规则将不会匹配。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:106
+msgid "Entry lifetime in seconds. 0 means entries do not expire"
+msgstr "条目生命周期（秒）。0 表示条目永不过期"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:78
+msgid "Entry must be an IPv4 address when family is set to IPv4"
+msgstr "当地址族设为 IPv4 时，条目必须为 IPv4 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:80
+msgid "Entry must be an IPv6 address when family is set to IPv6"
+msgstr "当地址族设为 IPv6 时，条目必须为 IPv6 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:162
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:172
+msgid "Expand"
+msgstr "展开"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:114
+msgid "Failed to load members"
+msgstr "加载成员失败"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:63
+msgid "Family"
+msgstr "地址族"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:184
+msgid "Field reference"
+msgstr "字段说明"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:90
+msgid ""
+"File of IP addresses or CIDRs, one per line; lines beginning with # are ignored"
+msgstr "包含 IP 地址或 CIDR 的文件，每行一个；以 # 开头的行将被忽略"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:284
+msgid "First matching rule"
+msgstr "首个匹配的规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:175
+msgid "Flush"
+msgstr "清空"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:355
+msgid ""
+"Flush the entire global conntrack table on selected events. Per-interface conntrack entries are already flushed automatically on ifdown."
+msgstr "在选定事件触发时清空全局连接跟踪（conntrack）表。接口下线（ifdown）时已会自动清空该接口的连接跟踪条目。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:235
+msgid "Flush: flush the nft set of all elements."
+msgstr "清空：清空该 nft 集合中的所有元素。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:201
+msgid ""
+"Format must be value/mask in hex notation (e.g. 0x80000/0xff0000)"
+msgstr "格式必须为十六进制表示的 值/掩码（例如 0x80000/0xff0000）"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:356
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:171
+msgid "Fwmark"
+msgstr "防火墙标记 (Fwmark)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:66
+msgid "Fwmark rule base"
+msgstr "Fwmark 规则基准"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:84
+msgid ""
+"Fwmark rule base (%d) + %d max interfaces + 1 = %d, must be less than Unreachable rule base (%d)"
+msgstr "Fwmark 规则基准 (%d) + 最大接口数 %d + 1 = %d，必须小于不可达规则基准 (%d)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:82
+msgid ""
+"Fwmark rule base (%d) must exceed IIF rule base (%d) + %d max interfaces = %d"
+msgstr "Fwmark 规则基准 (%d) 必须大于 IIF 规则基准 (%d) + 最大接口数 %d = %d"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:34
+msgid "General Settings"
+msgstr "通用设置"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:51
+msgid "IIF rule base"
+msgstr "IIF 规则基准"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:62
+msgid ""
+"IIF rule base (%d) + %d max interfaces = %d, must be less than Fwmark rule base (%d)"
+msgstr "IIF 规则基准 (%d) + 最大接口数 %d = %d，必须小于 Fwmark 规则基准 (%d)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:23
+#: root/usr/share/luci/menu.d/luci-app-mwan3.json:55
+#: root/usr/share/luci/menu.d/luci-app-mwan3.json:115
+msgid "IP Sets"
+msgstr "IP 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:96
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:189
+msgid "IP rule (fwmark)"
+msgstr "IP 路由规则 (fwmark)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:95
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:187
+msgid "IP rule (iif)"
+msgstr "IP 路由规则 (iif)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:99
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:193
+msgid "IP rule (source)"
+msgstr "IP 路由规则 (source)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:97
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:191
+msgid "IP rule (unreachable)"
+msgstr "IP 路由规则 (unreachable)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:158
+msgid "IP rule present but no mwan3 UCI interface with this index"
+msgstr "存在该 IP 路由规则，但 UCI 中无对应索引的 mwan3 接口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:18
+msgid "IP sets are nftables address sets referenced by mwan3 rules."
+msgstr "IP 集合是可供 mwan3 规则引用的 nftables 地址集合。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:68
+msgid "IPs / Networks"
+msgstr "IP / 网段"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:258
+msgid "IPv4 Priority order"
+msgstr "IPv4 优先级顺序"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:264
+msgid "IPv6 Priority order"
+msgstr "IPv6 优先级顺序"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:134
+msgid "IPv6 SNAT"
+msgstr "IPv6 源地址转换 (SNAT)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:35
+msgid "IPv6 Settings"
+msgstr "IPv6 设置"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:113
+msgid "IPv6 failover type"
+msgstr "IPv6 故障转移类型"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:107
+msgid "IPv6 multi-WAN routing"
+msgstr "IPv6 多 WAN 路由"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:49
+msgid "Ignored"
+msgstr "已忽略"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:89
+msgid "Include File"
+msgstr "包含文件"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:185
+msgid "Index (N)"
+msgstr "索引 (N)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:140
+msgid "Interfaces"
+msgstr "接口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:74
+msgid "Invalid IP address or prefix"
+msgstr "无效的 IP 地址或前缀"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:120
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:161
+msgid "Invalid IP address or prefix: "
+msgstr "无效的 IP 地址或前缀："
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:406
+msgid "Invalid destination IP address"
+msgstr "无效的目标 IP 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:52
+msgid ""
+"Invalid name: use letters, digits, _ . or - only, starting with a letter or _"
+msgstr "名称无效：仅允许使用字母、数字、_、. 或 -，且必须以字母或 _ 开头"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:399
+msgid "Invalid source IP address"
+msgstr "无效的源 IP 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:412
+msgid "Invalid source MAC address"
+msgstr "无效的源 MAC 地址"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:578
+msgid "Last resort:"
+msgstr "兜底处理："
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:97
+msgid "Latency"
+msgstr "延迟"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:243
+msgid ""
+"Live comparison of ip rules and routing tables against the mwan3 UCI configuration. Refreshes automatically."
+msgstr "实时对比 IP 路由规则、系统路由表与 mwan3 UCI 配置，页面会自动刷新。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:239
+msgid "Live member state"
+msgstr "实时成员状态"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:141
+msgid "Load all (5000)"
+msgstr "加载全部 (5000)"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:139
+msgid "Load more (1000)"
+msgstr "加载更多 (1000)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:416
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:134
+msgid "Loading..."
+msgstr "加载中..."
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:85
+msgid ""
+"Map the delegated prefixes of %s onto target prefixes of your own choosing, preserving their internal subnet layout and taking precedence over the pool carve for that WAN. Entries pair positionally with its delegated prefixes, and each target must be at least as large as the delegation it maps."
+msgstr ""
+"将 %s 的委托前缀映射到您自定义的目标前缀，保留其内部子网结构，并优先于该 WAN 的地址池划分。条目按位置与其委托前缀配对，每个目标前缀范围必须至少与所映射的委托前缀一样大。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:285
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:298
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:118
+msgid "Match"
+msgstr "匹配条件"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:285
+msgid ""
+"Match destination addresses against this nft set (declare sets in /etc/config/mwan3; dnsmasq syntax: nftset=/youtube.com/4#inet#mwan3#youtube)"
+msgstr ""
+"匹配目标地址与此 nft 集合（在 /etc/config/mwan3 中声明集合；dnsmasq 语法：nftset=/youtube.com/4#inet#mwan3#youtube）"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:172
+msgid ""
+"Match packet mark; enter value/mask in hex. Mask must not overlap mwan3 internal mark bits."
+msgstr "匹配数据包标记；以十六进制输入 值/掩码。掩码不得与 mwan3 内部标记位重叠。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:256
+msgid "Match source addresses against this nft set"
+msgstr "匹配源地址与此 nft 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:80
+msgid ""
+"Match the MAC address of the client device as seen on the local network. The match sees the last layer 2 hop, so every client behind a downstream router presents that router's address."
+msgstr ""
+"匹配局域网中所见客户端设备的 MAC 地址。匹配识别最后一级二层跳跃，因此下游路由器后的客户端将呈现该路由器的 MAC 地址。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:98
+msgid "Max Entries"
+msgstr "最大条目数"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:99
+msgid ""
+"Maximum number of elements in the set. Leave empty for no limit"
+msgstr "集合中的最大元素数量。留空表示无限制"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:131
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:209
+msgid ""
+"May be entered as a single or multiple port(s) (eg \"22\" or \"80,443\") or as a portrange (eg \"1024-2048\") without quotes"
+msgstr "可以输入单个或多个端口（例如 \"22\" 或 \"80,443\"）或端口范围（例如 \"1024-2048\"），无需加引号"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:196
+msgid "Members"
+msgstr "成员列表"
+
+#: htdocs/luci-static/resources/mwan3/components.js:117
+msgid "Missing"
+msgstr "缺失"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:262
+msgid "MultiWAN Manager - Configuration"
+msgstr "多 WAN 管理器 - 配置诊断"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:17
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:233
+msgid "MultiWAN Manager - IP Sets"
+msgstr "多 WAN 管理器 - IP 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:240
+msgid "MultiWAN Manager - Routing Health"
+msgstr "多 WAN 管理器 - 路由健康状态"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:339
+msgid "MultiWAN Manager - Traffic Path Simulator"
+msgstr "多 WAN 管理器 - 流量路径模拟器"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:46
+msgid "Name"
+msgstr "名称"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:529
+msgid "Name:"
+msgstr "名称："
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:54
+msgid "Names beginning with \"mwan3_\" are reserved for internal use"
+msgstr "以 \"mwan3_\" 开头的名称保留为内部使用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:142
+msgid ""
+"Networks from these routing tables bypass mwan3 policy routing and use the default route. Enter routing table number or name (see /etc/iproute2/rt_tables)."
+msgstr ""
+"来自这些路由表的目标网络将绕过 mwan3 策略路由并使用默认路由。请输入路由表编号或名称（参见 /etc/iproute2/rt_tables）。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:202
+msgid "No data available"
+msgstr "无可用数据"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:90
+msgid "No default route"
+msgstr "无默认路由"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:115
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:20
+msgid "No interfaces found"
+msgstr "未找到任何接口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:200
+msgid "No issues found"
+msgstr "未发现任何问题"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:216
+msgid "No mwan3 interfaces configured"
+msgstr "未配置任何 mwan3 接口"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:71
+msgid "No policies configured"
+msgstr "未配置任何策略"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:40
+msgid "No policy data available"
+msgstr "无可用策略数据"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:262
+msgid "No rule matched"
+msgstr "未匹配到任何规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:125
+msgid "No rules configured"
+msgstr "未配置任何规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:152
+msgid "No stale rules"
+msgstr "无残留规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:94
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:104
+msgid "No tracking IPs configured"
+msgstr "未配置任何跟踪 IP"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:230
+msgid "No user-defined IP sets configured."
+msgstr "未配置用户自定义的 IP 集合。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:305
+msgid "None"
+msgstr "无"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:60
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:61
+msgid "Not enabled"
+msgstr "未启用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:189
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:150
+msgid "Note"
+msgstr "提示"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:116
+msgid "Off"
+msgstr "关闭"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:152
+msgid "Orphaned members"
+msgstr "孤立成员"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:97
+msgid "Packet Loss"
+msgstr "丢包率"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:93
+msgid "Packets"
+msgstr "数据包数"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:19
+msgid "Paused"
+msgstr "已暂停"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:145
+msgid "Policies"
+msgstr "策略"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:214
+msgid "Policies control how mwan3 distributes traffic."
+msgstr "策略控制 mwan3 如何分配网络流量。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:215
+msgid ""
+"Policies may not share the same name as interfaces, members or rules."
+msgstr "策略名称不能与接口、成员或规则同名。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:199
+msgid "Policy Builder"
+msgstr "策略生成器"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:168
+msgid "Policy name is required"
+msgstr "策略名称为必填项"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:170
+msgid "Policy name may only contain A-Z, a-z, 0-9 and _"
+msgstr "策略名称只能包含字母 A-Z、a-z、数字 0-9 和下划线 _"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:172
+msgid "Policy name must be 15 characters or less"
+msgstr "策略名称长度不得超过 15 个字符"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:216
+msgid ""
+"Policy names must be alphanumeric with underscore and <= 15 characters."
+msgstr "策略名称必须为字母数字及下划线，且不超过 15 个字符。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:202
+msgid "Policy not found in configuration"
+msgstr "配置中未找到该策略"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:509
+msgid "Policy:"
+msgstr "策略："
+
+#: htdocs/luci-static/resources/mwan3/components.js:116
+#: htdocs/luci-static/resources/mwan3/components.js:121
+msgid "Present"
+msgstr "正常存在"
+
+#: htdocs/luci-static/resources/mwan3/components.js:119
+msgid "Present (unexpected)"
+msgstr "意外存在"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:150
+msgid "Priority"
+msgstr "优先级"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:37
+msgid "Reliability Settings"
+msgstr "可靠性设置"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:176
+msgid "Reload"
+msgstr "重载"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:236
+msgid ""
+"Reload: reload the set with static entries defined in the config and from the loadfile."
+msgstr "重载：使用配置中定义的静态条目及加载文件中的内容重新载入该集合。"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:404
+msgid "Remove this entry"
+msgstr "移除此条目"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:471
+msgid "Remove tier"
+msgstr "移除梯队"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:178
+msgid "Resolve"
+msgstr "解析"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:237
+msgid ""
+"Resolve: flush dnsmasq's cache and explicitly resolve every defined domain using dnsmasq to populate the set."
+msgstr "解析：刷新 dnsmasq 缓存并使用 dnsmasq 显式解析所有定义的域名以填充该集合。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:64
+msgid "Resolved"
+msgstr "已解析"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:108
+msgid ""
+"Route forwarded IPv6 traffic by its source prefix, so a device egresses the WAN whose delegated prefix it is addressed from. Every other IPv6 multi-WAN option requires this."
+msgstr ""
+"按源前缀路由转发的 IPv6 流量，使设备从分配其地址前缀的对应 WAN 出口流出。其他所有 IPv6 多 WAN 选项均依赖此项。"
+
+#: root/usr/share/luci/menu.d/luci-app-mwan3.json:47
+msgid "Routing"
+msgstr "路由健康"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:102
+msgid "Routing table"
+msgstr "路由表"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:143
+msgid "Routing table 220"
+msgstr "路由表 220"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:141
+msgid "Routing table bypass"
+msgstr "路由表绕过"
+
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:150
+msgid "Rules"
+msgstr "规则"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:194
+msgid "Save"
+msgstr "保存"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:119
+msgid "Save failed: "
+msgstr "保存失败："
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:86
+msgid "Score"
+msgstr "健康评分"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:246
+msgid "Selected NFT set is IPv4 but family is set to IPv6 only"
+msgstr "所选 NFT 集合为 IPv4，但规则地址族已设为仅 IPv6"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:244
+msgid "Selected NFT set is IPv6 but family is set to IPv4 only"
+msgstr "所选 NFT 集合为 IPv6，但规则地址族已设为仅 IPv4"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:100
+msgid "Set is empty"
+msgstr "集合为空"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:20
+msgid ""
+"Set names must not begin with \"mwan3_\" (reserved for internal use)."
+msgstr "集合名称不得以 \"mwan3_\" 开头（保留供内部使用）。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:19
+msgid ""
+"Sets can be populated with static entries, loaded from a file, or populated at runtime by dnsmasq name resolution."
+msgstr "集合可以通过静态条目填充、从文件加载，或在运行时通过 dnsmasq 域名解析动态填充。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:298
+msgid "Shadowed rule"
+msgstr "被覆盖的规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:125
+msgid "Showing first %d entries. The set may contain more elements."
+msgstr "显示前 %d 条条目。该集合可能包含更多元素。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:559
+msgid "Simulate"
+msgstr "开始模拟"
+
+#: root/usr/share/luci/menu.d/luci-app-mwan3.json:123
+msgid "Simulator"
+msgstr "路径模拟"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:96
+msgid "Source"
+msgstr "源"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:344
+msgid "Source IP/Name"
+msgstr "源 IP / 主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:347
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:79
+msgid "Source MAC"
+msgstr "源 MAC 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:255
+msgid "Source NFT set"
+msgstr "源 NFT 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:268
+msgid ""
+"Source NFT set and source address both match source - use one or the other"
+msgstr "源 NFT 集合与源地址均用于匹配源，请二选一"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:275
+msgid "Source NFT set is IPv4 but destination address is IPv6"
+msgstr "源 NFT 集合为 IPv4，但目标地址为 IPv6"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:273
+msgid "Source NFT set is IPv6 but destination address is IPv4"
+msgstr "源 NFT 集合为 IPv6，但目标地址为 IPv4"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:123
+msgid "Source address must be IPv4 when family is set to IPv4 only"
+msgstr "当地址族设为仅 IPv4 时，源地址必须为 IPv4"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:125
+msgid "Source address must be IPv6 when family is set to IPv6 only"
+msgstr "当地址族设为仅 IPv6 时，源地址必须为 IPv6"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:279
+msgid ""
+"Source and destination NFT sets have different address families"
+msgstr "源 NFT 集合与目标 NFT 集合属于不同的地址族"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:163
+msgid "Stale IP rules"
+msgstr "残留 IP 规则"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:265
+msgid ""
+"Static analysis of the mwan3 UCI configuration. No live system state is consulted."
+msgstr "对 mwan3 UCI 配置的静态一致性分析，不依赖实时系统状态。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:69
+msgid ""
+"Static entries: IP addresses or CIDR subnets (eg \"192.168.1.1\" or \"10.0.0.0/8\")"
+msgstr "静态条目：IP 地址或 CIDR 子网（例如 \"192.168.1.1\" 或 \"10.0.0.0/8\"）"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:97
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:137
+msgid ""
+"Supports CIDR notation (eg \"192.168.100.0/24\") and comma-separated addresses (eg \"8.8.8.8,8.8.4.4\") without quotes"
+msgstr ""
+"支持 CIDR 格式（例如 \"192.168.100.0/24\"）和逗号分隔的多地址（例如 \"8.8.8.8,8.8.4.4\"），无需引号"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:97
+msgid "Target IP"
+msgstr "目标 IP"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:186
+msgid "Terminal policy"
+msgstr "终止策略"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:186
+msgid ""
+"The 1-based position of the interface in UCI section order. This single number drives everything else: it is the routing table number, determines all three ip rule priorities, and is encoded in the fwmark value. If you reorder interfaces in UCI their indices change and mwan3 must rebuild all rules and tables."
+msgstr ""
+"接口在 UCI 小节顺序中的位置（从 1 开始）。该数字决定了全局路由配置：它既是系统路由表编号，决定了三条 IP 规则的优先级，同时也编码在 fwmark 标记值中。如果您在 UCI 中调整接口顺序，其索引将随之变更，mwan3 必须重建所有规则与路由表。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/rule.js:41
+msgid ""
+"The Enable checkbox is greyed if the rule references a currently disabled IP set."
+msgstr "若规则引用的 IP 集合当前处于禁用状态，则此处的“启用”复选框将显示为灰色。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:21
+msgid ""
+"The Enable checkbox is greyed if the set is referenced by an enabled rule."
+msgstr "若该集合已被某条启用的规则引用，则此处的“启用”复选框将显示为灰色。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/member.js:42
+msgid ""
+"The Policy tab creates and manages members automatically. Only edit this section if you need custom metric or weight values."
+msgstr "“策略”标签页会自动创建并管理策略成员。只有在需要自定义跃点数（Metric）或权重（Weight）时才需编辑此部分。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:153
+msgid ""
+"The following members are no longer referenced by any policy. Select those to delete:"
+msgstr "以下成员未被任何策略引用，请勾选需要删除的成员："
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:165
+msgid ""
+"These ip rules are in mwan3’s priority range but do not correspond to any currently configured interface. They may remain from a previous configuration."
+msgstr "这些 IP 规则位于 mwan3 的优先级范围内，但与当前配置的任何接口都不匹配。它们可能是先前配置残留的规则。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:176
+msgid ""
+"This interface will not be used for load balancing or failover."
+msgstr "此接口将不会用于负载均衡或故障转移。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:106
+msgid "This member is defined but has no effect."
+msgstr "此成员已定义但未生效。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:122
+msgid ""
+"This member will be ignored; the policy may have fewer active members than expected."
+msgstr "此成员将被忽略；该策略的有效活跃成员数可能少于预期。"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:175
+msgid "This name is already in use"
+msgstr "该名称已被占用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:145
+msgid "This policy is defined but has no effect."
+msgstr "此策略已定义但未生效。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:134
+msgid ""
+"This provides no redundancy; failover will not occur if that interface goes down."
+msgstr "此配置不提供冗余；当该接口离线时不会发生故障转移。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:192
+msgid ""
+"This rule matches the same fwmark as the fwmark lookup rule but returns ICMP unreachable instead of performing a table lookup. Because it runs at a lower priority than the fwmark lookup rule, it only fires when the lookup rule has been removed (interface down) or when the routing table has no matching route. It prevents packets marked for a down interface from falling through to the main routing table and being silently misrouted out a different WAN. Unlike the iif and fwmark rules, it is installed for every configured interface at service start and removed only at service stop, so it stays present whether the interface is currently online, offline, or disabled."
+msgstr ""
+"此规则匹配与 fwmark 查表规则相同的标记，但不执行查表，而是返回 ICMP 不可达（unreachable）。由于其运行优先级低于查表规则，仅在查表规则被移除（接口离线）或路由表中无可用路由时触发。它能防止标记给离线接口的数据包滑落到主路由表并被静默错误路由至其他 WAN。与 iif 和 fwmark 规则不同，此规则在服务启动时为每个配置的接口统一创建，仅在服务停止时清理，因此无论接口当前在线、离线还是禁用，它都始终存在。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:190
+msgid ""
+"This rule says: any packet carrying fwmark value N, stamped by mwan3's prerouting chain, look it up in routing table N. This is the forward-path rule. mwan3's nftables prerouting chain marks outbound packets according to your policy rules, and this ip rule translates that mark into a routing table lookup, sending the packet out through the correct WAN. Without this rule, policy routing decisions made in nftables have no effect on actual packet routing."
+msgstr ""
+"此规则含义：任何带有由 mwan3 PREROUTING 链标记的 fwmark 值 N 的数据包，都在路由表 N 中查表。这是出站去程路由规则。mwan3 的 nftables PREROUTING 链根据您的策略规则标记出站数据包，此 IP 规则将该标记转换为路由表查询，确保数据包从正确的 WAN 接口发出。缺少此规则，nftables 中做出的策略路由决策将对实际路由毫无作用。"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:196
+msgid "Tier %d %s shares must total 100%% (currently %d%%)"
+msgstr "第 %d 梯队 %s 权重总和必须为 100%%（当前为 %d%%）"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:431
+msgid "Tier %d - Failover"
+msgstr "第 %d 梯队 - 备用链路"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:186
+msgid "Tier %d has an entry with no interface selected"
+msgstr "第 %d 梯队存在未选择接口的条目"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:430
+msgid "Tier 1 - Primary"
+msgstr "第 1 梯队 - 主链路"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:105
+msgid "Timeout"
+msgstr "超时时间"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:128
+msgid "Track gateway"
+msgstr "跟踪网关"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:113
+msgid "Track per-element packet and byte counts"
+msgstr "记录每个元素的数据包与字节计数"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:84
+msgid "Tracking"
+msgstr "链路跟踪"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:36
+msgid "Tracking Settings"
+msgstr "链路跟踪设置"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:94
+msgid ""
+"Traffic assigned to any policy using this member will not be routed correctly."
+msgstr "分配给任何使用此成员的策略的流量都无法正确路由。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:154
+msgid "Traffic matching this rule will be blackholed silently."
+msgstr "匹配此规则的流量将被静默黑洞丢弃。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:147
+msgid ""
+"Traffic to these networks bypasses mwan3 policy routing and uses the default route. Enter IPv4 or IPv6 CIDR."
+msgstr "发往这些网络的数据包将绕过 mwan3 策略路由并使用系统默认路由。请输入 IPv4 或 IPv6 CIDR。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:231
+msgid "Traffic will be load-balanced across "
+msgstr "流量将在以下接口之间负载均衡："
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:264
+msgid "Traffic will be routed using the main routing table."
+msgstr "流量将使用系统主路由表进行路由。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:229
+msgid "Traffic will use"
+msgstr "流量将使用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:117
+msgid "Translate"
+msgstr "转换 (Translate)"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:84
+msgid "Translation override for %s"
+msgstr "%s 的转换覆盖设置"
+
+#: htdocs/luci-static/resources/view/mwan3/network/interface.js:97
+msgid "ULA segments to carry"
+msgstr "承载的 ULA 网段"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:22
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:52
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:75
+msgid "Unknown"
+msgstr "未知"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:88
+msgid "Unreachable rule base"
+msgstr "不可达规则基准"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:103
+msgid ""
+"Unreachable rule base (%d) must exceed Fwmark rule base (%d) + %d max interfaces + 1 = %d"
+msgstr "不可达规则基准 (%d) 必须大于 Fwmark 规则基准 (%d) + 最大接口数 %d + 1 = %d"
+
+#: htdocs/luci-static/resources/view/mwan3/status/detail.js:43
+msgid "Up"
+msgstr "在线"
+
+#: htdocs/luci-static/resources/view/mwan3/network/globals.js:124
+msgid "Verbose logging"
+msgstr "详细日志"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:174
+msgid "all traffic"
+msgstr "全部流量"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:163
+msgid ""
+"appears earlier and matches a superset of its traffic. The later rule will never be evaluated."
+msgstr "在前面出现并匹配了包含该流量的超集，后面的规则将永远不会被执行。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/ipsets.js:186
+msgid "counters"
+msgstr "计数器"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:104
+msgid "default route"
+msgstr "默认路由"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:138
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:138
+msgid "degraded"
+msgstr "性能下降"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:170
+msgid "dport"
+msgstr "目标端口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:167
+msgid "dst"
+msgstr "目标地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:348
+msgid "e.g. 00:11:22:33:44:55"
+msgstr "例如 00:11:22:33:44:55"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:345
+msgid "e.g. 192.168.1.5 or hostname"
+msgstr "例如 192.168.1.5 或主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:354
+msgid "e.g. 8.8.4.4 or hostname"
+msgstr "例如 8.8.4.4 或主机名"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:364
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:369
+msgid "e.g. 80 or 443 1024:2048 or 80,443"
+msgstr "例如 80 或 443 1024:2048 或 80,443"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:197
+msgid "error"
+msgstr "错误"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:197
+msgid "errors"
+msgstr "处错误"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:139
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:139
+msgid "failing"
+msgstr "故障中"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:133
+msgid "has multiple members but all reference the same interface"
+msgstr "包含多个成员，但都指向同一个接口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:115
+msgid "has no members"
+msgstr "没有配置任何成员"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:188
+msgid ""
+"iif stands for input interface. This rule says: any packet that arrived on this WAN device, look it up in routing table N. Its purpose is return-path routing - when a reply comes back from the internet on this WAN, it must go back to the LAN client via the same WAN, not whatever the main routing table would choose. Without this rule, asymmetric routing breaks TCP sessions. mwan3 removes it only on a hard ifdown; a soft tracker failure leaves it in place, so seeing it present for an interface shown offline is the normal, expected state."
+msgstr ""
+"iif 代表入接口（Input Interface）。此规则含义：任何从该 WAN 设备进入的数据包，都在路由表 N 中查表。其目的是实现回程路由——当来自互联网的回复数据包经由该 WAN 到达时，必须通过相同的 WAN 返回给局域网客户端，而不是遵循主路由表的默认选择。缺少此规则会导致不对称路由并中断 TCP 会话。mwan3 仅在物理 ifdown 时移除此规则；链路跟踪故障会保留此规则，因此即使接口显示离线，此规则依然存在属于正常预期状态。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:113
+msgid "index"
+msgstr "索引"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:137
+msgid "interface healthy"
+msgstr "个接口健康"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:137
+msgid "interfaces healthy"
+msgstr "个接口健康"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:250
+msgid "is in the connected set"
+msgstr "位于直连集合中"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:175
+msgid "is not referenced by any member"
+msgstr "未被任何成员引用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:105
+msgid "is not used by any policy"
+msgstr "未被任何策略使用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:144
+msgid "is not used by any rule"
+msgstr "未被任何规则使用"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:162
+msgid "is unreachable"
+msgstr "不可达"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:166
+msgid "mac"
+msgstr "MAC 地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:172
+msgid "mark"
+msgstr "标记"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:212
+msgid "metric"
+msgstr "跃点数"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:65
+msgid "more"
+msgstr "更多"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:126
+msgid ""
+"mwan3 does not appear to be running. No routing state to check."
+msgstr "mwan3 似乎未在运行，无路由状态可供检查。"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:204
+msgid "mwan3 not running - cannot show live member state"
+msgstr "mwan3 未运行 - 无法显示实时成员状态"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:248
+msgid "mwan3 rules bypassed - directly connected network"
+msgstr "绕过 mwan3 规则 - 直连本地网络"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:171
+msgid "nftset"
+msgstr "NFT 集合"
+
+#: htdocs/luci-static/resources/mwan3/widgets.js:517
+msgid "policy name"
+msgstr "策略名称"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:59
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:187
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:189
+msgid "priority"
+msgstr "优先级"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:168
+msgid "proto"
+msgstr "协议"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:93
+msgid "references undefined interface"
+msgstr "引用了未定义的接口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:121
+msgid "references undefined member"
+msgstr "引用了未定义的成员"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:153
+msgid "references undefined policy"
+msgstr "引用了未定义的策略"
+
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:66
+#: htdocs/luci-static/resources/view/mwan3/network/policy.js:80
+msgid "some members undefined"
+msgstr "部分成员未定义"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:169
+msgid "sport"
+msgstr "源端口"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:164
+msgid "src"
+msgstr "源地址"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:165
+msgid "src nftset"
+msgstr "源 NFT 集合"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:194
+msgid ""
+"src stands for source address. This rule says: any packet whose source is one of this WAN's own global IPv4 addresses, look it up in routing table N. It provides return routing for traffic the router itself sources from a WAN's own address: a lookup starting from that address resolves back to its own WAN, so router-originated replies keep the correct source and leave by the WAN the flow arrived on instead of whatever the main table would choose. WireGuard is the practical case, where a tunnel bound to a WAN address must answer its peers on that same WAN. mwan3 installs these rules on ifup and connected events and removes them on a hard ifdown; a soft tracker failure leaves them in place, exactly as for the iif and fwmark rules, so seeing them present on an interface shown offline is expected. Unlike the unreachable backstop they do not persist for the whole service lifetime; they are swept when the service stops. A device holding several global IPv4 addresses gets one rule per address, all at the same priority. Source rules exist only for IPv4-family interfaces, so this row does not appear on others."
+msgstr ""
+"src 代表源地址（Source Address）。此规则含义：任何源地址为该 WAN 自身全局 IPv4 地址的数据包，都在路由表 N 中查表。它为路由器本机以该 WAN 地址发起的流量提供返回路由：从该地址开始的查询将解析回其自身的 WAN，确保路由器发出的应答保持正确的源地址，并从连接建立的同一 WAN 发送出去，而非走主路由表。典型应用如 WireGuard：绑定到某 WAN 地址的隧道必须在相同的 WAN 上回复对端。mwan3 在 ifup 和连接事件时创建这些规则，在物理 ifdown 时移除；链路跟踪故障会保留它们。一个拥有多个全局 IPv4 地址的接口会针对每个地址创建一条相同优先级的规则。源规则仅适用于 IPv4 接口，因此其他接口不会显示该行。"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:141
+msgid "stale rule"
+msgstr "条残留规则"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:141
+msgid "stale rules"
+msgstr "条残留规则"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:173
+#: htdocs/luci-static/resources/view/mwan3/status/overview.js:88
+msgid "sticky"
+msgstr "粘滞"
+
+#: htdocs/luci-static/resources/view/mwan3/status/routing.js:104
+msgid "table"
+msgstr "路由表"
+
+#: htdocs/luci-static/resources/view/mwan3/network/ipset.js:101
+msgid "unlimited"
+msgstr "无限制"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:182
+msgid "use main routing table"
+msgstr "使用主路由表"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:198
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:199
+msgid "warning"
+msgstr "警告"
+
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:198
+#: htdocs/luci-static/resources/view/mwan3/network/configuration.js:199
+msgid "warnings"
+msgstr "处警告"
+
+#: htdocs/luci-static/resources/view/mwan3/network/simulator.js:212
+msgid "weight"
+msgstr "权重"
+

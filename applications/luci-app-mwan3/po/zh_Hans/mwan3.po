@@ -2127,3 +2127,9 @@ msgstr "处警告"
 msgid "weight"
 msgstr "权重"
 
+
+msgid "DNS NFT Sets"
+msgstr "DNS NFT 规则"
+
+msgid "MultiWAN Manager - DNS NFT Sets Editor"
+msgstr "MultiWAN 管理器 - DNS NFT 集合编辑器"

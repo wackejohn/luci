@@ -78,11 +78,22 @@
 				],
 				"/usr/libexec/luci-mwan3 nftset dump": [
 					"exec"
+				],
+				"/usr/libexec/luci-mwan3 *": [
+					"exec"
+				],
+				"/etc/dnsmasq.d": [
+					"list"
+				],
+				"/etc/dnsmasq.d/*": [
+					"read"
 				]
 			},
 			"ubus": {
 				"file": [
-					"stat"
+					"stat",
+					"read",
+					"list"
 				],
 				"mwan3": [
 					"status",
@@ -98,7 +109,24 @@
 			]
 		},
 		"write": {
+			"file": {
+				"/etc/dnsmasq.d/*": [
+					"write",
+					"remove"
+				],
+				"/etc/init.d/dnsmasq restart": [
+					"exec"
+				],
+				"/usr/libexec/luci-mwan3 *": [
+					"exec"
+				]
+			},
 			"ubus": {
+				"file": [
+					"write",
+					"remove",
+					"exec"
+				],
 				"mwan3": [
 					"nftset_flush",
 					"nftset_reload",

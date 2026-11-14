@@ -31,6 +31,7 @@ usage() {
 	echo "command:"
 	echo "  diag:   diagnostic commands"
 	echo "  nftset:  nft set commands"
+	echo "  dnsmasq: dnsmasq commands"
 	echo ""
 	echo "diag <command> <iface>"
 	echo "command:"
@@ -42,6 +43,11 @@ usage() {
 	echo "nftset <command>"
 	echo "command:"
 	echo "  dump:     show all non-internal nft set names in inet mwan3"
+	echo ""
+	echo "dnsmasq <command>"
+	echo "command:"
+	echo "  restart:  restart dnsmasq service"
+	echo "  list_sets: list all mwan3 nft sets"
 
 	exit "$status"
 }
@@ -220,6 +226,28 @@ nftset_cmd() {
 	esac
 }
 
+dnsmasq_restart() {
+	/etc/init.d/dnsmasq restart >/dev/null 2>&1
+	echo "OK"
+}
+
+dnsmasq_cmd() {
+	case "$1" in
+		restart)
+			dnsmasq_restart
+			;;
+		list_sets)
+			nftset_dump
+			;;
+		read_conf)
+			[ -f "/etc/dnsmasq.d/$2" ] && cat "/etc/dnsmasq.d/$2"
+			;;
+		*)
+			usage "1" "Command not supported"
+			;;
+	esac
+}
+
 main () {
 	case "$1" in
 		diag)
@@ -227,6 +255,9 @@ main () {
 			;;
 		nftset)
 			nftset_cmd "$2"
+			;;
+		dnsmasq)
+			dnsmasq_cmd "$2" "$3"
 			;;
 		*)
 			usage "1" "Command not supported"

@@ -119,6 +119,14 @@
 			"path": "mwan3/network/ipset"
 		}
 	},
+	"admin/network/mwan3/dnsmasq": {
+		"title": "DNS NFT Sets",
+		"order": 53,
+		"action": {
+			"type": "view",
+			"path": "mwan3/network/dnsmasq"
+		}
+	},
 	"admin/network/mwan3/simulator": {
 		"title": "Simulator",
 		"order": 55,

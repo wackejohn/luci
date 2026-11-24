@@ -5,6 +5,8 @@
 'require ui';
 'require view';
 
+var isReadonlyView = !L.hasViewPermission() || null;
+
 return view.extend({
 	handleCommand: function(exec, args) {
 		var self = this;

@@ -133,6 +133,11 @@
 					"nftset_resolve"
 				]
 			},
+			"ubus": {
+				"file": [
+					"write"
+				]
+			},
 			"uci": [
 				"mwan3"
 			]

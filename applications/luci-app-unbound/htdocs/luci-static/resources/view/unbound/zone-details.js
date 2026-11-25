@@ -57,6 +57,23 @@ return view.extend({
 			_('Zone (Domain) names included in this zone combination'));
 		znm.placeholder = 'new.example.net.';
 
+		const fp = s.option(form.Value, 'fwd_port', _('Local Listen Port'),
+			_('Optional Unbound listening port mapped to this forward zone (e.g. 6054 for gfw., 6055 for cu., 6056 for cm.)'));
+		fp.depends('zone_type', 'forward_zone');
+		fp.datatype = 'port';
+		fp.placeholder = '6054';
+
+		const isp = s.option(form.ListValue, 'isp', _('ISP Group'),
+			_('Optional ISP group managed by mwan3; when offline, the Servers list below is used as fallback'));
+		isp.depends('zone_type', 'forward_zone');
+		isp.value('', _('-- Manual / Static --'));
+		isp.value('chinatelecom', _('China Telecom (chinatelecom)'));
+		isp.value('chinaunicom', _('China Unicom (chinaunicom)'));
+		isp.value('chinamobile', _('China Mobile (chinamobile)'));
+		isp.value('chinabroadnet', _('China Broadnet (chinabroadnet)'));
+		isp.value('lte', _('4G/LTE (lte)'));
+		isp.optional = true;
+
 		const srv = s.option(form.DynamicList, 'server', _('Servers'),
 			_('Servers for this zone; see README.md for optional form'));
 		srv.placeholder = '192.0.2.53';
@@ -115,8 +132,8 @@ return view.extend({
 				callRcInit('unbound', cmd);
 				document.removeEventListener('uci-applied', Fn);
 			});
+			document.addEventListener('uci-applied', Fn);
 		}
-		document.addEventListener('uci-applied', Fn);
 		this.super('handleSaveApply', [ev, mode]);
 	}
 });

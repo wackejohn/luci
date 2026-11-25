@@ -928,3 +928,27 @@ msgstr "4G/LTE (lte)"
 
 msgid "(none / root recursion)"
 msgstr "（无 / 根递归）"
+
+msgid "Port / ISP"
+msgstr "端口 / 运营商"
+
+msgid "Live (mwan3): "
+msgstr "当前生效 (mwan3): "
+
+msgid "Live: "
+msgstr "当前生效: "
+
+msgid "Local Listen Port"
+msgstr "本地监听端口"
+
+msgid "Optional Unbound listening port mapped to this forward zone (e.g. 6054 for gfw., 6055 for cu., 6056 for cm.)"
+msgstr "可选，映射到此转发区域的 Unbound 本地监听端口（如 6054 对应 gfw.，6055 对应 cu.，6056 对应 cm.）"
+
+msgid "ISP Group"
+msgstr "运营商分组"
+
+msgid "Optional ISP group managed by mwan3; when offline, the Servers list below is used as fallback"
+msgstr "可选，由 mwan3 管理的运营商分组；当对应线路离线时，将使用下方的服务器列表作为备用 DNS"
+
+msgid "-- Manual / Static --"
+msgstr "-- 手动 / 静态 --"

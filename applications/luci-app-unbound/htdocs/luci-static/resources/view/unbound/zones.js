@@ -24,14 +24,34 @@ return view.extend({
 		return Promise.all([
 			fs.read(RESOLV_FILE).catch(() => ''),
 			fs.exec('/sbin/logread', ['-e', 'unbound.*error.*ssl library']).catch(() => ''),
+			fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_forwards']).catch(() => ''),
+			fs.read('/etc/unbound/unbound_srv.conf').catch(() => ''),
 			uci.load('unbound'),
-		]).then(([resolv, logerr]) => ({
-			resolvContent: resolv || '',
-			logerr: (logerr && logerr.stdout) ? logerr.stdout.trim().slice(-250) : null,
-		}));
+		]).then(([resolv, logerr, forwards, srvText]) => {
+			const liveForwards = {};
+			for (const raw of (forwards || '').split('\n')) {
+				const m = raw.trim().match(/^(\S+)\s+IN\s+forward(?:\s+\+[it]+)?\s+(.+)$/);
+				if (m)
+					liveForwards[m[1]] = m[2].trim();
+			}
+			const srvPorts = {};
+			for (const raw of (srvText || '').split('\n')) {
+				const m = raw.trim().match(/^port-forward:\s*(\d+)\s+"?([^"\s]+)"?/);
+				if (m) {
+					const z = m[2].endsWith('.') ? m[2] : (m[2] + '.');
+					srvPorts[z] = m[1];
+				}
+			}
+			return {
+				resolvContent: resolv || '',
+				logerr: (logerr && logerr.stdout) ? logerr.stdout.trim().slice(-250) : null,
+				liveForwards,
+				srvPorts,
+			};
+		});
 	},
 
-	render({resolvContent, logerr}) {
+	render({resolvContent, logerr, liveForwards, srvPorts}) {
 		const m = new form.Map('unbound');
 
 		daemon_enabled = uci.get('unbound', 'ub_main', 'enabled');
@@ -79,6 +99,18 @@ return view.extend({
 			return _('unknown action for ') + html;
 		};
 
+		const fp = s.option(form.DummyValue, 'fwd_port', _('Port / ISP'));
+		fp.rawhtml = true;
+		fp.cfgvalue = function(section_id) {
+			const p = uci.get('unbound', section_id, 'fwd_port');
+			const isp = uci.get('unbound', section_id, 'isp');
+			const raw = uci.get('unbound', section_id, 'zone_name');
+			const list = Array.isArray(raw) ? raw : raw?.split(/\s+/) || [];
+			const firstZ = list[0] ? (list[0].endsWith('.') ? list[0] : (list[0] + '.')) : '';
+			const portVal = p || srvPorts[firstZ] || (firstZ === '.' ? '6053' : '-');
+			return isp ? `<var>${portVal}</var> (${isp})` : `<var>${portVal}</var>`;
+		};
+
 		const servers = s.option(form.DummyValue, 'server', _('Servers'));
 		servers.rawhtml = true;
 		servers.cfgvalue = function(section_id) {
@@ -114,6 +146,20 @@ return view.extend({
 					out = _('use <var>%s</var> nameservers '.format(RESOLV_FILE)) + resolvNameservers.join(', ');
 				else if (resolvNameservers.length > 0)
 					out += _(', and <var>%s</var> entries '.format(RESOLV_FILE)) + resolvNameservers.join(', ');
+			}
+
+			if (!out && resolvNameservers.length === 0) {
+				const rawZ = uci.get('unbound', section_id, 'zone_name');
+				const zList = Array.isArray(rawZ) ? rawZ : rawZ?.split(/\s+/) || [];
+				const z0 = zList[0] ? (zList[0].endsWith('.') ? zList[0] : (zList[0] + '.')) : '';
+				if (z0 && liveForwards[z0])
+					out = _('Live (mwan3): ') + `<var>${liveForwards[z0]}</var>`;
+			} else {
+				const rawZ = uci.get('unbound', section_id, 'zone_name');
+				const zList = Array.isArray(rawZ) ? rawZ : rawZ?.split(/\s+/) || [];
+				const z0 = zList[0] ? (zList[0].endsWith('.') ? zList[0] : (zList[0] + '.')) : '';
+				if (z0 && liveForwards[z0])
+					out += '<br/>' + _('Live: ') + `<var>${liveForwards[z0]}</var>`;
 			}
 
 			return out || '(empty)';

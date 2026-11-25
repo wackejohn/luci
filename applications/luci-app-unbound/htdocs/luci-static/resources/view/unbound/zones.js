@@ -130,6 +130,19 @@ return view.extend({
 		};
 
 		s.extedit = L.url(`admin/services/unbound/zone-details/%s`);
+		s.handleAdd = function(ev, name) {
+			const sid = name ? name.trim() : '';
+			if (!sid)
+				return;
+			uci.add('unbound', 'zone', sid);
+			uci.set('unbound', sid, 'enabled', '1');
+			uci.set('unbound', sid, 'fallback', '0');
+			uci.set('unbound', sid, 'zone_type', 'forward_zone');
+			uci.set('unbound', sid, 'dns_assist', 'none');
+			return m.save().then(() => {
+				window.location.assign(L.url(`admin/services/unbound/zone-details/${sid}`));
+			});
+		};
 
 		const ztype = s.option(form.DummyValue, 'zone_type', _('Type'));
 		ztype.rawhtml = true;
@@ -211,17 +224,13 @@ return view.extend({
 					out += _(', and <var>%s</var> entries '.format(RESOLV_FILE)) + resolvNameservers.join(', ');
 			}
 
-			if (!out && resolvNameservers.length === 0) {
-				const rawZ = uci.get('unbound', section_id, 'zone_name');
-				const zList = Array.isArray(rawZ) ? rawZ : rawZ?.split(/\s+/) || [];
-				const z0 = zList[0] ? (zList[0].endsWith('.') ? zList[0] : (zList[0] + '.')) : '';
-				if (z0 && liveForwards[z0])
+			const rawZ = uci.get('unbound', section_id, 'zone_name');
+			const zList = Array.isArray(rawZ) ? rawZ : rawZ?.split(/\s+/) || [];
+			const z0 = zList[0] ? (zList[0].endsWith('.') ? zList[0] : (zList[0] + '.')) : '';
+			if (z0 && liveForwards[z0]) {
+				if (!out)
 					out = _('Live (mwan3): ') + `<var>${liveForwards[z0]}</var>`;
-			} else {
-				const rawZ = uci.get('unbound', section_id, 'zone_name');
-				const zList = Array.isArray(rawZ) ? rawZ : rawZ?.split(/\s+/) || [];
-				const z0 = zList[0] ? (zList[0].endsWith('.') ? zList[0] : (zList[0] + '.')) : '';
-				if (z0 && liveForwards[z0])
+				else
 					out += '<br/>' + _('Live: ') + `<var>${liveForwards[z0]}</var>`;
 			}
 

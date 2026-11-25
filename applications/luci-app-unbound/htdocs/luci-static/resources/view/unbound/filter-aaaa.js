@@ -14,6 +14,7 @@ const callRcInit = rpc.declare({
 
 function parseUnboundConfs(srvText, extText) {
 	const ports = {};
+	const srvFilterModes = {};
 	const ensure = (p) => {
 		if (!ports[p])
 			ports[p] = { port: p, zone: null, nftsets: new Set() };
@@ -35,9 +36,15 @@ function parseUnboundConfs(srvText, extText) {
 				const entry = ensure(m[1]);
 				entry.zone = m[2];
 			}
+
+			m = line.match(/^port-filter-aaaa:\s*(\d+)\s+(\S+)/);
+			if (m) {
+				ensure(m[1]);
+				srvFilterModes[m[1]] = m[2];
+			}
 		}
 	}
-	return ports;
+	return { ports, srvFilterModes };
 }
 
 function parseDnsmasqConfs(confTexts, ports) {
@@ -95,13 +102,21 @@ return view.extend({
 			fs.list('/etc/dnsmasq.d').catch(() => []),
 			uci.load('unbound')
 		]).then(([srvText, extText, dnsmasqEntries]) => {
-			const ports = parseUnboundConfs(srvText, extText);
+			const { ports, srvFilterModes } = parseUnboundConfs(srvText, extText);
 			const confFiles = (dnsmasqEntries || [])
 				.filter(e => e.type === 'file' && e.name.endsWith('.conf'))
 				.map(e => fs.read('/etc/dnsmasq.d/' + e.name).catch(() => ''));
 
 			return Promise.all(confFiles).then(confTexts => {
 				parseDnsmasqConfs(confTexts, ports);
+				if (uci.sections('unbound', 'port_filter_aaaa').length === 0) {
+					const sorted = Object.values(ports).sort((a, b) => Number(a.port) - Number(b.port));
+					for (const info of sorted) {
+						const sid = uci.add('unbound', 'port_filter_aaaa');
+						uci.set('unbound', sid, 'port', info.port);
+						uci.set('unbound', sid, 'mode', srvFilterModes[info.port] || 'off');
+					}
+				}
 				return { ports };
 			});
 		});

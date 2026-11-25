@@ -889,3 +889,42 @@ msgstr "按域名后缀匹配的 AAAA 过滤规则，优先级高于上方端口
 
 msgid "Domain"
 msgstr "域名"
+
+msgid "ISP DNS Groups"
+msgstr "运营商 DNS 分组"
+
+msgid "Active multi-ISP categorized forwarding groups and upstream DNS servers managed by mwan3 / unbound-control."
+msgstr "由 mwan3 / unbound-control 管理的当前多运营商分类转发分组及上游 DNS 服务器。"
+
+msgid "Forward Zone"
+msgstr "转发区域"
+
+msgid "ISP DNS Group"
+msgstr "运营商 DNS 分组"
+
+msgid "Upstream DNS Servers"
+msgstr "上游 DNS 服务器"
+
+msgid "Default / Active Primary ISP"
+msgstr "默认 / 当前主运营商"
+
+msgid "GFW / PT"
+msgstr "GFW / PT"
+
+msgid "China Unicom (chinaunicom)"
+msgstr "中国联通 (chinaunicom)"
+
+msgid "China Mobile (chinamobile)"
+msgstr "中国移动 (chinamobile)"
+
+msgid "China Telecom (chinatelecom)"
+msgstr "中国电信 (chinatelecom)"
+
+msgid "China Broadnet (chinabroadnet)"
+msgstr "中国广电 (chinabroadnet)"
+
+msgid "4G/LTE (lte)"
+msgstr "4G/LTE (lte)"
+
+msgid "(none / root recursion)"
+msgstr "（无 / 根递归）"

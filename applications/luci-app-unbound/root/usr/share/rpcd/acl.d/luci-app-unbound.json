@@ -5,6 +5,8 @@
 			"file": {
 				"/etc/config/unbound": ["read"],
 				"/etc/unbound/*": ["read"],
+				"/etc/dnsmasq.d": ["list"],
+				"/etc/dnsmasq.d/*": ["read"],
 				"/tmp/resolv.conf.auto": ["read"],
 				"/tmp/resolv.conf.d/*": ["read"],
 				"/var/lib/unbound/*": ["read"],

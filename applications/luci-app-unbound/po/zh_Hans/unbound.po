@@ -868,3 +868,24 @@ msgstr "域名列表：从不过滤 AAAA (off)"
 
 msgid "Suffix-matched domains excluded from port/parent-domain AAAA filtering"
 msgstr "按后缀匹配的域名，从端口或父域名的 AAAA 过滤规则中排除"
+
+msgid "Configure Unbound AAAA filtering by listening port or specific domain. Specific domain rules (longest suffix match) override port rules."
+msgstr "按监听端口或特定域名配置 Unbound 的 AAAA 过滤规则。特定域名规则（最长后缀匹配）优先级高于端口规则。"
+
+msgid "Port AAAA Filter Rules"
+msgstr "按端口过滤 AAAA 规则"
+
+msgid "Override or define AAAA filtering mode for Unbound listening ports (ports and associated dnsmasq nftsets are auto-detected)."
+msgstr "覆盖或定义 Unbound 监听端口的 AAAA 过滤模式（自动识别端口及关联的 dnsmasq nftset）。"
+
+msgid "Filter Mode"
+msgstr "过滤模式"
+
+msgid "Domain AAAA Filter Rules"
+msgstr "按域名过滤 AAAA 规则"
+
+msgid "Per-domain AAAA filtering rules (suffix-matched). Overrides port-level settings above."
+msgstr "按域名后缀匹配的 AAAA 过滤规则，优先级高于上方端口级设置。"
+
+msgid "Domain"
+msgstr "域名"

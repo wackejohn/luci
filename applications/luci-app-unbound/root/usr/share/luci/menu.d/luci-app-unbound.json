@@ -40,6 +40,15 @@
 		}
 	},
 
+	"admin/services/unbound/filter-aaaa": {
+		"title": "AAAA Filter",
+		"order": 18,
+		"action": {
+			"type": "view",
+			"path": "unbound/filter-aaaa"
+		}
+	},
+
 	"admin/services/unbound/status": {
 		"title": "Status",
 		"order": 20,

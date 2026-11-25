@@ -832,3 +832,39 @@ msgstr "使用 <var>%s</var> 的默认证书"
 #~ "trigger is incorrectly set:"
 #~ msgstr ""
 #~ "注意：本地 DNS 配置为由 odhpcd 分配，但 odhpcd UCI 租约触发器设置不正确："
+
+msgid "AAAA Filter"
+msgstr "AAAA 过滤"
+
+msgid "GFW/PT Port (6054) AAAA Filter"
+msgstr "GFW/PT 端口 (6054) AAAA 过滤"
+
+msgid "Default AAAA filtering mode for port 6054 (gfw. zone); specific domain rules below take precedence"
+msgstr "6054 端口（gfw. 区域）的默认 AAAA 过滤模式；下方特定域名规则优先级更高"
+
+msgid "Filter when A record exists (has-a)"
+msgstr "存在 A 记录时过滤 (has-a)"
+
+msgid "Always filter AAAA (always)"
+msgstr "始终过滤 AAAA (always)"
+
+msgid "Disabled (off)"
+msgstr "关闭过滤 (off)"
+
+msgid "Domains: Filter when A exists (has-a)"
+msgstr "域名列表：存在 A 记录时过滤 (has-a)"
+
+msgid "Suffix-matched domains where AAAA is filtered only if an A record exists (IPv6-only domains pass through)"
+msgstr "按后缀匹配的域名，仅在存在 A 记录时过滤 AAAA（纯 IPv6 域名正常放行）"
+
+msgid "Domains: Always Filter AAAA (always)"
+msgstr "域名列表：始终过滤 AAAA (always)"
+
+msgid "Suffix-matched domains where AAAA records are always filtered"
+msgstr "按后缀匹配的域名，始终过滤 AAAA 记录"
+
+msgid "Domains: Never Filter AAAA (off)"
+msgstr "域名列表：从不过滤 AAAA (off)"
+
+msgid "Suffix-matched domains excluded from port/parent-domain AAAA filtering"
+msgstr "按后缀匹配的域名，从端口或父域名的 AAAA 过滤规则中排除"

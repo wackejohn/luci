@@ -21,10 +21,10 @@ const callRcInit = rpc.declare({
 
 const ISP_DEFAULTS = {
 	chinatelecom: { prio: 1 },
-	chinaunicom: { prio: 2, sec: 'cu', zone: 'cu.', port: '6055', servers: ['221.6.4.66', '58.240.57.33'] },
-	chinamobile: { prio: 3, sec: 'cm', zone: 'cm.', port: '6056', servers: ['112.4.0.55', '221.131.143.69'] },
-	chinabroadnet: { prio: 4, sec: 'cbn', zone: 'cbn.', port: '6057', servers: ['223.5.5.5', '119.29.29.29'] },
-	lte: { prio: 5, sec: 'lte', zone: 'lte.', port: '6058', servers: ['223.5.5.5', '119.29.29.29'] },
+	chinaunicom: { prio: 2, sec: 'cu', zone: 'cu.', port: '6055', servers: ['221.6.4.66', '58.240.57.33', '2408:8888::8', '2408:8000:aaaa::'] },
+	chinamobile: { prio: 3, sec: 'cm', zone: 'cm.', port: '6056', servers: ['112.4.0.55', '221.131.143.69', '2409:8020:2000::8', '2409:8020:2000::88'] },
+	chinabroadnet: { prio: 4, sec: 'cbn', zone: 'cbn.', port: '6057', servers: ['223.5.5.5', '119.29.29.29', '2400:3200::1', '240c::6666'] },
+	lte: { prio: 5, sec: 'lte', zone: 'lte.', port: '6058', servers: ['218.4.4.4', '218.2.2.2', '240e:5a::6666', '240e:5b::6666'] },
 };
 
 return view.extend({

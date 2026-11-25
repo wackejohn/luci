@@ -48,6 +48,7 @@ return view.extend({
 		s.tab('basic', _('Basic'));
 		if (manual === '0') {
 			s.tab('advanced', _('Advanced'));
+			s.tab('filter_aaaa', _('AAAA Filter'));
 			s.tab('dhcp', _('DHCP'));
 			s.tab('resource', _('Resource'));
 		}
@@ -284,6 +285,31 @@ return view.extend({
 			const stt = s.taboption('resource', form.Flag, 'extended_stats', _('Extended Statistics'),
 				_('Extended statistics are printed from unbound-control'));
 			stt.rmempty = false;
+
+			// AAAA Filter tab
+			const gfwFa = s.taboption('filter_aaaa', form.ListValue, 'gfw_filter_aaaa',
+				_('GFW/PT Port (6054) AAAA Filter'),
+				_('Default AAAA filtering mode for port 6054 (gfw. zone); specific domain rules below take precedence'));
+			gfwFa.optional = true;
+			gfwFa.default = 'has-a';
+			gfwFa.value('has-a', _('Filter when A record exists (has-a)'));
+			gfwFa.value('always', _('Always filter AAAA (always)'));
+			gfwFa.value('off', _('Disabled (off)'));
+
+			const faHasA = s.taboption('filter_aaaa', form.DynamicList, 'domain_filter_aaaa_has_a',
+				_('Domains: Filter when A exists (has-a)'),
+				_('Suffix-matched domains where AAAA is filtered only if an A record exists (IPv6-only domains pass through)'));
+			faHasA.placeholder = 'youtube.com';
+
+			const faAlways = s.taboption('filter_aaaa', form.DynamicList, 'domain_filter_aaaa_always',
+				_('Domains: Always Filter AAAA (always)'),
+				_('Suffix-matched domains where AAAA records are always filtered'));
+			faAlways.placeholder = 'example.com';
+
+			const faOff = s.taboption('filter_aaaa', form.DynamicList, 'domain_filter_aaaa_off',
+				_('Domains: Never Filter AAAA (off)'),
+				_('Suffix-matched domains excluded from port/parent-domain AAAA filtering'));
+			faOff.placeholder = 'ipv6.google.com';
 		}
 
 		return m.render();

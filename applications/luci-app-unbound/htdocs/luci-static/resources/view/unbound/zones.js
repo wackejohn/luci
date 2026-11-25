@@ -27,7 +27,7 @@ return view.extend({
 			uci.load('unbound'),
 		]).then(([resolv, logerr]) => ({
 			resolvContent: resolv || '',
-			logerr: logerr ? logerr.trim().slice(-250) : null,
+			logerr: (logerr && logerr.stdout) ? logerr.stdout.trim().slice(-250) : null,
 		}));
 	},
 

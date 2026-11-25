@@ -19,6 +19,14 @@ const callRcInit = rpc.declare({
 	expect: { result: false }
 });
 
+const ISP_DEFAULTS = {
+	chinatelecom: { prio: 1 },
+	chinaunicom: { prio: 2, sec: 'cu', zone: 'cu.', port: '6055', servers: ['221.6.4.66', '58.240.57.33'] },
+	chinamobile: { prio: 3, sec: 'cm', zone: 'cm.', port: '6056', servers: ['112.4.0.55', '221.131.143.69'] },
+	chinabroadnet: { prio: 4, sec: 'cbn', zone: 'cbn.', port: '6057', servers: ['223.5.5.5', '119.29.29.29'] },
+	lte: { prio: 5, sec: 'lte', zone: 'lte.', port: '6058', servers: ['223.5.5.5', '119.29.29.29'] },
+};
+
 return view.extend({
 	load() {
 		return Promise.all([
@@ -27,6 +35,7 @@ return view.extend({
 			fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_forwards']).catch(() => ''),
 			fs.read('/etc/unbound/unbound_srv.conf').catch(() => ''),
 			uci.load('unbound'),
+			uci.load('mwan3').catch(() => null),
 		]).then(([resolv, logerr, forwards, srvText]) => {
 			const liveForwards = {};
 			for (const raw of (forwards || '').split('\n')) {
@@ -42,16 +51,63 @@ return view.extend({
 					srvPorts[z] = m[1];
 				}
 			}
+
+			const configuredIsps = new Set();
+			const ispPrio = {};
+			for (const sec of uci.sections('mwan3', 'interface')) {
+				if (sec.enabled === '0' || !sec.isp)
+					continue;
+				configuredIsps.add(sec.isp);
+				const defPrio = (ISP_DEFAULTS[sec.isp] && ISP_DEFAULTS[sec.isp].prio) || 100;
+				const p = sec.isp_priority ? Number(sec.isp_priority) : defPrio;
+				if (ispPrio[sec.isp] === undefined || p < ispPrio[sec.isp])
+					ispPrio[sec.isp] = p;
+			}
+
+			let primaryIsp = null;
+			let bestPrio = 9999;
+			for (const [ispName, p] of Object.entries(ispPrio)) {
+				if (p < bestPrio) {
+					bestPrio = p;
+					primaryIsp = ispName;
+				}
+			}
+
+			/* Auto-add missing secondary ISP zones configured in mwan3 interfaces */
+			const existingIsps = new Set();
+			for (const z of uci.sections('unbound', 'zone')) {
+				if (z.isp)
+					existingIsps.add(z.isp);
+			}
+			for (const ispName of configuredIsps) {
+				if (ispName === primaryIsp || existingIsps.has(ispName))
+					continue;
+				const def = ISP_DEFAULTS[ispName];
+				if (def && def.sec && !uci.get('unbound', def.sec)) {
+					uci.add('unbound', 'zone', def.sec);
+					uci.set('unbound', def.sec, 'enabled', '1');
+					uci.set('unbound', def.sec, 'fallback', '0');
+					uci.set('unbound', def.sec, 'zone_type', 'forward_zone');
+					uci.set('unbound', def.sec, 'zone_name', [def.zone]);
+					uci.set('unbound', def.sec, 'fwd_port', def.port);
+					uci.set('unbound', def.sec, 'isp', ispName);
+					uci.set('unbound', def.sec, 'server', def.servers);
+					uci.set('unbound', def.sec, 'dns_assist', 'none');
+				}
+			}
+
 			return {
 				resolvContent: resolv || '',
 				logerr: (logerr && logerr.stdout) ? logerr.stdout.trim().slice(-250) : null,
 				liveForwards,
 				srvPorts,
+				configuredIsps,
+				primaryIsp,
 			};
 		});
 	},
 
-	render({resolvContent, logerr, liveForwards, srvPorts}) {
+	render({resolvContent, logerr, liveForwards, srvPorts, configuredIsps, primaryIsp}) {
 		const m = new form.Map('unbound');
 
 		daemon_enabled = uci.get('unbound', 'ub_main', 'enabled');
@@ -66,6 +122,12 @@ return view.extend({
 		s.anonymous = false;
 		s.addremove = true;
 		s.sortable = true;
+		s.filter = function(section_id) {
+			const zIsp = uci.get('unbound', section_id, 'isp');
+			if (zIsp && configuredIsps.size > 0 && !configuredIsps.has(zIsp))
+				return false;
+			return true;
+		};
 
 		s.extedit = L.url(`admin/services/unbound/zone-details/%s`);
 
@@ -108,7 +170,8 @@ return view.extend({
 			const list = Array.isArray(raw) ? raw : raw?.split(/\s+/) || [];
 			const firstZ = list[0] ? (list[0].endsWith('.') ? list[0] : (list[0] + '.')) : '';
 			const portVal = p || srvPorts[firstZ] || (firstZ === '.' ? '6053' : '-');
-			return isp ? `<var>${portVal}</var> (${isp})` : `<var>${portVal}</var>`;
+			const ispVal = isp || (firstZ === '.' ? primaryIsp : null);
+			return ispVal ? `<var>${portVal}</var> (${ispVal})` : `<var>${portVal}</var>`;
 		};
 
 		const servers = s.option(form.DummyValue, 'server', _('Servers'));

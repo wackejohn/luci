@@ -2163,3 +2163,93 @@ msgstr "运营商优先级"
 
 msgid "Lower number means higher priority for default DNS (defaults: chinatelecom=1, chinaunicom=2, chinamobile=3, chinabroadnet=4, lte=5)"
 msgstr "数值越小，作为默认 DNS 的优先级越高（默认：chinatelecom=1, chinaunicom=2, chinamobile=3, chinabroadnet=4, lte=5）"
+
+msgid "List Update"
+msgstr "规则列表更新"
+
+msgid "MultiWAN Manager - List Update"
+msgstr "MultiWAN 管理器 - 规则列表更新"
+
+msgid "Automatically update ISP IP lists (nftsets), Telegram CIDRs, and GFWList dnsmasq rules (preserving custom.conf) with persistent update logging."
+msgstr "自动更新运营商 IP 列表（nftset）、Telegram CIDR 与 GFWList dnsmasq 规则（自动避开 custom.conf 冲突），并记录持久化更新日志。"
+
+msgid "Auto-Update Settings"
+msgstr "自动更新设置"
+
+msgid "Enable Scheduled Update"
+msgstr "启用定时自动更新"
+
+msgid "Enable periodic background updates via cron"
+msgstr "通过 cron 定期在后台自动更新规则列表"
+
+msgid "Cron Schedule"
+msgstr "定时计划 (Cron)"
+
+msgid "Standard 5-field cron expression (default: daily at 04:30)"
+msgstr "标准 5 字段 cron 表达式（默认：每天凌晨 04:30）"
+
+msgid "Update ISP nftsets"
+msgstr "更新运营商 nftset"
+
+msgid "Update China Telecom/Unicom/Mobile/China/CERNET/Tietong IP lists and Telegram CIDRs"
+msgstr "更新电信/联通/移动/国内/教育网/铁通 IP 列表以及 Telegram CIDR"
+
+msgid "Update GFWList"
+msgstr "更新 GFWList"
+
+msgid "Fetch GFWList and regenerate /etc/dnsmasq.d/gfwlist.conf without conflicting with custom.conf"
+msgstr "拉取 GFWList 并重新生成 /etc/dnsmasq.d/gfwlist.conf，自动排除与 custom.conf 冲突的域名"
+
+msgid "GFWList DNS Port"
+msgstr "GFWList 转发端口"
+
+msgid "Unbound listening port for GFWList queries"
+msgstr "用于 GFWList 域名解析的 Unbound 监听端口"
+
+msgid "GFWList IPv4 nftset"
+msgstr "GFWList IPv4 nftset 名称"
+
+msgid "GFWList IPv6 nftset"
+msgstr "GFWList IPv6 nftset 名称"
+
+msgid "ISP IP List Base URL"
+msgstr "运营商 IP 列表源基地址"
+
+msgid "Telegram CIDR URL"
+msgstr "Telegram CIDR 源地址"
+
+msgid "GFWList URL"
+msgstr "GFWList 源地址"
+
+msgid "Extra GFWList Domains"
+msgstr "额外加入 GFWList 的域名"
+
+msgid "Additional domains to include in gfwlist.conf"
+msgstr "额外追加到 gfwlist.conf 中的域名"
+
+msgid "Excluded GFWList Domains"
+msgstr "从 GFWList 排除的域名"
+
+msgid "Domains to exclude from gfwlist.conf (custom.conf domains are excluded automatically)"
+msgstr "从 gfwlist.conf 中排除的域名（custom.conf 中的域名已自动排除）"
+
+msgid "Started list update task (%s)... Check log below."
+msgstr "已启动列表更新任务（%s）... 请查看下方日志。"
+
+msgid "Update task exited with code %d"
+msgstr "更新任务退出，返回码：%d"
+
+msgid "No update logs yet."
+msgstr "暂无更新日志。"
+
+msgid "Failed to run update: %s"
+msgstr "执行更新失败：%s"
+
+msgid "Update All Now"
+msgstr "立即更新全部"
+
+msgid "Clear Log"
+msgstr "清空日志"
+
+msgid "Manual Update & Log"
+msgstr "手动更新与更新日志"

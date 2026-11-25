@@ -87,6 +87,9 @@
 				],
 				"/etc/dnsmasq.d/*": [
 					"read"
+				],
+				"/var/log/mwan3-list-update.log": [
+					"read"
 				]
 			},
 			"ubus": {
@@ -115,6 +118,12 @@
 					"remove"
 				],
 				"/etc/init.d/dnsmasq restart": [
+					"exec"
+				],
+				"/var/log/mwan3-list-update.log": [
+					"write"
+				],
+				"/lib/mwan3/mwan3-list-update.uc *": [
 					"exec"
 				],
 				"/usr/libexec/luci-mwan3 *": [

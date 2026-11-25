@@ -127,6 +127,14 @@
 			"path": "mwan3/network/dnsmasq"
 		}
 	},
+	"admin/network/mwan3/listupdate": {
+		"title": "List Update",
+		"order": 54,
+		"action": {
+			"type": "view",
+			"path": "mwan3/network/listupdate"
+		}
+	},
 	"admin/network/mwan3/simulator": {
 		"title": "Simulator",
 		"order": 55,

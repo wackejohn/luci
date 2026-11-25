@@ -128,15 +128,16 @@ return view.extend({
 		o = s.taboption('general', form.ListValue, 'isp', _('ISP'),
 			_('ISP group used for mwan3-driven Unbound DNS failover and ISP nftset management'));
 		o.value('', _('-- None --'));
-		o.value('ct', _('China Telecom (ct)'));
-		o.value('cu', _('China Unicom (cu)'));
-		o.value('cm', _('China Mobile (cm)'));
+		o.value('chinatelecom', _('China Telecom (chinatelecom)'));
+		o.value('chinaunicom', _('China Unicom (chinaunicom)'));
+		o.value('chinamobile', _('China Mobile (chinamobile)'));
+		o.value('chinabroadnet', _('China Broadnet (chinabroadnet)'));
 		o.value('lte', _('4G/LTE (lte)'));
 		o.rmempty = true;
 		o.optional = true;
 
 		o = s.taboption('general', form.Value, 'isp_priority', _('ISP Priority'),
-			_('Lower number means higher priority for default DNS (defaults: ct=1, cu=2, cm=3, lte=4)'));
+			_('Lower number means higher priority for default DNS (defaults: chinatelecom=1, chinaunicom=2, chinamobile=3, chinabroadnet=4, lte=5)'));
 		o.datatype = 'uinteger';
 		o.rmempty = true;
 		o.modalonly = true;

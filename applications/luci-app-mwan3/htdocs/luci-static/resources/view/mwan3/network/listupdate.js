@@ -70,7 +70,9 @@ return view.extend({
 		o.depends('update_gfwlist', '1');
 
 		o = s.option(form.Value, 'isp_url_base', _('ISP IP List Base URL'));
-		o.placeholder = 'https://raw.githubusercontent.com/gaoyifan/china-operator-ip/ip-lists';
+		o.placeholder = 'https://china-operator-ip.yfgao.com';
+		o.value('https://china-operator-ip.yfgao.com', 'https://china-operator-ip.yfgao.com (EdgeOne CN)');
+		o.value('https://gaoyifan.github.io/china-operator-ip', 'https://gaoyifan.github.io/china-operator-ip (GitHub Pages)');
 		o.rmempty = true;
 		o.depends('update_isp', '1');
 

@@ -1,6 +1,7 @@
 'use strict';
 
 import * as fs from 'fs';
+import * as uci from 'uci';
 
 function run_cli(args) {
 	let cmd = '/usr/bin/sms-manager-archive';
@@ -63,6 +64,19 @@ function set_cron(interval) {
 	return { ok: true, enabled: interval > 0, interval };
 }
 
+function get_delete_modem() {
+	let cursor = uci.cursor();
+	let v = cursor.get('sms_manager', '@sms_manager[0]', 'archive_delete_modem');
+	return (v == null || v == '' || v == '1');
+}
+
+function set_delete_modem(enabled) {
+	let cursor = uci.cursor();
+	cursor.set('sms_manager', '@sms_manager[0]', 'archive_delete_modem', enabled ? '1' : '0');
+	cursor.commit('sms_manager');
+	return { ok: true, delete_modem: !!enabled };
+}
+
 return {
 	sms_manager_archive: {
 		list: {
@@ -70,6 +84,7 @@ return {
 			call: function(req) {
 				let res = run_cli(['list', req.args.box || 'all']);
 				res.cron = get_cron();
+				res.delete_modem = get_delete_modem();
 				return res;
 			}
 		},
@@ -100,6 +115,12 @@ return {
 			args: { interval: 0 },
 			call: function(req) {
 				return set_cron(req.args.interval);
+			}
+		},
+		set_delete_modem: {
+			args: { enabled: true },
+			call: function(req) {
+				return set_delete_modem(req.args.enabled);
 			}
 		}
 	}

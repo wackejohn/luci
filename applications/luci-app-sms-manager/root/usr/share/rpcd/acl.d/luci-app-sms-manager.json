@@ -72,7 +72,7 @@
 			},
 			"ubus": {
 				"file": [ "read", "write", "remove" ],
-				"sms_manager_archive": [ "sync", "record_sent", "delete", "clear", "set_cron" ]
+				"sms_manager_archive": [ "sync", "record_sent", "delete", "clear", "set_cron", "set_delete_modem" ]
 			},
 			"uci": [ "sms_manager", "luci-app-sms-manager" ]
 		}

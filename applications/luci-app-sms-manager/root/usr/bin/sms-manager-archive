@@ -17,10 +17,12 @@ function get_config() {
 	let cursor = uci.cursor();
 	let dir = cursor.get('sms_manager', '@sms_manager[0]', 'archive_dir') || DEFAULT_DIR;
 	let readport = cursor.get('sms_manager', '@sms_manager[0]', 'readport') || '';
+	let del_opt = cursor.get('sms_manager', '@sms_manager[0]', 'archive_delete_modem');
+	let delete_modem = (del_opt == null || del_opt == '' || del_opt == '1');
 	dir = replace(dir, /\/+$/, '');
 	if (!length(dir) || substr(dir, 0, 1) != '/')
 		dir = DEFAULT_DIR;
-	return { dir, readport };
+	return { dir, readport, delete_modem };
 }
 
 function ensure_dir(dir) {
@@ -136,6 +138,7 @@ function do_sync() {
 	let now = now_str();
 	let inbox_added = 0;
 	let sent_added = 0;
+	let synced_ids = [];
 
 	for (let spath in paths) {
 		let parts = split(spath, '/');
@@ -163,12 +166,14 @@ function do_sync() {
 		let is_sent = (state == 'sent' || state == 'sending' || pdu == 'submit');
 		let is_inbox = (state == 'received' || state == 'receiving' || pdu == 'deliver');
 
+		// Do not delete messages still in progress
+		let ready_to_delete = (state == 'sent' || state == 'received' || state == 'stored');
+
 		if (is_sent) {
 			let key = ts
 				? `sent|${number}|${ts}|${text}`
 				: `sent|${number}|ref:${msg_ref}|id:${sid}|${text}`;
 			if (!sent_keys[key]) {
-				// Also avoid duplicating a record_sent entry with same number+text within same day if no ts
 				let dup = false;
 				if (!ts) {
 					for (let existing in sent) {
@@ -194,6 +199,8 @@ function do_sync() {
 				}
 				sent_keys[key] = true;
 			}
+			if (ready_to_delete)
+				push(synced_ids, sid);
 		} else if (is_inbox) {
 			let key = `inbox|${number}|${ts}|${text}`;
 			if (!inbox_keys[key]) {
@@ -210,13 +217,24 @@ function do_sync() {
 				inbox_keys[key] = true;
 				inbox_added++;
 			}
+			if (ready_to_delete)
+				push(synced_ids, sid);
 		}
 	}
 
 	inbox = sort_newest(inbox);
 	sent = sort_newest(sent);
-	write_json_list(inbox_path, inbox);
-	write_json_list(sent_path, sent);
+	let ok_in = write_json_list(inbox_path, inbox);
+	let ok_sent = write_json_list(sent_path, sent);
+
+	let modem_deleted = 0;
+	if (cfg.delete_modem && ok_in && ok_sent && length(synced_ids) > 0) {
+		for (let sid in synced_ids) {
+			let rc = system(['/usr/bin/mmcli', '-m', modem, `--messaging-delete-sms=${sid}`]);
+			if (rc == 0)
+				modem_deleted++;
+		}
+	}
 
 	return {
 		ok: true,
@@ -225,6 +243,8 @@ function do_sync() {
 		sent_file: sent_path,
 		inbox_added,
 		sent_added,
+		modem_deleted,
+		delete_modem: cfg.delete_modem,
 		inbox_total: length(inbox),
 		sent_total: length(sent)
 	};

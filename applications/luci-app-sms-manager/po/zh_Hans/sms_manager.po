@@ -899,3 +899,21 @@ msgstr "操作"
 
 msgid "No archived messages yet. Click "Sync from Modem" to save SMS locally."
 msgstr "暂无本地归档短信，点击“从调制解调器同步”即可保存到本地。"
+
+msgid "No archived messages yet. Click Sync from Modem to save SMS locally."
+msgstr "暂无本地归档短信，点击“从调制解调器同步”即可保存到本地。"
+
+msgid "Modem SMS (Debug)"
+msgstr "调制解调器短信（调试）"
+
+msgid "Clear modem after sync"
+msgstr "同步后清除调制解调器短信"
+
+msgid "Auto-clear modem SMS after sync enabled"
+msgstr "已开启同步后自动清除调制解调器短信"
+
+msgid "Auto-clear modem SMS after sync disabled"
+msgstr "已关闭同步后自动清除调制解调器短信"
+
+msgid "Cleared from modem"
+msgstr "已从调制解调器清除"

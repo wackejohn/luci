@@ -33,6 +33,12 @@ var callSetCron = rpc.declare({
 	params: ['interval']
 });
 
+var callSetDeleteModem = rpc.declare({
+	object: 'sms_manager_archive',
+	method: 'set_delete_modem',
+	params: ['enabled']
+});
+
 function downloadBlob(filename, content, mime) {
 	var blob = new Blob([content], { type: mime });
 	var url = URL.createObjectURL(blob);
@@ -117,7 +123,7 @@ return view.extend({
 		if (!list.length) {
 			rows.push(E('tr', { 'class': 'tr' }, [
 				E('td', { 'class': 'td', 'colspan': '4', 'style': 'text-align:center;color:#888;padding:20px;' },
-					_('No archived messages yet. Click "Sync from Modem" to save SMS locally.'))
+					_('No archived messages yet. Click Sync from Modem to save SMS locally.'))
 			]));
 		} else {
 			list.forEach(function(item) {
@@ -169,6 +175,25 @@ return view.extend({
 			E('option', { 'value': '60', 'selected': cronInterval === '60' ? 'selected' : null }, _('Every 1 hour'))
 		]);
 
+		var delModemChecked = (self.archiveData.delete_modem !== false);
+		var delModemLabel = E('label', { 'style': 'display:inline-flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;' }, [
+			E('input', {
+				'type': 'checkbox',
+				'checked': delModemChecked ? 'checked' : null,
+				'change': function(ev) {
+					var on = !!ev.target.checked;
+					callSetDeleteModem(on).then(function(r) {
+						if (r && r.ok) {
+							self.archiveData.delete_modem = on;
+							ui.addTimeLimitedNotification(null, E('p', {},
+								on ? _('Auto-clear modem SMS after sync enabled') : _('Auto-clear modem SMS after sync disabled')), 4000, 'info');
+						}
+					});
+				}
+			}),
+			E('span', {}, _('Clear modem after sync'))
+		]);
+
 		var viewNode = E('div', { 'class': 'cbi-map' }, [
 			E('h2', {}, _('Local SMS Archive')),
 			E('div', { 'class': 'cbi-map-descr' },
@@ -199,6 +224,7 @@ return view.extend({
 						})
 					]),
 					E('div', { 'style': 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;' }, [
+						delModemLabel,
 						cronSelect,
 						E('button', {
 							'class': 'btn cbi-button-apply',
@@ -208,8 +234,10 @@ return view.extend({
 								callSync().then(function(r) {
 									btn.disabled = false;
 									if (r && r.ok) {
-										ui.addTimeLimitedNotification(null, E('p', {},
-											_('Synced successfully') + ': +' + r.inbox_added + ' ' + _('Inbox') + ', +' + r.sent_added + ' ' + _('Sent')), 5000, 'info');
+										var msg = _('Synced successfully') + ': +' + r.inbox_added + ' ' + _('Inbox') + ', +' + r.sent_added + ' ' + _('Sent');
+										if (r.modem_deleted > 0)
+											msg += ' (' + _('Cleared from modem') + ': ' + r.modem_deleted + ')';
+										ui.addTimeLimitedNotification(null, E('p', {}, msg), 5000, 'info');
 										return self.refreshData();
 									} else {
 										ui.addNotification(null, E('p', {}, (r && r.error) || _('Sync failed')), 'error');
@@ -266,7 +294,14 @@ return view.extend({
 			])
 		]);
 
-		setTimeout(function() { self.renderTable(); }, 0);
+		setTimeout(function() {
+			self.renderTable();
+			// Background sync on open so newly received SMS are archived and cleared immediately
+			L.resolveDefault(callSync(), null).then(function(r) {
+				if (r && r.ok && (r.inbox_added > 0 || r.sent_added > 0))
+					self.refreshData();
+			});
+		}, 0);
 		return viewNode;
 	},
 

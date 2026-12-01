@@ -363,6 +363,8 @@ return view.extend({
 					.then(function(listRes) {
 						
 						if (!listRes) {
+							let storageInfo = document.getElementById('storage-info');
+							if (storageInfo) storageInfo.innerHTML = 'SIM: 0 / Memory: 0';
 							let emptyRow = E('tr', { 'class': 'tr placeholder' }, [
 								E('td', { 'class': 'td', 'colspan': '4', 'style': 'text-align:center; padding:20px;' }, 
 									_('No SMS messages found')
@@ -382,6 +384,8 @@ return view.extend({
 						
 						
 						if (smsIds.length === 0) {
+							let storageInfo = document.getElementById('storage-info');
+							if (storageInfo) storageInfo.innerHTML = 'SIM: 0 / Memory: 0';
 							let emptyRow = E('tr', { 'class': 'tr placeholder' }, [
 								E('td', { 'class': 'td', 'colspan': '4', 'style': 'text-align:center; padding:20px;' }, 
 									_('No SMS messages found')

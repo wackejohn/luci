@@ -2253,3 +2253,36 @@ msgstr "清空日志"
 
 msgid "Manual Update & Log"
 msgstr "手动更新与更新日志"
+
+msgid "Stack"
+msgstr "协议栈"
+
+msgid "IPv6 disabled"
+msgstr "IPv6 已停用"
+
+msgid "Enable IPv6 (%s)"
+msgstr "启用 IPv6（%s）"
+
+msgid "Manage companion IPv6 interface %s together with %s. Shared tracking and ISP parameters are synced automatically."
+msgstr "将伴随 IPv6 接口 %s 与 %s 合并管理，共享的跟踪与运营商参数会自动同步。"
+
+msgid "IPv6 Tracking hostname or IP address"
+msgstr "IPv6 跟踪主机名或 IP 地址"
+
+msgid "Tracking targets for companion interface %s"
+msgstr "伴随接口 %s 的 IPv6 连通性跟踪目标"
+
+msgid "Source-NAT router-originated IPv6 traffic on %s (0/blank = off, 1 = primary GUA, or literal IPv6)."
+msgstr "对 %s 出口的路由器本机 IPv6 流量做 SNAT（0/留空=关闭，1=主全局地址，或填指定 IPv6 地址）。"
+
+msgid "NPTv6 prefix translation pool for %s (auto or /1-/64 prefix; blank = masquerade fallback)."
+msgstr "%s 的 NPTv6 1:1 前缀转换池（填 auto 或 /1-/64 前缀；留空则降级为伪装）。"
+
+msgid "Show separate IPv6 (_6) interfaces"
+msgstr "展开显示独立的 IPv6（_6）接口"
+
+msgid "Show separate IPv6 (_6) members"
+msgstr "展开显示独立的 IPv6（_6）成员"
+
+msgid "Mirror IPv4 priority order to paired IPv6 (_6) interfaces on save"
+msgstr "保存时自动将 IPv4 优先级同步镜像到对应的 IPv6（_6）接口"

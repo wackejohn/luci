@@ -4,8 +4,25 @@
 'require view';
 'require uci';
 'require ui';
+'require mwan3.dualstack as dualstack';
 'require mwan3.ipmath as ipmath';
 'require mwan3.validators as validators';
+
+var SHARED_V6_OPTS = [
+	'isp', 'isp_priority', 'initial_state', 'track_method', 'httping_ssl',
+	'reliability', 'count', 'size', 'max_ttl', 'check_quality',
+	'failure_latency', 'failure_loss', 'recovery_latency', 'recovery_loss',
+	'timeout', 'interval', 'failure_interval', 'keep_failure_interval',
+	'recovery_interval', 'down', 'up', 'flush_conntrack'
+];
+
+function syncSharedToV6(v4name, v6name) {
+	SHARED_V6_OPTS.forEach(function(opt) {
+		var val = uci.get('mwan3', v4name, opt);
+		if (val != null && val !== '')
+			uci.set('mwan3', v6name, opt, val);
+	});
+}
 
 return view.extend({
 	load: function() {
@@ -13,12 +30,14 @@ return view.extend({
 			L.resolveDefault(fs.stat('/usr/bin/httping'), {}),
 			L.resolveDefault(fs.stat('/usr/bin/nping'), {}),
 			L.resolveDefault(fs.stat('/usr/bin/arping'), {}),
-			uci.load('network')
+			uci.load('network'),
+			uci.load('mwan3')
 		]);
 	},
 
 	render: function (stats) {
 		let m, s, o;
+		var showSplit = localStorage.getItem('mwan3.splitIpv6Ifaces') === '1';
 
 		m = new form.Map('mwan3', _('MultiWAN Manager - Interfaces'),
 			_('Mwan3 requires that all interfaces have a unique metric configured in /etc/config/network.') + '<br />' +
@@ -30,6 +49,23 @@ return view.extend({
 		s.addremove = true;
 		s.anonymous = false;
 		s.nodescriptions = true;
+
+		s.cfgsections = function() {
+			var all = form.GridSection.prototype.cfgsections.apply(this, arguments);
+			if (showSplit) return all;
+			var pairs = dualstack.getUciPairs();
+			return all.filter(function(name) { return !pairs.v6ToV4[name]; });
+		};
+
+		var origHandleRemove = s.handleRemove;
+		s.handleRemove = function(section_id, ev) {
+			if (!showSplit) {
+				var pairs = dualstack.getUciPairs();
+				var v6 = pairs.v4ToV6[section_id];
+				if (v6) uci.remove('mwan3', v6);
+			}
+			return origHandleRemove.apply(this, arguments);
+		};
 
 		s.tab('general', _('General Settings'));
 		s.tab('ipv6', _('IPv6 Settings'));
@@ -58,6 +94,112 @@ return view.extend({
 		   save cannot strip a stored translation configuration. */
 
 		s.addModalOptions = function(modalSection, section_id) {
+			var curFam = uci.get('mwan3', section_id, 'family') || 'ipv4';
+			var isDualHost = (!showSplit && curFam === 'ipv4' && !section_id.endsWith('_6'));
+			var v6name = section_id + '_6';
+
+			if (isDualHost) {
+				var v6en = modalSection.taboption('ipv6', form.Flag, '_v6_enabled',
+					_('Enable IPv6 (%s)').format(v6name),
+					_('Manage companion IPv6 interface %s together with %s. Shared tracking and ISP parameters are synced automatically.').format(v6name, section_id));
+				v6en.rmempty = false;
+				v6en.cfgvalue = function() {
+					return uci.get('mwan3', v6name, 'enabled') === '1' ? '1' : '0';
+				};
+				v6en.write = function(sid, val) {
+					var exists = !!uci.get('mwan3', v6name);
+					if (val === '1') {
+						if (!exists) {
+							uci.add('mwan3', 'interface', v6name);
+							uci.set('mwan3', v6name, 'family', 'ipv6');
+						}
+						uci.set('mwan3', v6name, 'enabled', '1');
+						syncSharedToV6(sid, v6name);
+					} else if (exists) {
+						uci.set('mwan3', v6name, 'enabled', '0');
+					}
+				};
+
+				var v6trk = modalSection.taboption('ipv6', form.DynamicList, '_v6_track_ip',
+					_('IPv6 Tracking hostname or IP address'),
+					_('Tracking targets for companion interface %s').format(v6name));
+				v6trk.datatype = 'host';
+				v6trk.depends('_v6_enabled', '1');
+				v6trk.cfgvalue = function() {
+					return uci.get('mwan3', v6name, 'track_ip') || [];
+				};
+				v6trk.write = function(sid, val) {
+					if (!uci.get('mwan3', v6name)) return;
+					if (val && val.length)
+						uci.set('mwan3', v6name, 'track_ip', val);
+					else
+						uci.unset('mwan3', v6name, 'track_ip');
+				};
+				v6trk.remove = function() {
+					if (uci.get('mwan3', v6name))
+						uci.unset('mwan3', v6name, 'track_ip');
+				};
+
+				var v6snat = modalSection.taboption('ipv6', form.Value, '_v6_snat6', _('IPv6 SNAT'),
+					_('Source-NAT router-originated IPv6 traffic on %s (0/blank = off, 1 = primary GUA, or literal IPv6).').format(v6name));
+				v6snat.placeholder = '0';
+				v6snat.rmempty = true;
+				v6snat.depends('_v6_enabled', '1');
+				v6snat.cfgvalue = function() {
+					return uci.get('mwan3', v6name, 'snat6') || '';
+				};
+				v6snat.write = function(sid, val) {
+					if (!uci.get('mwan3', v6name)) return;
+					if (val && val.length) uci.set('mwan3', v6name, 'snat6', val);
+					else uci.unset('mwan3', v6name, 'snat6');
+				};
+				v6snat.remove = function() {
+					if (uci.get('mwan3', v6name)) uci.unset('mwan3', v6name, 'snat6');
+				};
+
+				if (uci.get('mwan3', 'globals', 'ipv6_routing') === 'on') {
+					var v6pool = modalSection.taboption('ipv6', form.Value, '_v6_translate_pool',
+						_('1:1 translation pool'),
+						_('NPTv6 prefix translation pool for %s (auto or /1-/64 prefix; blank = masquerade fallback).').format(v6name));
+					v6pool.value('auto');
+					v6pool.depends('_v6_enabled', '1');
+					v6pool.cfgvalue = function() {
+						return uci.get('mwan3', v6name, 'ipv6_translate_pool') || '';
+					};
+					v6pool.validate = function(sid, value) {
+						if (!value || value.length === 0 || value === 'auto') return true;
+						if (!validators.ipv6Cidr(value, 1, 64))
+							return _('Enter auto or an IPv6 prefix with a length between /1 and /64');
+						return true;
+					};
+					v6pool.write = function(sid, val) {
+						if (!uci.get('mwan3', v6name)) return;
+						if (val && val.length) uci.set('mwan3', v6name, 'ipv6_translate_pool', val);
+						else uci.unset('mwan3', v6name, 'ipv6_translate_pool');
+					};
+					v6pool.remove = function() {
+						if (uci.get('mwan3', v6name)) uci.unset('mwan3', v6name, 'ipv6_translate_pool');
+					};
+
+					var v6ula = modalSection.taboption('ipv6', form.DynamicList, '_v6_translate_ula',
+						_('ULA segments to carry'));
+					v6ula.value('auto');
+					v6ula.depends({ _v6_enabled: '1', _v6_translate_pool: /^./ });
+					v6ula.cfgvalue = function() {
+						return uci.get('mwan3', v6name, 'ipv6_translate_ula') || [];
+					};
+					v6ula.write = function(sid, val) {
+						if (!uci.get('mwan3', v6name)) return;
+						if (val && val.length) uci.set('mwan3', v6name, 'ipv6_translate_ula', val);
+						else uci.unset('mwan3', v6name, 'ipv6_translate_ula');
+					};
+					v6ula.remove = function() {
+						if (uci.get('mwan3', v6name)) uci.unset('mwan3', v6name, 'ipv6_translate_ula');
+					};
+				}
+				return;
+			}
+
 			if (uci.get('mwan3', 'globals', 'ipv6_routing') !== 'on')
 				return;
 
@@ -111,6 +253,32 @@ return view.extend({
 
 		o = s.taboption('general', form.Flag, 'enabled', _('Enabled'));
 		o.default = false;
+		o.write = function(section_id, val) {
+			uci.set('mwan3', section_id, 'enabled', val);
+			if (!showSplit) {
+				var pairs = dualstack.getUciPairs();
+				var v6 = pairs.v4ToV6[section_id];
+				if (v6) {
+					uci.set('mwan3', v6, 'enabled', val);
+					if (val === '1') syncSharedToV6(section_id, v6);
+				}
+			}
+		};
+
+		o = s.taboption('general', form.DummyValue, '_stack', _('Stack'));
+		o.modalonly = false;
+		o.textvalue = function(section_id) {
+			var fam = uci.get('mwan3', section_id, 'family') || 'ipv4';
+			if (!showSplit && fam === 'ipv4' && !section_id.endsWith('_6')) {
+				var v6 = section_id + '_6';
+				if (uci.get('mwan3', v6)) {
+					return uci.get('mwan3', v6, 'enabled') === '1'
+						? 'IPv4 + IPv6'
+						: 'IPv4 (' + _('IPv6 disabled') + ')';
+				}
+			}
+			return fam === 'ipv6' ? 'IPv6' : 'IPv4';
+		};
 
 		o = s.taboption('general', form.ListValue, 'initial_state', _('Initial state'),
 			_('Expect interface state on up event'));
@@ -379,14 +547,42 @@ return view.extend({
 		o = s.taboption('general', form.DummyValue, 'metric', _('Metric'),
 			_('This displays the metric assigned to this interface in /etc/config/network'));
 		o.rawhtml = true;
-		o.cfgvalue = function(s) {
-			var metric = uci.get('network', s, 'metric')
+		o.cfgvalue = function(sid) {
+			var metric = uci.get('network', sid, 'metric');
+			if (!showSplit && !sid.endsWith('_6') && uci.get('mwan3', sid + '_6')) {
+				var m6 = uci.get('network', sid + '_6', 'metric');
+				if (metric && m6)
+					return metric + ' / ' + m6;
+			}
 			if (metric)
 				return metric;
 			else
 				return _('No interface metric set!');
 		}
 
-		return m.render();
+		return m.render().then(function(node) {
+			var cb = E('input', {
+				'type': 'checkbox',
+				'id': 'pref_split_ipv6_ifaces',
+				'change': function() {
+					localStorage.setItem('mwan3.splitIpv6Ifaces', this.checked ? '1' : '0');
+					window.location.reload();
+				}
+			});
+			cb.checked = showSplit;
+
+			var toolbar = E('div', { 'class': 'mwan3-pb-toolbar', 'style': 'margin-bottom:8px;' }, [
+				E('label', { 'for': 'pref_split_ipv6_ifaces', 'class': 'mwan3-pb-pref', 'style': 'display:inline-flex;align-items:center;gap:6px;cursor:pointer;' },
+					[ cb, _('Show separate IPv6 (_6) interfaces') ])
+			]);
+
+			var descr = node.querySelector('.cbi-map-descr');
+			if (descr && descr.parentNode)
+				descr.parentNode.insertBefore(toolbar, descr.nextSibling);
+			else
+				node.insertBefore(toolbar, node.firstChild);
+
+			return node;
+		});
 	}
 })

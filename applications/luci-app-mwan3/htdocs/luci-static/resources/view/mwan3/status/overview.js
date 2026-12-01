@@ -6,6 +6,7 @@
 'require dom';
 'require ui';
 'require mwan3.components as components';
+'require mwan3.dualstack as dualstack';
 'require mwan3.format as format';
 
 const callMwan3Status = rpc.declare({
@@ -19,12 +20,32 @@ function renderInterfaces(interfaces) {
 	if (!interfaces)
 		return [ components.emptyHint(_('No interfaces found')) ];
 
-	return Object.keys(interfaces).map(function(iface) {
-		var d = interfaces[iface];
-		var si = components.statusInfo(d);
+	return dualstack.groupRuntimeInterfaces(interfaces).map(function(entry) {
+		if (entry.dual) {
+			var si4 = components.statusInfo(entry.v4);
+			var si6 = components.statusInfo(entry.v6);
+			var sev = dualstack.combineSeverity(si4.severity, si6.severity);
 
+			var line4 = [ E('strong', {}, 'IPv4: '), components.statusText(si4.label, si4.severity) ];
+			if (si4.duration != null)
+				line4.push(' (' + format.formatDuration(si4.duration) + ')');
+
+			var line6 = [ E('strong', {}, 'IPv6: '), components.statusText(si6.label, si6.severity) ];
+			if (si6.duration != null)
+				line6.push(' (' + format.formatDuration(si6.duration) + ')');
+
+			var children = [
+				E('div', {}, [ E('strong', {}, _('Interface') + ': '), entry.name ]),
+				E('div', {}, line4),
+				E('div', {}, line6),
+			];
+			return components.card(sev, children, 'mwan3-card--sm');
+		}
+
+		var d = entry.data;
+		var si = components.statusInfo(d);
 		var children = [
-			E('div', {}, [ E('strong', {}, _('Interface') + ': '), iface ]),
+			E('div', {}, [ E('strong', {}, _('Interface') + ': '), entry.name ]),
 			E('div', {}, [ E('strong', {}, _('Status') + ': '), components.statusText(si.label, si.severity) ]),
 		];
 

@@ -89,8 +89,43 @@ return view.extend({
 		 * orphans when auto-delete is on, then save and reload. When auto-delete
 		 * is off and orphans remain, offer them for selective deletion.
 		 */
-		function applyPolicy(editor) {
+		function applyPolicy(editor, syncIpv6FromIpv4) {
 			var spec = editor.getValue();
+
+			if (syncIpv6FromIpv4) {
+				var existingMembers = {};
+				uci.sections('mwan3', 'member').forEach(function(mbr) {
+					var k = (mbr.interface || '') + '|' + (mbr.metric || '1') + '|' + (mbr.weight || '1');
+					existingMembers[k] = mbr['.name'];
+				});
+				spec.membersToCreate.forEach(function(mb) {
+					existingMembers[mb.iface + '|' + mb.metric + '|' + mb.weight] = mb.name;
+				});
+
+				// Keep all IPv4 members and mirror each to its paired _6 interface if present
+				var v4Members = [];
+				var v6Mirrors = [];
+				spec.useMembers.forEach(function(mname) {
+					var info = memberInfo[mname] || spec.membersToCreate.find(function(x) { return x.name === mname; });
+					if (!info) return;
+					var fam = info.family || ifaceFamily[info.iface] || 'ipv4';
+					if (fam !== 'ipv4') return;
+					v4Members.push(mname);
+
+					var v6iface = info.iface + '_6';
+					if (ifaceFamily[v6iface] === 'ipv6') {
+						var k6 = v6iface + '|' + info.metric + '|' + info.weight;
+						var m6 = existingMembers[k6];
+						if (!m6) {
+							m6 = v6iface + '_m' + info.metric + '_w' + info.weight;
+							spec.membersToCreate.push({ name: m6, iface: v6iface, metric: info.metric, weight: info.weight });
+							existingMembers[k6] = m6;
+						}
+						v6Mirrors.push(m6);
+					}
+				});
+				spec.useMembers = v4Members.concat(v6Mirrors);
+			}
 
 			spec.membersToCreate.forEach(function(mb) {
 				uci.add('mwan3', 'member', mb.name);
@@ -185,11 +220,19 @@ return view.extend({
 
 			var body = editor.render();
 
+			var syncV6Cb = E('input', { 'type': 'checkbox', 'id': 'mwan3_pb_sync_v6' });
+			var syncV6Row = E('div', { 'style': 'margin:8px 0;' }, [
+				E('label', { 'for': 'mwan3_pb_sync_v6', 'style': 'display:inline-flex;align-items:center;gap:6px;cursor:pointer;' }, [
+					syncV6Cb,
+					_('Mirror IPv4 priority order to paired IPv6 (_6) interfaces on save')
+				])
+			]);
+
 			var saveBtn = E('button', {
 				'class': 'cbi-button cbi-button-save',
 				'click': ui.createHandlerFn(this, function() {
 					if (!editor.isValid()) return;
-					return applyPolicy(editor);
+					return applyPolicy(editor, !!syncV6Cb.checked);
 				})
 			}, _('Save'));
 
@@ -198,6 +241,7 @@ return view.extend({
 
 			ui.showModal(_('Policy Builder'), [
 				body,
+				syncV6Row,
 				E('div', { 'class': 'mwan3-pb-actions' }, [
 					E('button', {
 						'class': 'cbi-button',

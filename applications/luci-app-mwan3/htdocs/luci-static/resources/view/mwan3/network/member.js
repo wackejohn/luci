@@ -4,6 +4,7 @@
 'require uci';
 'require ui';
 'require mwan3.components as components';
+'require mwan3.dualstack as dualstack';
 'require mwan3.validators as validators';
 
 return view.extend({
@@ -17,6 +18,7 @@ return view.extend({
 		components.loadStyle();
 
 		let m, s, o;
+		var showSplit = localStorage.getItem('mwan3.splitIpv6Members') === '1';
 
 		m = new form.Map('mwan3', _('MultiWAN Manager - Members'),
 			_('Members are profiles attaching a metric and weight to an MWAN interface.') + '<br />' +
@@ -27,6 +29,23 @@ return view.extend({
 		s.addremove = true;
 		s.anonymous = false;
 		s.nodescriptions = true;
+
+		s.cfgsections = function() {
+			var all = form.GridSection.prototype.cfgsections.apply(this, arguments);
+			if (showSplit) return all;
+			var pairs = dualstack.getUciMemberPairs();
+			return all.filter(function(name) { return !pairs.v6ToV4[name]; });
+		};
+
+		var origRemove = s.handleRemove;
+		s.handleRemove = function(section_id, ev) {
+			if (!showSplit) {
+				var pairs = dualstack.getUciMemberPairs();
+				var m6 = pairs.v4ToV6[section_id];
+				if (m6) uci.remove('mwan3', m6);
+			}
+			return origRemove.apply(this, arguments);
+		};
 
 		/* This name length error check can likely be removed when mwan3 migrates to nftables */
 		s.renderSectionAdd = function(extra_class) {
@@ -50,14 +69,66 @@ return view.extend({
 			o.value(value);
 		}
 
+		o = s.option(form.DummyValue, '_stack', _('Stack'));
+		o.modalonly = false;
+		o.textvalue = function(section_id) {
+			if (!showSplit) {
+				var pairs = dualstack.getUciMemberPairs();
+				if (pairs.v4ToV6[section_id])
+					return 'IPv4 + IPv6';
+			}
+			var iface = uci.get('mwan3', section_id, 'interface') || '';
+			var fam = uci.get('mwan3', iface, 'family') || 'ipv4';
+			return fam === 'ipv6' ? 'IPv6' : 'IPv4';
+		};
+
 		o = s.option(form.Value, 'metric', _('Metric'),
 			_('Acceptable values: 1-256. Defaults to 1 if not set'));
 		o.datatype = 'range(1, 256)';
+		o.write = function(section_id, val) {
+			uci.set('mwan3', section_id, 'metric', val);
+			if (!showSplit) {
+				var pairs = dualstack.getUciMemberPairs();
+				var m6 = pairs.v4ToV6[section_id];
+				if (m6) uci.set('mwan3', m6, 'metric', val);
+			}
+		};
 
 		o = s.option(form.Value, 'weight', _('Weight'),
 			_('Acceptable values: 1-1000. Defaults to 1 if not set'));
 		o.datatype = 'range(1, 1000)';
+		o.write = function(section_id, val) {
+			uci.set('mwan3', section_id, 'weight', val);
+			if (!showSplit) {
+				var pairs = dualstack.getUciMemberPairs();
+				var m6 = pairs.v4ToV6[section_id];
+				if (m6) uci.set('mwan3', m6, 'weight', val);
+			}
+		};
 
-		return m.render();
+		return m.render().then(function(node) {
+			var cb = E('input', {
+				'type': 'checkbox',
+				'id': 'pref_split_ipv6_members',
+				'change': function() {
+					localStorage.setItem('mwan3.splitIpv6Members', this.checked ? '1' : '0');
+					window.location.reload();
+				}
+			});
+			cb.checked = showSplit;
+
+			var toolbar = E('div', { 'class': 'mwan3-pb-toolbar', 'style': 'margin-bottom:8px;' }, [
+				E('label', { 'for': 'pref_split_ipv6_members', 'class': 'mwan3-pb-pref', 'style': 'display:inline-flex;align-items:center;gap:6px;cursor:pointer;' },
+					[ cb, _('Show separate IPv6 (_6) members') ])
+			]);
+
+			var descr = node.querySelector('.cbi-map-descr');
+			if (descr && descr.parentNode)
+				descr.parentNode.insertBefore(toolbar, descr.nextSibling);
+			else
+				node.insertBefore(toolbar, node.firstChild);
+
+			return node;
+		});
 	}
 })

@@ -42,7 +42,8 @@
 			"uci": [ "sms_manager", "luci-app-sms-manager" ],
 			"ubus": {
 				"file": [ "read" ],
-				"sms_manager_sms_forward": [ "forward" ]
+				"sms_manager_sms_forward": [ "forward" ],
+				"sms_manager_archive": [ "list" ]
 			}
 		},
 		"write": {
@@ -70,7 +71,8 @@
 				"/etc/modem/sms_manager_ussdcodes/*": [ "write" ]
 			},
 			"ubus": {
-				"file": [ "read", "write", "remove" ]
+				"file": [ "read", "write", "remove" ],
+				"sms_manager_archive": [ "sync", "record_sent", "delete", "clear", "set_cron" ]
 			},
 			"uci": [ "sms_manager", "luci-app-sms-manager" ]
 		}

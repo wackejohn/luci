@@ -38,6 +38,15 @@
 			"path": "modem/sms_manager_sendsms"
 		}
 	},
+
+	"admin/modem/luci-app-sms-manager/sms_manager_archive": {
+		"title": "Local SMS Archive",
+		"order": 25,
+		"action": {
+			"type": "view",
+			"path": "modem/sms_manager_archive"
+		}
+	},
 	
 	"admin/modem/luci-app-sms-manager/sms_manager_sendussd": {
 		"title": "USSD Codes",

@@ -827,3 +827,75 @@ msgid "All files deleted successfully"
 msgstr "所有文件删除成功"
 
 
+
+msgid "Send Messages"
+msgstr "发送消息"
+
+msgid "Local SMS Archive"
+msgstr "本地短信归档"
+
+msgid "Store ModemManager SMS locally on the router, separated into Inbox and Sent files."
+msgstr "将 ModemManager 短信按收件箱与已发送分类持久化存储到路由器本地文件。"
+
+msgid "Inbox"
+msgstr "收件箱"
+
+msgid "Sent"
+msgstr "已发送"
+
+msgid "Search number or text..."
+msgstr "搜索号码或内容..."
+
+msgid "Auto Sync: Off"
+msgstr "自动同步：关闭"
+
+msgid "Every 5 min"
+msgstr "每 5 分钟同步"
+
+msgid "Every 15 min"
+msgstr "每 15 分钟同步"
+
+msgid "Every 1 hour"
+msgstr "每 1 小时同步"
+
+msgid "Auto archive sync enabled"
+msgstr "已开启定时自动归档同步"
+
+msgid "Auto archive sync disabled"
+msgstr "已关闭定时自动归档同步"
+
+msgid "Sync from Modem"
+msgstr "从调制解调器同步"
+
+msgid "Synced successfully"
+msgstr "同步完成"
+
+msgid "Sync failed"
+msgstr "同步失败"
+
+msgid "Export JSON"
+msgstr "导出 JSON"
+
+msgid "Export CSV"
+msgstr "导出 CSV"
+
+msgid "Clear Box"
+msgstr "清空当前列表"
+
+msgid "Clear all archived messages in current box?"
+msgstr "确定清空当前分类下的所有本地归档短信吗？"
+
+msgid "Local file"
+msgstr "本地存储文件"
+
+msgid "Number"
+msgstr "号码"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Action"
+msgstr "操作"
+
+msgid "No archived messages yet. Click "Sync from Modem" to save SMS locally."
+msgstr "暂无本地归档短信，点击“从调制解调器同步”即可保存到本地。"

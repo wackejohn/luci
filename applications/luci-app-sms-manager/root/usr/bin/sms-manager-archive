@@ -1,0 +1,309 @@
+#!/usr/bin/ucode
+'use strict';
+
+import * as fs from 'fs';
+import * as uci from 'uci';
+
+const DEFAULT_DIR = '/etc/sms_archive';
+
+function now_str() {
+	let p = fs.popen('date "+%Y-%m-%d %H:%M:%S"', 'r');
+	let s = p ? trim(p.read('all') || '') : '';
+	if (p) p.close();
+	return s;
+}
+
+function get_config() {
+	let cursor = uci.cursor();
+	let dir = cursor.get('sms_manager', '@sms_manager[0]', 'archive_dir') || DEFAULT_DIR;
+	let readport = cursor.get('sms_manager', '@sms_manager[0]', 'readport') || '';
+	dir = replace(dir, /\/+$/, '');
+	if (!length(dir) || substr(dir, 0, 1) != '/')
+		dir = DEFAULT_DIR;
+	return { dir, readport };
+}
+
+function ensure_dir(dir) {
+	if (!fs.stat(dir))
+		system(['mkdir', '-p', dir]);
+}
+
+function read_json_list(path) {
+	let f = fs.open(path, 'r');
+	if (!f)
+		return [];
+	let raw = f.read('all');
+	f.close();
+	if (!raw || !length(trim(raw)))
+		return [];
+	try {
+		let d = json(raw);
+		return type(d) == 'array' ? d : [];
+	} catch (e) {
+		return [];
+	}
+}
+
+function write_json_list(path, arr) {
+	let tmp = path + '.tmp';
+	let f = fs.open(tmp, 'w');
+	if (!f)
+		return false;
+	f.write(sprintf('%.2J\n', arr));
+	f.close();
+	fs.rename(tmp, path);
+	return true;
+}
+
+function run_json(cmd) {
+	let p = fs.popen(cmd, 'r');
+	if (!p)
+		return null;
+	let raw = p.read('all');
+	p.close();
+	if (!raw || !length(trim(raw)))
+		return null;
+	try {
+		return json(raw);
+	} catch (e) {
+		return null;
+	}
+}
+
+function detect_modem_num(readport) {
+	if (readport && length(readport) > 0) {
+		let parts = split(readport, '/');
+		let last = parts[length(parts) - 1];
+		if (match(last, /^[0-9]+$/))
+			return last;
+	}
+	let d = run_json('/usr/bin/mmcli -L -J 2>/dev/null');
+	if (d && type(d['modem-list']) == 'array' && length(d['modem-list']) > 0) {
+		let parts = split(d['modem-list'][0], '/');
+		let last = parts[length(parts) - 1];
+		if (match(last, /^[0-9]+$/))
+			return last;
+	}
+	return null;
+}
+
+function normalize_ts(ts) {
+	if (!ts || ts == '--')
+		return '';
+	// e.g. 2024-09-19T19:27:44+08 -> 2024-09-19 19:27:44
+	let m = match(ts, /^([0-9]{4}-[0-9]{2}-[0-9]{2})[T ]([0-9]{2}:[0-9]{2}:[0-9]{2})/);
+	if (m)
+		return m[1] + ' ' + m[2];
+	return ts;
+}
+
+function sort_newest(arr) {
+	return sort(arr, (a, b) => {
+		let ta = a.timestamp || a.saved_at || '';
+		let tb = b.timestamp || b.saved_at || '';
+		if (ta == tb)
+			return (b.sms_id || '') > (a.sms_id || '') ? 1 : ((b.sms_id || '') < (a.sms_id || '') ? -1 : 0);
+		return tb > ta ? 1 : -1;
+	});
+}
+
+function do_sync() {
+	let cfg = get_config();
+	ensure_dir(cfg.dir);
+	let modem = detect_modem_num(cfg.readport);
+	if (modem == null)
+		return { ok: false, error: 'No ModemManager modem found', dir: cfg.dir };
+
+	let list_data = run_json(`/usr/bin/mmcli -m ${modem} --messaging-list-sms -J 2>/dev/null`);
+	if (!list_data)
+		return { ok: false, error: 'Failed to list SMS from mmcli', dir: cfg.dir };
+
+	let paths = list_data['modem.messaging.sms'] || [];
+	let inbox_path = cfg.dir + '/inbox.json';
+	let sent_path = cfg.dir + '/sent.json';
+
+	let inbox = read_json_list(inbox_path);
+	let sent = read_json_list(sent_path);
+
+	let inbox_keys = {};
+	for (let item in inbox)
+		if (item.key) inbox_keys[item.key] = true;
+
+	let sent_keys = {};
+	for (let item in sent)
+		if (item.key) sent_keys[item.key] = true;
+
+	let now = now_str();
+	let inbox_added = 0;
+	let sent_added = 0;
+
+	for (let spath in paths) {
+		let parts = split(spath, '/');
+		let sid = parts[length(parts) - 1];
+		if (!match(sid, /^[0-9]+$/))
+			continue;
+
+		let sdata = run_json(`/usr/bin/mmcli -s ${sid} -J 2>/dev/null`);
+		if (!sdata || !sdata.sms)
+			continue;
+
+		let content = sdata.sms.content || {};
+		let props = sdata.sms.properties || {};
+		let number = content.number || '';
+		let text = content.text;
+		if (text == null || text == '--')
+			text = '';
+		let state = props.state || '';
+		let pdu = props['pdu-type'] || '';
+		let raw_ts = props.timestamp || '';
+		let ts = normalize_ts(raw_ts);
+		let storage = props.storage || '';
+		let msg_ref = props['message-reference'] || '';
+
+		let is_sent = (state == 'sent' || state == 'sending' || pdu == 'submit');
+		let is_inbox = (state == 'received' || state == 'receiving' || pdu == 'deliver');
+
+		if (is_sent) {
+			let key = ts
+				? `sent|${number}|${ts}|${text}`
+				: `sent|${number}|ref:${msg_ref}|id:${sid}|${text}`;
+			if (!sent_keys[key]) {
+				// Also avoid duplicating a record_sent entry with same number+text within same day if no ts
+				let dup = false;
+				if (!ts) {
+					for (let existing in sent) {
+						if (existing.number == number && existing.text == text && existing.sms_id == 'local') {
+							existing.sms_id = sid;
+							dup = true;
+							break;
+						}
+					}
+				}
+				if (!dup) {
+					push(sent, {
+						key,
+						number,
+						timestamp: ts || now,
+						text,
+						state: state || 'sent',
+						storage,
+						sms_id: sid,
+						saved_at: now
+					});
+					sent_added++;
+				}
+				sent_keys[key] = true;
+			}
+		} else if (is_inbox) {
+			let key = `inbox|${number}|${ts}|${text}`;
+			if (!inbox_keys[key]) {
+				push(inbox, {
+					key,
+					number,
+					timestamp: ts || now,
+					text,
+					state: state || 'received',
+					storage,
+					sms_id: sid,
+					saved_at: now
+				});
+				inbox_keys[key] = true;
+				inbox_added++;
+			}
+		}
+	}
+
+	inbox = sort_newest(inbox);
+	sent = sort_newest(sent);
+	write_json_list(inbox_path, inbox);
+	write_json_list(sent_path, sent);
+
+	return {
+		ok: true,
+		dir: cfg.dir,
+		inbox_file: inbox_path,
+		sent_file: sent_path,
+		inbox_added,
+		sent_added,
+		inbox_total: length(inbox),
+		sent_total: length(sent)
+	};
+}
+
+function do_list(box) {
+	let cfg = get_config();
+	let inbox_path = cfg.dir + '/inbox.json';
+	let sent_path = cfg.dir + '/sent.json';
+	let res = {
+		ok: true,
+		dir: cfg.dir,
+		inbox_file: inbox_path,
+		sent_file: sent_path
+	};
+	if (!box || box == 'all' || box == 'inbox')
+		res.inbox = read_json_list(inbox_path);
+	if (!box || box == 'all' || box == 'sent')
+		res.sent = read_json_list(sent_path);
+	return res;
+}
+
+function do_record_sent(number, text) {
+	let cfg = get_config();
+	ensure_dir(cfg.dir);
+	let sent_path = cfg.dir + '/sent.json';
+	let sent = read_json_list(sent_path);
+	let now = now_str();
+	let key = `sent|${number}|${now}|${text}`;
+	push(sent, {
+		key,
+		number: number || '',
+		timestamp: now,
+		text: text || '',
+		state: 'sent',
+		storage: 'local',
+		sms_id: 'local',
+		saved_at: now
+	});
+	sent = sort_newest(sent);
+	write_json_list(sent_path, sent);
+	return { ok: true, key, sent_total: length(sent) };
+}
+
+function do_delete(box, key) {
+	let cfg = get_config();
+	if (box != 'inbox' && box != 'sent')
+		return { ok: false, error: 'Invalid box' };
+	let path = cfg.dir + '/' + box + '.json';
+	let arr = read_json_list(path);
+	let before = length(arr);
+	arr = filter(arr, item => item.key != key);
+	write_json_list(path, arr);
+	return { ok: true, deleted: before - length(arr), remaining: length(arr) };
+}
+
+function do_clear(box) {
+	let cfg = get_config();
+	if (box != 'inbox' && box != 'sent')
+		return { ok: false, error: 'Invalid box' };
+	ensure_dir(cfg.dir);
+	let path = cfg.dir + '/' + box + '.json';
+	write_json_list(path, []);
+	return { ok: true, box };
+}
+
+let action = ARGV[0] || 'sync';
+let out;
+if (action == 'sync')
+	out = do_sync();
+else if (action == 'list')
+	out = do_list(ARGV[1] || 'all');
+else if (action == 'record_sent')
+	out = do_record_sent(ARGV[1] || '', ARGV[2] || '');
+else if (action == 'delete')
+	out = do_delete(ARGV[1] || '', ARGV[2] || '');
+else if (action == 'clear')
+	out = do_clear(ARGV[1] || '');
+else
+	out = { ok: false, error: 'Unknown action: ' + action };
+
+print(sprintf('%J\n', out));

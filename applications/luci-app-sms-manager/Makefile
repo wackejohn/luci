@@ -17,6 +17,7 @@ PKG_RELEASE:=20260225
 
 define Package/luci-app-sms-manager/conffiles
 /etc/config/sms_manager
+/etc/sms_archive/
 /etc/modem/sms_manager_atcmmds.user
 /etc/modem/sms_manager_atcmmds/*.user
 /etc/modem/sms_manager_phonebook.user

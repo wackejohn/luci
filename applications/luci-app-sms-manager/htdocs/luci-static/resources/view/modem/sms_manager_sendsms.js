@@ -5,6 +5,13 @@
 'require ui';
 'require uci';
 'require view';
+'require rpc';
+
+var callRecordSent = rpc.declare({
+	object: 'sms_manager_archive',
+	method: 'record_sent',
+	params: ['number', 'text']
+});
 
 /*
 	Copyright 2022-2026 Rafał Wabik - IceG - From eko.one.pl forum
@@ -368,7 +375,10 @@ return view.extend({
 									if (smsMatch) {
 										let smsId = smsMatch[1];
 										// Send SMS
-										return fs.exec('/usr/bin/mmcli', ['-s', smsId, '--send']);
+										return fs.exec('/usr/bin/mmcli', ['-s', smsId, '--send']).then(function(sendRes) {
+											L.resolveDefault(callRecordSent(numbers[index], body), null);
+											return sendRes;
+										});
 									}
 								});
 						}, dx * index);
@@ -386,7 +396,10 @@ return view.extend({
 					let smsMatch = createRes.stdout.match(/\/SMS\/(\d+)/);
 					if (smsMatch) {
 						let smsId = smsMatch[1];
-						return this.handleCommand('/usr/bin/mmcli', ['-s', smsId, '--send']);
+						return this.handleCommand('/usr/bin/mmcli', ['-s', smsId, '--send']).then(function(res) {
+							L.resolveDefault(callRecordSent(num, body), null);
+							return res;
+						});
 					} else {
 						ui.addNotification(null, E('p', _('Failed to create SMS')), 'error');
 						return false;

@@ -1,0 +1,106 @@
+'use strict';
+
+import * as fs from 'fs';
+
+function run_cli(args) {
+	let cmd = '/usr/bin/sms-manager-archive';
+	for (let a in args) {
+		let esc = replace('' + a, /'/g, "'\\''");
+		cmd += ` '${esc}'`;
+	}
+	let p = fs.popen(cmd + ' 2>/dev/null', 'r');
+	if (!p)
+		return { ok: false, error: 'Failed to execute sms-manager-archive' };
+	let raw = p.read('all');
+	p.close();
+	try {
+		return json(raw);
+	} catch (e) {
+		return { ok: false, error: 'Invalid JSON output', raw };
+	}
+}
+
+const CRON_FILE = '/etc/crontabs/root';
+const CRON_TAG = '# sms-manager-archive';
+
+function get_cron() {
+	let f = fs.open(CRON_FILE, 'r');
+	if (!f)
+		return { enabled: false, interval: 0 };
+	let lines = split(f.read('all') || '', '\n');
+	f.close();
+	for (let l in lines) {
+		if (index(l, 'sms-manager-archive') >= 0) {
+			let m = match(l, /^\*\/([0-9]+)\s/);
+			if (m)
+				return { enabled: true, interval: int(m[1]) };
+			if (match(l, /^0\s+\*\s/))
+				return { enabled: true, interval: 60 };
+			return { enabled: true, interval: 5 };
+		}
+	}
+	return { enabled: false, interval: 0 };
+}
+
+function set_cron(interval) {
+	let lines = [];
+	let f = fs.open(CRON_FILE, 'r');
+	if (f) {
+		lines = filter(split(f.read('all') || '', '\n'), l => index(l, 'sms-manager-archive') < 0 && length(trim(l)) > 0);
+		f.close();
+	}
+	interval = int(interval || 0);
+	if (interval > 0) {
+		let expr = (interval >= 60) ? '0 * * * *' : `*/${interval} * * * *`;
+		push(lines, `${expr} /usr/bin/sms-manager-archive sync >/dev/null 2>&1 ${CRON_TAG}`);
+	}
+	let fw = fs.open(CRON_FILE, 'w');
+	if (!fw)
+		return { ok: false, error: 'Cannot write crontab' };
+	fw.write(join('\n', lines) + (length(lines) > 0 ? '\n' : ''));
+	fw.close();
+	system(['/etc/init.d/cron', 'restart']);
+	return { ok: true, enabled: interval > 0, interval };
+}
+
+return {
+	sms_manager_archive: {
+		list: {
+			args: { box: 'all' },
+			call: function(req) {
+				let res = run_cli(['list', req.args.box || 'all']);
+				res.cron = get_cron();
+				return res;
+			}
+		},
+		sync: {
+			call: function() {
+				return run_cli(['sync']);
+			}
+		},
+		record_sent: {
+			args: { number: '', text: '' },
+			call: function(req) {
+				return run_cli(['record_sent', req.args.number || '', req.args.text || '']);
+			}
+		},
+		delete: {
+			args: { box: '', key: '' },
+			call: function(req) {
+				return run_cli(['delete', req.args.box || '', req.args.key || '']);
+			}
+		},
+		clear: {
+			args: { box: '' },
+			call: function(req) {
+				return run_cli(['clear', req.args.box || '']);
+			}
+		},
+		set_cron: {
+			args: { interval: 0 },
+			call: function(req) {
+				return set_cron(req.args.interval);
+			}
+		}
+	}
+};

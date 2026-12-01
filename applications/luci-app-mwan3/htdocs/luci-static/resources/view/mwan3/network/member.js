@@ -72,13 +72,15 @@ return view.extend({
 		o = s.option(form.DummyValue, '_stack', _('Stack'));
 		o.modalonly = false;
 		o.textvalue = function(section_id) {
+			var iface = uci.get('mwan3', section_id, 'interface') || '';
+			var fam = uci.get('mwan3', iface, 'family') || 'ipv4';
+			if (fam === 'both')
+				return 'IPv4 + IPv6';
 			if (!showSplit) {
 				var pairs = dualstack.getUciMemberPairs();
 				if (pairs.v4ToV6[section_id])
 					return 'IPv4 + IPv6';
 			}
-			var iface = uci.get('mwan3', section_id, 'interface') || '';
-			var fam = uci.get('mwan3', iface, 'family') || 'ipv4';
 			return fam === 'ipv6' ? 'IPv6' : 'IPv4';
 		};
 

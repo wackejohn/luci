@@ -95,7 +95,7 @@ return view.extend({
 
 		s.addModalOptions = function(modalSection, section_id) {
 			var curFam = uci.get('mwan3', section_id, 'family') || 'ipv4';
-			var isDualHost = (!showSplit && curFam === 'ipv4' && !section_id.endsWith('_6'));
+			var isDualHost = (!showSplit && curFam === 'ipv4' && !section_id.endsWith('_6') && !!uci.get('mwan3', section_id + '_6'));
 			var v6name = section_id + '_6';
 
 			if (isDualHost) {
@@ -207,6 +207,7 @@ return view.extend({
 				_('1:1 translation pool'),
 				_('Carry the traffic of the other IPv6 WANs on this interface by 1:1 prefix translation, giving each carried LAN segment its own stable target prefix. Enter auto to carve the targets out of this interface\'s own delegation, or a prefix routed to this interface to carve out of that instead. Leave blank to carry foreign traffic by masquerade.'));
 			o.depends('family', 'ipv6');
+			o.depends('family', 'both');
 			o.value('auto');
 			o.validate = function(section_id, value) {
 				if (!value || value.length === 0 || value === 'auto')
@@ -239,6 +240,7 @@ return view.extend({
 				_('ULA segments to carry'),
 				_('Carry ULA addressed LAN segments by 1:1 translation as well, which the delegated prefixes never cover. Enter auto to carry every ULA segment the router assigns or has delegated downstream, or a ULA prefix to name one directly, such as a segment behind a downstream router.'));
 			o.depends({ family: 'ipv6', ipv6_translate_pool: /^./ });
+			o.depends({ family: 'both', ipv6_translate_pool: /^./ });
 			o.value('auto');
 			o.validate = function(section_id, value) {
 				if (!value || value.length === 0 || value === 'auto')
@@ -269,6 +271,10 @@ return view.extend({
 		o.modalonly = false;
 		o.textvalue = function(section_id) {
 			var fam = uci.get('mwan3', section_id, 'family') || 'ipv4';
+			if (fam === 'both') {
+				var v6en = uci.get('mwan3', section_id, 'ipv6_enabled');
+				return (v6en === '0') ? 'IPv4 (' + _('IPv6 disabled') + ')' : 'IPv4 + IPv6';
+			}
 			if (!showSplit && fam === 'ipv4' && !section_id.endsWith('_6')) {
 				var v6 = section_id + '_6';
 				if (uci.get('mwan3', v6)) {
@@ -289,8 +295,28 @@ return view.extend({
 
 		o = s.taboption('general', form.ListValue, 'family', _('Internet Protocol'));
 		o.default = 'ipv4';
+		o.value('both', _('IPv4 + IPv6 (Dual-Stack)'));
 		o.value('ipv4', _('IPv4'));
 		o.value('ipv6', _('IPv6'));
+		o.modalonly = true;
+
+		o = s.taboption('ipv6', form.Flag, 'ipv6_enabled', _('Enable IPv6'),
+			_('Enable or disable the IPv6 side of this dual-stack interface independently.'));
+		o.depends('family', 'both');
+		o.default = '1';
+		o.rmempty = false;
+		o.modalonly = true;
+
+		o = s.taboption('ipv6', form.Value, 'ipv6_interface', _('IPv6 network interface'),
+			_('Name of the IPv6 interface in /etc/config/network (defaults to <name>_6).'));
+		o.depends('family', 'both');
+		o.rmempty = true;
+		o.modalonly = true;
+
+		o = s.taboption('ipv6', form.DynamicList, 'track_ip6', _('IPv6 Tracking hostname or IP address'),
+			_('IPv6 targets pinged to monitor IPv6 connectivity on this dual-stack interface.'));
+		o.depends('family', 'both');
+		o.datatype = 'host';
 		o.modalonly = true;
 
 		o = s.taboption('general', form.ListValue, 'isp', _('ISP'),
@@ -313,6 +339,7 @@ return view.extend({
 		o = s.taboption('tracking', form.Flag, 'track_gateway', _('Track gateway'),
 			_('Automatically track the next hop peer. Applies only to point to point connections.'));
 		o.depends('family', 'ipv4');
+		o.depends('family', 'both');
 		o.default = '0';
 		o.modalonly = true;
 
@@ -323,6 +350,7 @@ return view.extend({
 			  'Default is off because RFC 6724 source-address selection and SADR routing can solve the same ' +
 			  'problem without translation, and NAT66 is harmful in PA/ULA designs.'));
 		o.depends('family', 'ipv6');
+		o.depends('family', 'both');
 		o.placeholder = '0';
 		o.rmempty = true;
 		o.modalonly = true;
@@ -549,8 +577,11 @@ return view.extend({
 		o.rawhtml = true;
 		o.cfgvalue = function(sid) {
 			var metric = uci.get('network', sid, 'metric');
-			if (!showSplit && !sid.endsWith('_6') && uci.get('mwan3', sid + '_6')) {
-				var m6 = uci.get('network', sid + '_6', 'metric');
+			var fam = uci.get('mwan3', sid, 'family') || 'ipv4';
+			var v6net = (fam === 'both') ? (uci.get('mwan3', sid, 'ipv6_interface') || (sid + '_6')) :
+				(!showSplit && !sid.endsWith('_6') && uci.get('mwan3', sid + '_6') ? (sid + '_6') : null);
+			if (v6net) {
+				var m6 = uci.get('network', v6net, 'metric');
 				if (metric && m6)
 					return metric + ' / ' + m6;
 			}

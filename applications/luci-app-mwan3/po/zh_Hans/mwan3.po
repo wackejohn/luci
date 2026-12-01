@@ -2286,3 +2286,21 @@ msgstr "展开显示独立的 IPv6（_6）成员"
 
 msgid "Mirror IPv4 priority order to paired IPv6 (_6) interfaces on save"
 msgstr "保存时自动将 IPv4 优先级同步镜像到对应的 IPv6（_6）接口"
+
+msgid "IPv4 + IPv6 (Dual-Stack)"
+msgstr "IPv4 + IPv6（双栈）"
+
+msgid "Enable IPv6"
+msgstr "启用 IPv6"
+
+msgid "Enable or disable the IPv6 side of this dual-stack interface independently."
+msgstr "独立开启或关闭此双栈接口的 IPv6 部分。"
+
+msgid "IPv6 network interface"
+msgstr "IPv6 网络接口名"
+
+msgid "Name of the IPv6 interface in /etc/config/network (defaults to <name>_6)."
+msgstr "/etc/config/network 中的 IPv6 接口名（留空默认为 <接口名>_6）。"
+
+msgid "IPv6 targets pinged to monitor IPv6 connectivity on this dual-stack interface."
+msgstr "用于监测此双栈接口 IPv6 连通性的目标地址。"

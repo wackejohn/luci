@@ -26,8 +26,12 @@ return view.extend({
 		uci.sections('mwan3', 'interface').forEach(function(iface) {
 			var fam = iface.family || 'ipv4';
 			ifaceFamily[iface['.name']] = fam;
-			if (!ifacesByFamily[fam]) ifacesByFamily[fam] = [];
-			ifacesByFamily[fam].push(iface['.name']);
+			if (fam === 'both') {
+				ifacesByFamily.ipv4.push(iface['.name']);
+			} else {
+				if (!ifacesByFamily[fam]) ifacesByFamily[fam] = [];
+				ifacesByFamily[fam].push(iface['.name']);
+			}
 		});
 
 		var memberInfo = {};
@@ -57,7 +61,7 @@ return view.extend({
 			useMembers.forEach(function(mname) {
 				var info = memberInfo[mname];
 				if (!info) { hasMissing = true; return; }
-				if (info.family !== fam) return;
+				if (info.family !== fam && info.family !== 'both') return;
 				if (!byMetric[info.metric]) byMetric[info.metric] = [];
 				byMetric[info.metric].push({ iface: info.iface, weight: info.weight });
 			});

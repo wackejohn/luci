@@ -1,6 +1,6 @@
-# OpenWrt LuCI (`mine` 分支)
+# OpenWrt LuCI (`wacke` 分支)
 
-基于 OpenWrt 官方 `luci` 的个人定制分支（`master` 分支保持与官方同步，`mine` 分支包含个人 LuCI 增强与扩展应用）。
+基于 OpenWrt 官方 `luci` 的个人定制分支（`master` 分支保持与官方同步，`wacke` 分支包含个人 LuCI 增强与扩展应用）。
 
 ## 核心定制
 

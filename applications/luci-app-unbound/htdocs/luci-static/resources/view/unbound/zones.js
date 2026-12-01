@@ -113,7 +113,7 @@ return view.extend({
 		daemon_enabled = uci.get('unbound', 'ub_main', 'enabled');
 
 		if (logerr) {
-			ui.addTimeLimitedNotification(null, E('p', _('Note: SSL/TLS library is missing an API. Please review syslog. >> logread ... ') + logerr), 7000, 'warning');
+			ui.addTimeLimitedNotification(null, E('p', [ _('Note: SSL/TLS library is missing an API. Please review syslog. >> logread ... '), logerr ]), 7000, 'warning');
 		}
 
 		const s = m.section(form.TableSection, 'zone', _('Zones'),

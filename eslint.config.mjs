@@ -65,6 +65,9 @@ export default defineConfig([
 	globalIgnores([
 		'docs',
 		'node_modules',
+		/* third-party libraries */
+		'applications/luci-app-bmx7/htdocs/luci-static/resources/bmx7/js/netjsongraph.js',
+		'libs/luci-lib-chartjs/htdocs/luci-static/resources/nlbw.chart.min.js',
 	]),
 	// Markdown
 	{
@@ -137,6 +140,7 @@ export default defineConfig([
 				renderBadge: 'readonly', // found in theme templates
 				/* modules */
 				baseclass: 'readonly',
+				dhcptools: 'readonly',
 				dom: 'readonly',
 				firewall: 'readonly',
 				fwtool: 'readonly',
@@ -173,6 +177,9 @@ export default defineConfig([
 			'no-unused-vars': ['off', { "caughtErrors": "none" }],
 			'no-regex-spaces': 0,
 			'no-control-regex': 0,
+			// xgettext needs a slash in a regular expression escaped, also
+			// inside a character class where JavaScript doesn't
+			'no-useless-escape': ['error', { allowRegexCharacters: ['/'] }],
 		}
 	},
 	{

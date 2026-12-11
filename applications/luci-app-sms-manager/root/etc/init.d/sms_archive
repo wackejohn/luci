@@ -6,7 +6,7 @@ USE_PROCD=1
 
 start_service() {
 	procd_open_instance sms_archive
-	procd_set_param command /bin/sh -c 'while true; do /usr/bin/sms-manager-archive sync >/dev/null 2>&1; sleep 30; done'
+	procd_set_param command /bin/sh -c 'while true; do /usr/bin/sms-manager-archive sync >/dev/null 2>&1; sleep 180; done'
 	procd_set_param respawn
 	procd_close_instance
 }

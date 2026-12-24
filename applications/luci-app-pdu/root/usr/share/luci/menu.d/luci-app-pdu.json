@@ -1,0 +1,55 @@
+{
+	"admin/pdu": {
+		"title": "Smart PDU",
+		"order": 5,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-pdu" ],
+			"ubus": {
+				"open_pdu": [ "status" ]
+			}
+		}
+	},
+	"admin/pdu/overview": {
+		"title": "Outlet Control",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "pdu/overview"
+		}
+	},
+	"admin/pdu/automation": {
+		"title": "Automation & Triggers",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "pdu/automation"
+		}
+	},
+	"admin/pdu/integrations": {
+		"title": "Monitoring & Integrations",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "pdu/integrations"
+		}
+	},
+	"admin/pdu/logs": {
+		"title": "Logs",
+		"order": 40,
+		"action": {
+			"type": "view",
+			"path": "pdu/logs"
+		}
+	},
+	"admin/pdu/settings": {
+		"title": "Settings",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "pdu/settings"
+		}
+	}
+}

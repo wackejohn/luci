@@ -1,0 +1,523 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "Smart PDU"
+msgstr "智能 PDU"
+
+msgid "Outlet Control"
+msgstr "插座控制"
+
+msgid "Open Outlet Control"
+msgstr "进入插座控制"
+
+msgid "Settings"
+msgstr "参数设置"
+
+msgid "Smart PDU Overview & Control"
+msgstr "智能 PDU 总览与插座控制"
+
+msgid "Unable to reach open-pdud service over ubus."
+msgstr "无法通过 ubus 连接到 open-pdud 服务。"
+
+msgid "ALARM: "
+msgstr "告警："
+
+msgid "Threshold exceeded"
+msgstr "超出安全阈值"
+
+msgid "Silence Buzzer"
+msgstr "蜂鸣器消音"
+
+msgid "Buzzer silenced."
+msgstr "蜂鸣器已消音。"
+
+msgid "Total Power"
+msgstr "总功率"
+
+msgid "Voltage"
+msgstr "当前电压"
+
+msgid "Total Current"
+msgstr "总电流"
+
+msgid "Current"
+msgstr "电流"
+
+msgid "Power"
+msgstr "功率"
+
+msgid "Frequency"
+msgstr "交流频率"
+
+msgid "Total Energy"
+msgstr "累计电能"
+
+msgid "Energy"
+msgstr "电能"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Total ON"
+msgstr "整机总开"
+
+msgid "Total OFF"
+msgstr "整机总关"
+
+msgid "Turn ON ALL outlets across all boards?"
+msgstr "确认开启全部子板的所有插座？"
+
+msgid "WARNING: Turn OFF ALL outlets across all boards?"
+msgstr "警告：确认关闭全部子板的所有插座？"
+
+msgid "All ON"
+msgstr "本板全开"
+
+msgid "All OFF"
+msgstr "本板全关"
+
+msgid "Reset kWh"
+msgstr "电能清零"
+
+msgid "All outlets turned ON."
+msgstr "已开启全部插座。"
+
+msgid "All outlets turned OFF."
+msgstr "已关闭全部插座。"
+
+msgid "Turn OFF all outlets on %s?"
+msgstr "确认关闭 %s 上的全部插座？"
+
+msgid "Reset accumulated kWh counter on %s?"
+msgstr "确认清零 %s 的累计电能计数？"
+
+msgid "Energy counter reset."
+msgstr "电能计数已清零。"
+
+msgid "NO."
+msgstr "孔位"
+
+msgid "Outlet Name"
+msgstr "插座名称"
+
+msgid "State"
+msgstr "状态"
+
+msgid "Power (W)"
+msgstr "功率 (W)"
+
+msgid "Current (A)"
+msgstr "电流 (A)"
+
+msgid "Energy (kWh)"
+msgstr "电能 (kWh)"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "ON"
+msgstr "开启"
+
+msgid "OFF"
+msgstr "关闭"
+
+msgid "Turn OFF"
+msgstr "关闭"
+
+msgid "Turn ON"
+msgstr "开启"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "More..."
+msgstr "更多操作..."
+
+msgid "Reset"
+msgstr "立即重启"
+
+msgid "Resetting"
+msgstr "重启中"
+
+msgid "Delay ON"
+msgstr "延时开启"
+
+msgid "Delay OFF"
+msgstr "延时关闭"
+
+msgid "Delay Reset"
+msgstr "延时重启"
+
+msgid "Turn OFF #%d %s?"
+msgstr "确认关闭 #%d（%s）？"
+
+msgid "Reset #%d %s (OFF for %ds then ON)?"
+msgstr "确认立即重启 #%d（%s）：断电 %d 秒后自动恢复供电？"
+
+msgid "Delay ON #%d %s after %ds?"
+msgstr "确认延时开启 #%d（%s）：等待 %d 秒后自动通电？"
+
+msgid "Delay OFF #%d %s after %ds?"
+msgstr "确认延时关闭 #%d（%s）：等待 %d 秒后自动断电？"
+
+msgid "Delay Reset #%d %s (wait %ds, OFF %ds, then ON)?"
+msgstr "确认延时重启 #%d（%s）：等待 %d 秒后断电 %d 秒，再自动恢复供电？"
+
+msgid "Environment Sensors & Digital IO"
+msgstr "环境传感器与干接点 IO"
+
+msgid "Temp/Hum #"
+msgstr "温湿度 #"
+
+msgid "Triggered"
+msgstr "触发告警"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Smart PDU Settings"
+msgstr "智能 PDU 参数设置"
+
+msgid "Configure Modbus RTU serial bus, alarm thresholds, relay boards, and per-outlet names and delay intervals."
+msgstr "配置内部 Modbus RTU 串口、告警阈值、继电器子板，以及每路插座的自定义名称和延时参数。"
+
+msgid "General & Alarms"
+msgstr "基础与告警设置"
+
+msgid "Modbus Serial Device"
+msgstr "Modbus 串口设备"
+
+msgid "Baud Rate"
+msgstr "波特率"
+
+msgid "Poll Interval (s)"
+msgstr "轮询间隔（秒）"
+
+msgid "Enable Alarm Buzzer (GPIO 17)"
+msgstr "启用报警蜂鸣器（GPIO 17）"
+
+msgid "High Power Alarm (W)"
+msgstr "高功率告警阈值（W）"
+
+msgid "High Current Alarm (A)"
+msgstr "高电流告警阈值（A）"
+
+msgid "High Temperature Alarm (°C)"
+msgstr "高温告警阈值（°C）"
+
+msgid "Relay & Metering Sub-Boards"
+msgstr "继电器与计量分板"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Modbus Slave ID"
+msgstr "Modbus 从机地址"
+
+msgid "Board Name"
+msgstr "分板名称"
+
+msgid "Hardware Type"
+msgstr "硬件类型"
+
+msgid "Type 2 (4-outlet metering, YS-NT6835)"
+msgstr "类型 2（4 路独立计量，YS-NT6835）"
+
+msgid "Type 1 (8-outlet metering)"
+msgstr "类型 1（8 路计量）"
+
+msgid "Outlets"
+msgstr "插座路数"
+
+msgid "Outlet Names & Delay Timers"
+msgstr "插座名称与延时参数"
+
+msgid "Board Slave ID"
+msgstr "分板从机地址"
+
+msgid "Outlet #"
+msgstr "分板路数"
+
+msgid "Custom Name"
+msgstr "自定义名称"
+
+msgid "Reset Interval (s)"
+msgstr "重启断电时长（秒）"
+
+msgid "Delay Interval (s)"
+msgstr "延时操作时长（秒）"
+
+msgid "Front-Panel ST7789V LCD"
+msgstr "前面板 ST7789V 屏幕"
+
+msgid "Enable LCD Display"
+msgstr "启用前面板显示"
+
+msgid "Screen Rotation"
+msgstr "屏幕旋转方向"
+
+msgid "0 - Landscape 320x240"
+msgstr "0 - 横屏 320×240"
+
+msgid "1 - Portrait 240x320"
+msgstr "1 - 竖屏 240×320"
+
+msgid "2 - Landscape 180° 320x240"
+msgstr "2 - 横屏 180° 320×240"
+
+msgid "3 - Portrait 180° 240x320 (Default)"
+msgstr "3 - 竖屏 180° 240×320（默认）"
+
+msgid "Refresh Interval (s)"
+msgstr "屏幕刷新间隔（秒）"
+
+msgid "Backlight Timeout (s, 0=Always On)"
+msgstr "背光息屏超时（秒，0 为常亮）"
+
+msgid "Automation & Triggers"
+msgstr "自动化与触发器"
+
+msgid "Monitoring & Integrations"
+msgstr "监控与外部对接"
+
+msgid "Logs"
+msgstr "操作与告警日志"
+
+msgid "Configure outlet groups, scheduled timers, ping watchdog auto-reboot, and threshold/IO linkage rules. Target format: \"slave:line\" (e.g. 1:2), \"group:<id>\", or \"all\"."
+msgstr "配置设备组、定时开关、Ping 网络看门狗以及阈值/IO 自动联动规则。目标格式：\"分板:路数\"（如 1:2）、\"group:组ID\" 或 \"all\"。"
+
+msgid "Outlet Groups"
+msgstr "设备组"
+
+msgid "Group outlets across boards for one-click batch control or automation targets."
+msgstr "将跨分板的多个插座编为一组，支持一键批量开关或作为触发器目标。"
+
+msgid "Group Name"
+msgstr "分组名称"
+
+msgid "Member Outlets (slave:line)"
+msgstr "成员插座（分板:路数，空格分隔）"
+
+msgid "Turn OFF all outlets in group %s?"
+msgstr "确认关闭分组 %s 内的全部插座？"
+
+msgid "Reset all outlets in group %s?"
+msgstr "确认重启分组 %s 内的全部插座？"
+
+msgid "Scheduled Timers"
+msgstr "定时触发"
+
+msgid "Run ON/OFF/Reset automatically at specified time and weekdays (0=Sun..6=Sat, * = Every day)."
+msgstr "按指定时间与星期自动执行开启、关闭或重启（0=周日..6=周六，* 代表每天）。"
+
+msgid "Rule Name"
+msgstr "规则名称"
+
+msgid "Days (0-6 or *)"
+msgstr "星期（0-6 或 *）"
+
+msgid "Time (HH:MM)"
+msgstr "执行时间（HH:MM）"
+
+msgid "Target"
+msgstr "目标"
+
+msgid "Action"
+msgstr "动作"
+
+msgid "Ping Watchdog"
+msgstr "Ping 网络看门狗"
+
+msgid "Monitor a host by ICMP ping and automatically power-cycle or switch the target outlet after consecutive failures."
+msgstr "定时 Ping 检测指定主机，连续丢包达到次数后自动重启或切换目标插座供电。"
+
+msgid "Target IP / Host"
+msgstr "检测目标 IP / 主机"
+
+msgid "Check Interval (s)"
+msgstr "检测间隔（秒）"
+
+msgid "Fail Count"
+msgstr "连续失败次数"
+
+msgid "Cooldown (s)"
+msgstr "冷却时间（秒）"
+
+msgid "Target Outlet"
+msgstr "目标插座"
+
+msgid "Threshold & IO Linkage Rules"
+msgstr "阈值与干接点 IO 联动规则"
+
+msgid "Automatically trigger alarms or cut/switch outlets when power, current, voltage, temperature, or dry-contact IO hits a threshold."
+msgstr "当功率、电流、电压、温度或干接点 IO 满足条件时，自动报警并联动切断/开启/重启目标插座。"
+
+msgid "Metric"
+msgstr "监测指标"
+
+msgid "Total Power >= (W)"
+msgstr "总功率 >= (W)"
+
+msgid "Total Current >= (A)"
+msgstr "总电流 >= (A)"
+
+msgid "Voltage >= (V)"
+msgstr "电压上限 >= (V)"
+
+msgid "Voltage <= (V)"
+msgstr "电压下限 <= (V)"
+
+msgid "Temperature >= (°C)"
+msgstr "温度 >= (°C)"
+
+msgid "Digital IO == (0/1)"
+msgstr "干接点 IO == (0/1)"
+
+msgid "Channel (Temp/IO)"
+msgstr "通道号（温湿度/IO）"
+
+msgid "Threshold Value"
+msgstr "触发阈值"
+
+msgid "Alarm Only"
+msgstr "仅报警通知"
+
+msgid "Monitoring & External Integrations"
+msgstr "监控与外部系统对接"
+
+msgid "Connect this Smart PDU to Home Assistant (MQTT), Webhook/Telegram alerts, SNMP monitoring, or external Modbus TCP clients."
+msgstr "将智能 PDU 接入 Home Assistant（MQTT）、Webhook/Telegram 告警通知、SNMP 监控系统或外部 Modbus TCP 上位机。"
+
+msgid "MQTT & Home Assistant Discovery"
+msgstr "MQTT 与 Home Assistant 自动发现"
+
+msgid "Enable MQTT Bridge"
+msgstr "启用 MQTT 桥接服务"
+
+msgid "Broker Host"
+msgstr "MQTT 服务器地址"
+
+msgid "Broker Port"
+msgstr "MQTT 端口"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Topic Prefix"
+msgstr "主题前缀"
+
+msgid "Publish Interval (s)"
+msgstr "上报间隔（秒）"
+
+msgid "Enable Home Assistant Auto-Discovery"
+msgstr "启用 Home Assistant 自动发现"
+
+msgid "Webhook & Telegram Alert Notifications"
+msgstr "Webhook 与 Telegram 告警通知"
+
+msgid "Enable Webhook Alerts"
+msgstr "启用 Webhook 告警推送"
+
+msgid "Notification Type"
+msgstr "推送平台类型"
+
+msgid "Generic JSON Webhook"
+msgstr "通用 JSON Webhook"
+
+msgid "Telegram Bot"
+msgstr "Telegram 机器人"
+
+msgid "WeCom (Enterprise WeChat)"
+msgstr "企业微信机器人"
+
+msgid "DingTalk Robot"
+msgstr "钉钉机器人"
+
+msgid "Feishu / Lark Robot"
+msgstr "飞书机器人"
+
+msgid "Webhook URL / Telegram API Base"
+msgstr "Webhook 地址 / Telegram API 基址"
+
+msgid "Telegram Bot Token"
+msgstr "Telegram Bot Token"
+
+msgid "Telegram Chat ID"
+msgstr "Telegram Chat ID"
+
+msgid "Send Test Alert"
+msgstr "发送测试告警"
+
+msgid "Test alert queued and logged."
+msgstr "测试告警已触发并记入日志。"
+
+msgid "Test alert recorded and dispatched."
+msgstr "测试告警已记录并触发推送。"
+
+msgid "SNMP & SNMP Trap"
+msgstr "SNMP 与 SNMP Trap"
+
+msgid "Expose PDU Metrics via snmpd extend"
+msgstr "通过 snmpd extend 暴露 PDU 监控指标"
+
+msgid "SNMP Community"
+msgstr "SNMP 团体名（Community）"
+
+msgid "Send SNMP v2c Trap on Alert"
+msgstr "告警时发送 SNMP v2c Trap"
+
+msgid "SNMP Trap Receiver (host:port)"
+msgstr "SNMP Trap 接收端（主机:端口）"
+
+msgid "External Modbus TCP Slave"
+msgstr "外部 Modbus TCP 从站"
+
+msgid "Expose read-only Input Registers (0..199) and writable Coils (0..N-1) over Modbus TCP for DCIM / SCADA / Zabbix polling."
+msgstr "通过 Modbus TCP 暴露只读输入寄存器（0..199）与可写线圈（0..N-1），供动环/SCADA/Zabbix 直接采集与控制。"
+
+msgid "Enable Modbus TCP Server"
+msgstr "启用 Modbus TCP 服务"
+
+msgid "TCP Port"
+msgstr "TCP 监听端口"
+
+msgid "Operation & Alert Logs"
+msgstr "操作与告警日志"
+
+msgid "Alert Log"
+msgstr "告警日志"
+
+msgid "Operation Log"
+msgstr "操作日志"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Clear"
+msgstr "清空"
+
+msgid "Clear %s?"
+msgstr "确认清空 %s？"
+
+msgid "No log entries yet."
+msgstr "暂无日志记录。"
+
+msgid "Power & Voltage Trend"
+msgstr "功率与电压历史趋势"
+
+msgid "Power History"
+msgstr "总功率趋势"
+
+msgid "Voltage History"
+msgstr "电压趋势"
+
+msgid "Collecting history samples (every 30s)..."
+msgstr "正在采集历史采样点（每 30 秒一个点）..."

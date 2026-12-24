@@ -1,0 +1,29 @@
+{
+	"luci-app-pdu": {
+		"description": "Grant access to Smart PDU control, automation, logs, and integrations",
+		"read": {
+			"ubus": {
+				"open_pdu": [ "status", "history", "get_logs" ]
+			},
+			"uci": [ "open_pdu", "open_lcdspi" ]
+		},
+		"write": {
+			"ubus": {
+				"open_pdu": [
+					"set_outlet",
+					"outlet_action",
+					"group_action",
+					"set_board",
+					"set_all",
+					"reboot_outlet",
+					"reset_energy",
+					"set_buzzer",
+					"clear_logs",
+					"test_notify",
+					"reload"
+				]
+			},
+			"uci": [ "open_pdu", "open_lcdspi" ]
+		}
+	}
+}

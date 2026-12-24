@@ -59,23 +59,28 @@ function renderState(st) {
 	// that is left of it, so it is shown where the state is.
 	const reapplied = (st.service && st.service.reapplied) || 0;
 
+	// The counter goes on a line of its own below the state, as the limit
+	// note does in the learned addresses card: beside it, it squeezed the
+	// state into a narrow column.
 	if (st.running && st.applied) {
-		return E('div', { 'class': 'shunt-state' }, [
-			dot('ok'), E('span', {}, _('running, policy applied')),
-			reapplied ? E('span', { 'class': 'shunt-key' },
+		return [
+			E('div', { 'class': 'shunt-state' }, [
+				dot('ok'), E('span', {}, _('running, policy applied'))
+			]),
+			reapplied ? E('div', { 'class': 'shunt-sub' },
 				_('ruleset re-applied %d time(s)').format(reapplied)) : ''
-		]);
+		];
 	}
 
 	if (st.running && !st.applied) {
 		return E('div', { 'class': 'shunt-state' }, [
-			dot('warn'), E('span', {}, _('running, but no ruleset in the kernel'))
+			dot('warn'), E('span', {}, _('running, ruleset missing'))
 		]);
 	}
 
 	if (!st.running && st.applied) {
 		return E('div', { 'class': 'shunt-state' }, [
-			dot('warn'), E('span', {}, _('ruleset present, service not running'))
+			dot('warn'), E('span', {}, _('stopped, ruleset present'))
 		]);
 	}
 
@@ -140,7 +145,7 @@ function renderSnoop(svc) {
 		return E('tr', { 'class': 'tr' }, [
 			E('td', { 'class': 'td left' }, [
 				dropLabel(k),
-				E('span', { 'class': 'shunt-key' }, k)
+				E('span', { 'class': 'shunt-key' }, [k])
 			]),
 			E('td', { 'class': 'td right' }, ['%d'.format(drops[k])])
 		]);
@@ -169,7 +174,7 @@ function renderSnoop(svc) {
 function renderIface(p, devices, active) {
 	const name = p.interface || (p.tproxy_port ? ':%d'.format(p.tproxy_port) : '-');
 	const h = (devices && p.iface) ? devices[p.iface] : null;
-	const inuse = (p.members > 1 && active && active[p.name] === p.member)
+	const inuse = (p.members > 1 && !p.inbound && active && active[p.name] === p.member)
 		? E('span', { 'class': 'shunt-key' }, _('in use')) : '';
 
 	if (!h) {
@@ -182,7 +187,7 @@ function renderIface(p, devices, active) {
 			? _('answers the health probes')
 			: _('no answer to the health probes since %s')
 				.format(new Date(h.since * 1000).toLocaleTimeString())
-	}, [dot(h.alive ? 'ok' : 'warn'), E('span', {}, name), inuse]);
+	}, [dot(h.alive ? 'ok' : 'warn'), E('span', {}, [name]), inuse]);
 }
 
 function renderTrack(svc) {
@@ -212,6 +217,7 @@ function renderPolicies(st) {
 			E('th', { 'class': 'th' }, _('Table')),
 			E('th', { 'class': 'th' }, _('Rules')),
 			E('th', { 'class': 'th' }, _('Routes')),
+			E('th', { 'class': 'th', 'title': _('Open connections carrying this mark, from the conntrack table - running flows included, refreshed every 10 seconds.') }, _('Connections')),
 			E('th', { 'class': 'th' }, _('Fallback'))
 		])
 	];
@@ -219,20 +225,34 @@ function renderPolicies(st) {
 	const devices = st.service && st.service.track ? st.service.track.devices : null;
 	const active = st.service ? st.service.active : null;
 
+	let prev = null;
+
 	st.policies.forEach(function (p) {
 		// A bypass policy has no mark, no table and no rule of its own, so
 		// those cells are empty rather than unknown.
 		const bypass = (p.action === 'bypass');
+		const first = (p.name !== prev);
+
+		prev = p.name;
+
+		// The further interfaces of a policy go under its first one, and so
+		// do the marks its inbound connections answer with.
+		let label = p.name;
+
+		if (!first)
+			label = p.inbound
+				? (p.members > 1 ? '↳ %s %d'.format(_('inbound'), p.member + 1) : '↳ %s'.format(_('inbound')))
+				: '↳ %d'.format(p.member + 1);
 
 		rows.push(E('tr', { 'class': 'tr' }, [
-			// The further interfaces of a policy go under its first one.
-			E('td', { 'class': 'td' }, [p.member > 0 ? '↳ %d'.format(p.member + 1) : p.name]),
-			E('td', { 'class': 'td' }, [p.action || 'route']),
+			E('td', { 'class': 'td' }, [label]),
+			E('td', { 'class': 'td' }, [p.inbound ? _('inbound') : (p.action || 'route')]),
 			E('td', { 'class': 'td' }, [renderIface(p, devices, active)]),
 			E('td', { 'class': 'td' }, [fmtMark(p.mark)]),
 			E('td', { 'class': 'td' }, [bypass ? '-' : fmtCount(p.rt_table)]),
 			E('td', { 'class': 'td' }, [bypass ? '-' : fmtCount(p.rules)]),
 			E('td', { 'class': 'td' }, [bypass ? '-' : fmtCount(p.routes)]),
+			E('td', { 'class': 'td' }, [bypass ? '-' : fmtCount(p.connections)]),
 			E('td', { 'class': 'td' }, [bypass ? '-' : (p.fallback || 'main')])
 		]));
 	});
@@ -363,10 +383,10 @@ return view.extend({
 
 			setNodes('shunt-learned', E('span', {}, [
 				svc ? fmtCount(svc.dedupe) : '-',
-				capped.length ? E('div', { 'class': 'shunt-sub' },
+				capped.length ? E('div', { 'class': 'shunt-sub' }, [
 					_('limit reached: %s').format(capped.map(function (n) {
 						return '%s (%d)'.format(n, svc.capped[n]);
-					}).join(', '))) : '']));
+					}).join(', '))]) : '']));
 			setNodes('shunt-poll', E('span', {}, [svc?.poll
 				? (svc.poll.resolv
 					? _('%d name(s) every %ds').format(svc.poll.names, svc.poll.interval)
@@ -408,7 +428,7 @@ return view.extend({
 
 		poll.add(function () {
 			return L.resolveDefault(getStatus(), null).then(update);
-		}, 5);
+		}, 2);
 
 		// The status subtree only exists once m.render() has resolved and
 		// View.__init__ has attached the nodes; a direct call here would find
@@ -442,7 +462,7 @@ return view.extend({
 		o.placeholder = '300';
 
 		o = s.taboption('general', form.Value, 'entry_ttl', _('Maximum Entry Lifetime'),
-			_('Ceiling in seconds for a learned address in its Set. An address learned from a DNS answer expires with the TTL of that answer, clamped to the range 60 to this value; a polled address uses this value. Keep it well above the poll interval.'));
+			_('Ceiling in seconds for a learned address in its Set. An address learned from a DNS answer expires with the TTL of that answer, clamped to the range 300 to this value, and a later answer only ever extends it; a polled address uses this value. Keep it well above the poll interval.'));
 		o.datatype = 'and(uinteger,min(60))';
 		o.placeholder = '1200';
 		o.validate = function (section_id, value) {

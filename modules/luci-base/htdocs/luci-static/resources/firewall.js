@@ -2,6 +2,7 @@
 'require uci';
 'require rpc';
 'require tools.prng as random';
+'require baseclass';
 
 
 /**
@@ -87,7 +88,7 @@ function getColorForName(forName) {
 }
 
 
-Firewall = L.Class.extend({
+Firewall = baseclass.extend({
 	getDefaults: function() {
 		return initFirewallState().then(function() {
 			return new Defaults();
@@ -186,7 +187,8 @@ Firewall = L.Class.extend({
 				for (let s of sections) {
 					if (s['.type'] != 'rule' &&
 					    s['.type'] != 'redirect' &&
-					    s['.type'] != 'forwarding')
+					    s['.type'] != 'forwarding' &&
+					    s['.type'] != 'nat')
 					    continue;
 
 					if (s.src == name || s.dest == name)
@@ -223,7 +225,8 @@ Firewall = L.Class.extend({
 				for (let s of sections) {
 					if (s['.type'] != 'rule' &&
 					    s['.type'] != 'redirect' &&
-					    s['.type'] != 'forwarding')
+					    s['.type'] != 'forwarding' &&
+					    s['.type'] != 'nat')
 					    continue;
 
 					if (s.src == oldName)
@@ -264,7 +267,7 @@ Firewall = L.Class.extend({
 });
 
 
-AbstractFirewallItem = L.Class.extend({
+AbstractFirewallItem = baseclass.extend({
 	get: function(option) {
 		return uci.get('firewall', this.sid, option);
 	},

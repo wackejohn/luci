@@ -5,6 +5,7 @@
 'require uci';
 'require rpc';
 'require form';
+'require fs';
 'require tools.widgets as widgets';
 
 const callRcList = rpc.declare({
@@ -96,12 +97,13 @@ return view.extend({
 			callRcList('sysntpd'),
 			callTimezone(),
 			callGetUnixtime(),
+			L.hasSystemFeature('zram') ? L.resolveDefault(fs.trimmed('/sys/devices/virtual/block/zram0/comp_algorithm'), '') : '',
 			uci.load('luci'),
 			uci.load('system')
 		]);
 	},
 
-	render([ntpd_enabled, timezones, unixtime]) {
+	render([ntpd_enabled, timezones, unixtime, zram_algos]) {
 		let m, s, o;
 
 		m = new form.Map('system',
@@ -161,10 +163,15 @@ return view.extend({
 		 * Logging
 		 */
 
-		o = s.taboption('logging', form.Value, 'log_size', _('System log buffer size'), "kiB");
+		o = s.taboption('logging', form.Value, 'log_size', _('System log size'), _('kiB: Sets maximum log file and maximum log buffer size, unless maximum log buffer size is specified separately'));
 		o.optional    = true;
 		o.placeholder = 128;
 		o.datatype    = 'uinteger';
+
+		o = s.taboption('logging', form.Value, 'log_buffer_size', _('System log buffer size'), _('kiB: Sets maximum log buffer size independently of maximum log file size; default is the same maximum as for the log file size'));
+		o.optional    = true;
+		o.datatype    = 'uinteger';
+		o.depends('log_file', /.+/);
 
 		o = s.taboption('logging', form.Value, 'log_ip', _('External system log server'));
 		o.optional    = true;
@@ -205,6 +212,10 @@ return view.extend({
 		 */
 
 		if (L.hasSystemFeature('zram')) {
+			const algos = zram_algos
+				? zram_algos.replaceAll('[', '').replaceAll(']', '').split(/\s+/).filter(Boolean)
+				: [ 'lzo-rle', 'lzo', 'lz4', 'zstd' ];
+
 			s.tab('zram', _('ZRam Settings'));
 
 			o = s.taboption('zram', form.Value, 'zram_size_mb', _('ZRam Size'), _('Size of the ZRam device in megabytes'));
@@ -215,9 +226,8 @@ return view.extend({
 			o = s.taboption('zram', form.ListValue, 'zram_comp_algo', _('ZRam Compression Algorithm'));
 			o.optional    = true;
 			o.default     = 'lzo';
-			o.value('lzo', 'lzo');
-			o.value('lz4', 'lz4');
-			o.value('zstd', 'zstd');
+			for (let algo of algos)
+				o.value(algo, algo);
 		}
 
 		/*
@@ -289,12 +299,14 @@ return view.extend({
 
 			o = s.taboption('timesync', form.Flag, 'enable_server', _('Provide NTP server'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enabled', '1');
 
 			o = s.taboption('timesync', widgets.NetworkSelect, 'interface',
 				_('Bind NTP server'),
 				_('Provide the NTP server to the selected interface or, if unspecified, to all interfaces'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enable_server', '1');
 			o.multiple = false;
 			o.nocreate = true;
@@ -302,6 +314,7 @@ return view.extend({
 
 			o = s.taboption('timesync', form.Flag, 'use_dhcp', _('Use DHCP advertised servers'));
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.default = o.enabled;
 			o.depends('enabled', '1');
 
@@ -309,6 +322,7 @@ return view.extend({
 				_('List of upstream NTP server candidates with which to synchronize.'));
 			o.datatype = 'host(0)';
 			o.ucisection = 'ntp';
+			o.retain = true;
 			o.depends('enabled', '1');
 			o.load = function(section_id) {
 				return uci.get('system', 'ntp', 'server');

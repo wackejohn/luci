@@ -2,6 +2,7 @@
 	"luci-app-unbound": {
 		"description": "Grant UCI access for luci-app-unbound",
 		"read": {
+			"cgi-io": [ "download", "exec" ],
 			"file": {
 				"/etc/config/unbound": ["read"],
 				"/etc/unbound/*": ["read"],
@@ -22,9 +23,9 @@
 		"write": {
 			"file": {
 				"/etc/config/unbound": ["write"],
-				"/etc/unbound/*": ["write"],
-				"/lib/unbound/*": ["write"],
-				"/var/lib/unbound/*": ["write"]
+				"/etc/unbound/unbound.conf": ["write"],
+				"/etc/unbound/unbound_ext.conf": ["write"],
+				"/etc/unbound/unbound_srv.conf": ["write"]
 			},
 			"ubus": {
 				"rc": [ "init" ]

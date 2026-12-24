@@ -1,16 +1,10 @@
 'use strict';
 'require form';
 'require network';
-'require rpc';
 'require tools.widgets as widgets';
+'require view';
 
-return L.view.extend({
-
-	callNetworkDevices: rpc.declare({
-		object: 'luci-rpc',
-		method: 'getNetworkDevices',
-		expect: { '': {} }
-	}),
+return view.extend({
 
 	addLocalDeviceIPs: function(o, devices) {
 		L.sortedKeys(devices, 'name').forEach(function(dev) {
@@ -48,7 +42,7 @@ return L.view.extend({
 
 	load: function() {
 		return Promise.all([
-			this.callNetworkDevices(),
+			network.fetchNetworkDevices(),
 		]);
 	},
 

@@ -3,9 +3,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2009-06-10 03:41+0200\n"
-"PO-Revision-Date: 2026-12-07 07:59+0000\n"
-"Last-Translator: Janderson Vieira Santos "
-"<ritew@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-18 23:56+0000\n"
+"Last-Translator: Marcus Gama <marcus.gama@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "openwrt/luci/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -13,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:219
 msgid "!known (not known)"
@@ -183,7 +182,7 @@ msgstr "-- personalizado --"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:121
 msgid "-- default --"
-msgstr ""
+msgstr "-- padrão --"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:285
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/mounts.js:387
@@ -1606,7 +1605,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:19
 msgid "Amber"
-msgstr ""
+msgstr "Âmbar"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1282
 msgid "Amount of Duplicate Address Detection probes to send"
@@ -1899,6 +1898,10 @@ msgid ""
 "to leave the channel when a radar is detected. Where all 5 GHz channels are "
 "DFS channels, no channel is found then."
 msgstr ""
+"A seleção automática de canais ignora os canais DFS. Eles exigem uma "
+"verificação de radar de 1 a 10 minutos antes de o ponto de acesso iniciar, e "
+"o ponto de acesso precisa sair do canal quando um radar é detectado. Quando "
+"todos os canais de 5 GHz são canais DFS, nenhum canal é encontrado."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:97
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:97
@@ -2192,7 +2195,7 @@ msgstr "Taxa de bits"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:17
 msgid "Blue"
-msgstr ""
+msgstr "Azul"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:492
 msgctxt "footstrap"
@@ -2224,7 +2227,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:986
 msgid "Both apply to the same interfaces."
-msgstr ""
+msgstr "Ambas se aplicam às mesmas interfaces."
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:3118
 #: modules/luci-compat/luasrc/model/network.lua:1421
@@ -2282,7 +2285,7 @@ msgstr "Suba a interface da ponte ainda que não haja portas anexadas"
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:638
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1130
 msgid "Broadcast"
-msgstr "Transmissão (Broadcast)"
+msgstr "Broadcast"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:784
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:785
@@ -2713,7 +2716,7 @@ msgstr "Metadados do cliente"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:797
 msgid "Client security: %s · %s"
-msgstr ""
+msgstr "Segurança do cliente: %s · %s"
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3282
 #: modules/luci-base/htdocs/luci-static/resources/form.js:3286
@@ -2768,7 +2771,7 @@ msgstr "Colisões registradas"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:118
 msgid "Color"
-msgstr ""
+msgstr "Cor"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:310
 msgctxt "footstrap"
@@ -3127,7 +3130,7 @@ msgstr "Criar Diretório"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:915
 msgid "Create Folder"
-msgstr ""
+msgstr "Criar pasta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1554
 msgid "Create interface"
@@ -3159,7 +3162,7 @@ msgstr "Criptografia"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:888
 msgid "Current directory:"
-msgstr ""
+msgstr "Diretório atual:"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:687
 msgid "Current power"
@@ -3779,12 +3782,19 @@ msgid ""
 "global hosts directory (Network &gt; DHCP &gt; odhcpd) is used. Otherwise, a "
 "subdirectory of the global one is recommended (odhcpd only)."
 msgstr ""
+"Diretório para armazenar o arquivo de hosts (mapeamento de endereço IP para "
+"nome de host) desta interface, por exemplo, para uma instância separada do "
+"servidor DNS. Se não especificado, o diretório global de hosts (Rede &gt; "
+"DHCP &gt; odhcpd) será usado. Caso contrário, recomenda-se um subdiretório "
+"do diretório global (somente odhcpd)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:795
 msgid ""
 "Directory to store the lease files in (one file per interface, their "
 "contents are internal to <code>odhcpd</code>)."
 msgstr ""
+"Diretório para armazenar os arquivos de concessão (um arquivo por interface; "
+"seu conteúdo é interno ao <code>odhcpd</code>)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:2007
 msgid ""
@@ -4893,7 +4903,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:1064
 msgid "Exclude DFS channels"
-msgstr ""
+msgstr "Excluir canais DFS"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:393
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:285
@@ -5425,7 +5435,7 @@ msgstr "Para pacotes originados a partir deste dispositivo, ex: VPN."
 
 #: modules/luci-base/ucode/template/error403.ut:8
 msgid "Forbidden"
-msgstr ""
+msgstr "Proibido"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:568
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:657
@@ -5787,6 +5797,8 @@ msgid ""
 "Global directory to store hosts files in (IP address to hostname mapping, "
 "one file per interface)."
 msgstr ""
+"Diretório global para armazenar os arquivos de hosts (mapeamento de endereço "
+"IP para nome de host, um arquivo por interface)."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1968
 msgid "Global network options"
@@ -5965,7 +5977,7 @@ msgstr "Conceda acesso à visualização da condição do wireless"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:16
 msgid "Green"
-msgstr ""
+msgstr "Verde"
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:124
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:124
@@ -6162,7 +6174,7 @@ msgstr ""
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:799
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:885
 msgid "Hosts directory"
-msgstr ""
+msgstr "Diretório de hosts"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1335
 msgid ""
@@ -6898,7 +6910,7 @@ msgstr "Informações"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:24
 msgid "Infrared"
-msgstr ""
+msgstr "Infravermelho"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:232
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/routesj.js:269
@@ -7107,6 +7119,8 @@ msgid ""
 "Interfaces on which odhcpd offers this static lease. If unspecified, odhcpd "
 "offers it on all interfaces."
 msgstr ""
+"Interfaces nas quais o odhcpd oferece esta concessão estática. Se não "
+"especificado, o odhcpd a oferece em todas as interfaces."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:74
 msgid "Interfaces → Devices"
@@ -7573,7 +7587,7 @@ msgstr "Intervalo de Pacotes de Aprendizado"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:794
 msgid "Lease directory"
-msgstr ""
+msgstr "Diretório de concessões"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:449
 msgid "Lease file"
@@ -8814,6 +8828,8 @@ msgid ""
 "Must match the nft table family that holds the set, as shown by nft list "
 "sets."
 msgstr ""
+"Deve corresponder à família da tabela nft que contém o conjunto, conforme "
+"exibido por nft list sets."
 
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan.js:197
 #: protocols/luci-proto-vxlan/htdocs/luci-static/resources/protocol/vxlan6.js:197
@@ -9069,7 +9085,7 @@ msgstr ""
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:896
 msgid "New folder name"
-msgstr ""
+msgstr "Nome da nova pasta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:325
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:188
@@ -9304,7 +9320,7 @@ msgstr "Sem regras nesta cadeia."
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:118
 msgid "No self-generated addresses found"
-msgstr ""
+msgstr "Nenhum endereço autogerado encontrado"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1333
 msgid "No special configuration"
@@ -9312,7 +9328,7 @@ msgstr "Nenhuma configuração especial"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:867
 msgid "No subdirectories"
-msgstr ""
+msgstr "Nenhum subdiretório"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:233
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1583
@@ -9608,12 +9624,12 @@ msgstr "Ao ocorrer um L3miss, enviar ARP para resolução IP → MAC"
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:352
 msgctxt "footstrap"
 msgid "On click"
-msgstr ""
+msgstr "Ao clicar"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:351
 msgctxt "footstrap"
 msgid "On hover"
-msgstr ""
+msgstr "Ao passar o mouse"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/led-trigger/timer.js:12
 msgid "On-State Delay"
@@ -9638,11 +9654,11 @@ msgstr "Um dos seguintes: %s"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:989
 msgid "One of them has an IPv4 address outside the DHCP pools."
-msgstr ""
+msgstr "Uma delas tem um endereço IPv4 fora das faixas do DHCP."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:987
 msgid "One of them ignores the host."
-msgstr ""
+msgstr "Uma delas ignora o host."
 
 #: modules/luci-compat/luasrc/view/cbi/nullsection.htm:17
 #: modules/luci-compat/luasrc/view/cbi/ucisection.htm:22
@@ -9692,7 +9708,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:988
 msgid "Only one of them has an IPv4 address."
-msgstr ""
+msgstr "Apenas uma delas tem um endereço IPv4."
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:829
 msgid "Only process ping timeouts if routes exist"
@@ -9709,7 +9725,7 @@ msgstr "Abrir lista..."
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:350
 msgctxt "footstrap"
 msgid "Open submenus"
-msgstr ""
+msgstr "Abrir submenus"
 
 #: protocols/luci-proto-openconnect/htdocs/luci-static/resources/protocol/openconnect.js:63
 msgid "OpenConnect"
@@ -10446,7 +10462,7 @@ msgstr "Pico:"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:83
 msgid "Peer"
-msgstr "Parceiro"
+msgstr "Par"
 
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:60
 msgid "Peer Details"
@@ -10560,7 +10576,7 @@ msgstr "Pingar o remoto a cada n segundos sobre a porta TCP/UDP"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:23
 msgid "Pink"
-msgstr ""
+msgstr "Rosa"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:91
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:92
@@ -10583,7 +10599,7 @@ msgstr "Por favor, escolha um arquivo de imagem."
 
 #: modules/luci-base/ucode/template/error403.ut:10
 msgid "Please contact your administrator."
-msgstr ""
+msgstr "Por favor, entre em contato com o seu administrador."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:788
 msgid "Please enter a VLAN ID between %d and %d."
@@ -10666,19 +10682,19 @@ msgstr "Política: <strong>%h</strong> (%h)"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:60
 msgid "Policy: contain digits"
-msgstr "Política: conter números"
+msgstr "Política: contém dígitos"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:66
 msgid "Policy: contain special characters"
-msgstr "Política: conter caracteres especiais"
+msgstr "Política: contém caracteres especiais"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:63
 msgid "Policy: contain uppercase/lowercase"
-msgstr "Política: conter maiúsculas/minúsculas"
+msgstr "Política: contém maiúsculas/minúsculas"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/password.js:57
 msgid "Policy: min. length of %s characters"
-msgstr "Política: comprimento mínimo de %s caracteres"
+msgstr "Política: tamanho mín. de %s caracteres"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:360
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/dropbear.js:31
@@ -11015,7 +11031,7 @@ msgstr "Ad-Hoc falso (ahdemo)"
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:46
 #: protocols/luci-proto-wireguard/htdocs/luci-static/resources/view/wireguard/status.js:63
 msgid "Public Key"
-msgstr "Chave Pública"
+msgstr "Chave pública"
 
 #: protocols/luci-proto-yggdrasil/htdocs/luci-static/resources/protocol/yggdrasil.js:235
 msgid "Public key"
@@ -11055,7 +11071,7 @@ msgstr "A configuração PublicKey é inválida"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:21
 msgid "Purple"
-msgstr ""
+msgstr "Roxo"
 
 #: protocols/luci-proto-openvpn/htdocs/luci-static/resources/protocol/openvpn.js:1591
 msgid "Push"
@@ -11340,7 +11356,7 @@ msgstr "Reconectar esta interface"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:15
 msgid "Red"
-msgstr ""
+msgstr "Vermelho"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/uhttpd.js:14
 msgid "Redirect to HTTPS"
@@ -12094,6 +12110,10 @@ msgid ""
 "134\">RA</abbr> messages. 0 means that this router is not a default router. "
 "Values above 9000 seconds might not work with some older hosts."
 msgstr ""
+"Tempo de vida do roteador publicado nas mensagens <abbr title=\"Anúncio de "
+"Roteador, ICMPv6 Tipo 134\">RA</abbr>. 0 significa que este roteador não é "
+"um roteador padrão. Valores acima de 9000 segundos podem não funcionar em "
+"alguns hosts mais antigos."
 
 #: modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json:23
 msgid "Router Password"
@@ -12454,11 +12474,11 @@ msgstr "Selecionar dispositivo VLAN Batman…"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:941
 msgid "Select Directory"
-msgstr ""
+msgstr "Selecionar diretório"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:937
 msgid "Select Folder"
-msgstr ""
+msgstr "Selecionar pasta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:270
 msgid "Select all ports"
@@ -12519,7 +12539,7 @@ msgstr ""
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:52
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/40_dhcp.js:121
 msgid "Self-generated IPv6 Addresses"
-msgstr ""
+msgstr "Endereços IPv6 autogerados"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:979
 msgid ""
@@ -13919,7 +13939,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:992
 msgid "The MAC address %h is already used by another static lease."
-msgstr ""
+msgstr "O endereço MAC %h já está sendo usado por outra concessão estática."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:1113
 msgid "The MTU must not exceed the parent device MTU of %d bytes"
@@ -14033,7 +14053,7 @@ msgstr ""
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:855
 msgid "The default fw4 table uses inet (IPv4+6)."
-msgstr ""
+msgstr "A tabela padrão do fw4 usa inet (IPv4+6)."
 
 #: modules/luci-base/htdocs/luci-static/resources/ui.js:5648
 msgid ""
@@ -14088,6 +14108,9 @@ msgid ""
 "The files are rewritten whenever a lease changes: a directory on volatile "
 "storage (e.g. under <code>/tmp</code>) avoids flash wear."
 msgstr ""
+"Os arquivos são reescritos sempre que uma concessão muda: um diretório em "
+"armazenamento volátil (por exemplo, em <code>/tmp</code>) evita o desgaste "
+"da memória flash."
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/flash.js:222
 msgid ""
@@ -14520,7 +14543,7 @@ msgstr "Não há alterações a serem aplicadas"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:280
 msgid "There are no self-generated addresses"
-msgstr ""
+msgstr "Não há endereços autogerados"
 
 #: themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut:60
 #: themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut:194
@@ -15107,7 +15130,7 @@ msgstr "UUID"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:25
 msgid "Ultraviolet"
-msgstr ""
+msgstr "Ultravioleta"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:16
 #: modules/luci-base/htdocs/luci-static/resources/network.js:17
@@ -15243,7 +15266,7 @@ msgstr "Método de conexão desconhecido e sem suporte."
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:908
 msgid "Unknown error"
-msgstr ""
+msgstr "Erro desconhecido"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:2507
 #: modules/luci-compat/luasrc/model/network.lua:1138
@@ -15855,7 +15878,7 @@ msgstr ""
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:22
 msgid "Violet"
-msgstr ""
+msgstr "Violeta"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/tools/network.js:474
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/interfaces.js:1859
@@ -16076,11 +16099,11 @@ msgstr "O qual é usado para acessar este %s"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:20
 msgid "White"
-msgstr ""
+msgstr "Branco"
 
 #: modules/luci-base/htdocs/luci-static/resources/network.js:786
 msgid "Wi-Fi %d"
-msgstr ""
+msgstr "Wi-Fi %d"
 
 #: modules/luci-compat/luasrc/view/cbi/wireless_modefreq.htm:194
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:616
@@ -16169,12 +16192,16 @@ msgid ""
 "With inet, dnsmasq uses the UCI family option if set, otherwise infers it "
 "from the set name or type."
 msgstr ""
+"Com inet, o dnsmasq usa a opção UCI de família se definida; caso contrário, "
+"infere a partir do nome ou tipo do conjunto."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:857
 msgid ""
 "With ip or ip6, dnsmasq adds only IPv4 or IPv6 addresses to the set, "
 "respectively."
 msgstr ""
+"Com ip ou ip6, o dnsmasq adiciona apenas endereços IPv4 ou IPv6 ao conjunto, "
+"respectivamente."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:2227
 msgid "Workaround mode can only be used when acting as an access point."
@@ -16196,7 +16223,7 @@ msgstr "Escrever registro do sistema no arquivo"
 
 #: modules/luci-mod-system/htdocs/luci-static/resources/view/system/leds.js:18
 msgid "Yellow"
-msgstr ""
+msgstr "Amarelo"
 
 #: modules/luci-base/htdocs/luci-static/resources/form.js:5200
 msgid "Yes"
@@ -16240,7 +16267,7 @@ msgstr ""
 
 #: modules/luci-base/ucode/template/error403.ut:9
 msgid "You do not have access to any page of this menu."
-msgstr ""
+msgstr "Você não tem acesso a nenhuma página deste menu."
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dns.js:340
 msgid "You may add multiple records for the same Target."
@@ -16297,11 +16324,13 @@ msgid ""
 "a DUID of an even number (20 to 260) of hexadecimal characters, optionally "
 "followed by \"%\" and an IAID of 1 to 8 hexadecimal characters"
 msgstr ""
+"um DUID com um número par (20 a 260) de caracteres hexadecimais, "
+"opcionalmente seguido por \"%\" e um IAID de 1 a 8 caracteres hexadecimais"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1120
 msgctxt "interfaces"
 msgid "all"
-msgstr ""
+msgstr "todas"
 
 #: modules/luci-mod-status/htdocs/luci-static/resources/view/status/dmesg.js:269
 msgid "and above"
@@ -16398,7 +16427,7 @@ msgstr "criar:"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/dhcp.js:1119
 msgid "custom"
-msgstr ""
+msgstr "personalizado"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:62
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js:64
@@ -16577,7 +16606,7 @@ msgstr "modo híbrido"
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/dslite.js:65
 #: protocols/luci-proto-ipv6/htdocs/luci-static/resources/protocol/ipip6.js:66
 msgid "ignore"
-msgstr "Ignorar"
+msgstr "ignorar"
 
 #: themes/luci-theme-footstrap/htdocs/luci-static/resources/view/footstrap/appearance.js:535
 msgctxt "footstrap"
@@ -17060,7 +17089,7 @@ msgstr "endereço MAC válido"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:783
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:799
 msgid "valid MAC address range"
-msgstr ""
+msgstr "intervalo de endereços MAC válido"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1011
 msgid "valid UCI identifier"
@@ -17127,7 +17156,7 @@ msgstr "endereço MAC multicast válido"
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:783
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:799
 msgid "valid multicast MAC address range"
-msgstr ""
+msgstr "intervalo de endereços MAC multicast válido"
 
 #: modules/luci-base/htdocs/luci-static/resources/validation.js:1035
 msgid ""
@@ -17248,475 +17277,8 @@ msgstr "« Voltar"
 
 #: modules/luci-base/htdocs/luci-static/resources/tools/widgets.js:797
 msgid "…"
-msgstr ""
+msgstr "…"
 
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:926
 msgid "… and %d more."
 msgstr "… e mais %d."
-
-#~ msgid "Adding an IPv6 to an IPv4 set and vice-versa silently fails."
-#~ msgstr ""
-#~ "Adicionar um IPv6 a um conjunto IPv4 e vice-versa falha silenciosamente."
-
-#~ msgid "Can be hinted by adding 4 or 6 to the name."
-#~ msgstr "Pode ser sugerido adicionando 4 ou 6 ao nome."
-
-#~ msgid "DUID with an even number (20 to 260) of hexadecimal characters"
-#~ msgstr "DUID com um número par (20 a 260) de caracteres hexadecimais"
-
-#~ msgid "Defaults to IPv4+6."
-#~ msgstr "Padrão para IPv4+6."
-
-#~ msgid ""
-#~ "Directory to store hosts files (IP address to hostname mapping) in. Used "
-#~ "by e.g. <code>dnsmasq</code>."
-#~ msgstr ""
-#~ "Diretório para armazenar arquivos de hosts (mapeamento de endereço IP "
-#~ "para nome do host). Usado por ex. pelo <code>dnsmasq</code>."
-
-#~ msgid "File to store active DHCP leases in."
-#~ msgstr "Arquivo para armazenar as concessões DHCP ativas."
-
-#~ msgid "Hosts file"
-#~ msgstr "Arquivo hosts"
-
-#~ msgid "IAID of 1 to 8 hexadecimal characters"
-#~ msgstr "IAID de 1 a 8 caracteres hexadecimais"
-
-#~ msgid "Lease trigger"
-#~ msgstr "Acionador de concessão"
-
-#~ msgid "Path to a script to run each time the lease file changes."
-#~ msgstr ""
-#~ "Caminho para um script a ser executado sempre que o arquivo de concessões "
-#~ "(DHCP) for alterado."
-
-#~ msgid ""
-#~ "Router Lifetime published in <abbr title=\"Router Advertisement, ICMPv6 "
-#~ "Type 134\">RA</abbr> messages. Maximum is 9000 seconds."
-#~ msgstr ""
-#~ "O tempo de vida útil do roteador publicada nas mensagens do <abbr "
-#~ "title=\"Anúncio do roteador, ICMPv6 Tipo 134\"> RA </abbr>. O máximo são "
-#~ "9.000 segundos."
-
-#~ msgid "maximum one \"%\""
-#~ msgstr "no máximo um “%”"
-
-#~ msgid "Always off (kernel: none)"
-#~ msgstr "Sempre desligado (kernel: none)"
-
-#~ msgctxt "footstrap"
-#~ msgid "Clearly visible %s"
-#~ msgstr "Claramente visível %s"
-
-#~ msgctxt "footstrap"
-#~ msgid "Could not save the default. Reload the page and try again."
-#~ msgstr ""
-#~ "Não foi possível salvar o padrão. Recarregue a página e tente novamente."
-
-#~ msgctxt "footstrap"
-#~ msgid "Easy to read %s"
-#~ msgstr "Fácil de ler %s"
-
-#~ msgid "Navigation"
-#~ msgstr "Navegação"
-
-#~ msgctxt "footstrap"
-#~ msgid "Saved look"
-#~ msgstr "Visual salvo"
-
-#~ msgid "Skip to navigation"
-#~ msgstr "Pular para a navegação"
-
-#~ msgid "The LED is always in default state off."
-#~ msgstr "O LED permanece desligado por padrão."
-
-#~ msgctxt "footstrap"
-#~ msgid ""
-#~ "This browser is not storing preferences (site data is blocked), so a "
-#~ "change here lasts until you reload. Saving as default still works and "
-#~ "applies to every browser."
-#~ msgstr ""
-#~ "Este navegador não está salvando preferências (dados de sites estão "
-#~ "bloqueados), portanto qualquer alteração aqui durará até que você "
-#~ "recarregue. Salvar como padrão ainda funciona e se aplica a todos os "
-#~ "navegadores."
-
-#~ msgctxt "footstrap"
-#~ msgid "Tint (router identification)"
-#~ msgstr "Tonalidade (identificação do roteador)"
-
-#~ msgid ""
-#~ "custom: Use different options when establishing a connection (these "
-#~ "options are prefixed with %s)."
-#~ msgstr ""
-#~ "Personalizado: use opções diferentes ao estabelecer uma conexão (essas "
-#~ "opções são prefixadas com %s)."
-
-#~ msgid "default: Use the configuration options above (APN, IP Type, ...)."
-#~ msgstr "Padrão: use as opções de configuração acima (APN, Tipo de IP, ...)."
-
-#~ msgid "none: Do not set an initial EPS bearer (default behaviour)"
-#~ msgstr ""
-#~ "Nenhum: não configurar um bearer EPS inicial (comportamento predefinido)"
-
-#~ msgid "IPv4/IPv6 (both - defaults to IPv4)"
-#~ msgstr "IPv4/IPv6 (ambos - padrão é IPv4)"
-
-#~ msgid "Authenticate using username/password"
-#~ msgstr "Autenticar com usuário/senha"
-
-#~ msgid ""
-#~ "CA certificate (PEM encoded; Use instead of system-wide store to verify "
-#~ "the gateway certificate."
-#~ msgstr ""
-#~ "Certificado CA (codificado por PEM; use em vez do armazenamento em todo o "
-#~ "sistema para aferir o certificado do gateway."
-
-#~ msgid "TLS cet profile"
-#~ msgstr "Perfil de certificado TLS"
-
-#~ msgid "<em>Add</em>"
-#~ msgstr "<em>Adicionar</em>"
-
-#~ msgid "Changes the administrator password for accessing the device"
-#~ msgstr "Altera a senha de administrador para acessar o dispositivo"
-
-#~ msgid "They are attached to a DHCP client or transaction."
-#~ msgstr "Elas estão anexadas a um cliente DHCP ou transação."
-
-#~ msgid "Kill"
-#~ msgstr "Matar"
-
-#~ msgid "Execute shell cmd before routes are added"
-#~ msgstr "Executar comando de shell antes que as rotas sejam adicionadas"
-
-#~ msgid "IP sets"
-#~ msgstr "Conjuntos IP"
-
-#~ msgid "Add template based configuration"
-#~ msgstr "Adicionar uma configuração com base em um modelo"
-
-#~ msgid ""
-#~ "Below is a list of configured OpenVPN instances and their current state"
-#~ msgstr ""
-#~ "Abaixo está uma lista de todas as instâncias OpenVPN configuradas e o seu "
-#~ "estado atual"
-
-#~ msgid "Configuration category"
-#~ msgstr "Categoria da configuração"
-
-#~ msgid "Don't use adaptive lzo compression"
-#~ msgstr "Não usar compressão LZO adaptiva"
-
-#~ msgid "Grant access to OpenVPN configuration"
-#~ msgstr "Conceda acesso UCI à configuração do OpenVPN"
-
-#~ msgid "Instance \"%s\""
-#~ msgstr "Instância \"%s\""
-
-#~ msgid "Instance with that name already exists!"
-#~ msgstr "Já existe um arquivo com esse nome!"
-
-#~ msgid "OVPN configuration file upload"
-#~ msgstr "Enviar um arquivo de configuração OVPN"
-
-#~ msgid "Only accept connections from given X509 name"
-#~ msgstr "Aceitar conexões apenas de um dado nome X509"
-
-#~ msgid "OpenVPN instances"
-#~ msgstr "Instâncias OpenVPN"
-
-#~ msgid "Please edit this file directly in a terminal session."
-#~ msgstr ""
-#~ "Por favor, edite esse arquivo diretamente em uma sessão de terminal."
-
-#~ msgid "Please select a valid OVPN config file to upload!"
-#~ msgstr ""
-#~ "Para enviar, favor selecionar um arquivo de configuração OVPN válido!"
-
-#~ msgid "Please select a valid VPN template!"
-#~ msgstr "Por favor selecione um modelo de VPN válido!"
-
-#~ msgid ""
-#~ "Section to add an optional 'auth-user-pass' file with your credentials "
-#~ "(%s)"
-#~ msgstr ""
-#~ "Seção para adicionar um arquivo opcional 'auth-user-pass' com as suas "
-#~ "credenciais (%s)"
-
-#~ msgid "Section to modify the OVPN config file (%s)"
-#~ msgstr "Seção para modificar o arquivo de configuração OVPN (%s)"
-
-#~ msgid ""
-#~ "Security recommendation: It is recommended to not enable compression and "
-#~ "set this parameter to `no`"
-#~ msgstr ""
-#~ "Recomendação de segurança: não ative a compactação e não defina este "
-#~ "parâmetro como `no` (não)"
-
-#~ msgid ""
-#~ "Security recommendation: It is recommended to not enable compression and "
-#~ "set this parameter to `stub-v2`"
-#~ msgstr ""
-#~ "Recomendação de segurança: não ative a compactação e não defina este "
-#~ "parâmetro como `stub-v2`"
-
-#~ msgid "Select template ..."
-#~ msgstr "Escolha um modelo ..."
-
-#~ msgid "Set TCP/UDP MTU"
-#~ msgstr "Definir o MTU TCP/UDP"
-
-#~ msgid "Size of cipher key"
-#~ msgstr "Tamanho da chave de cifragem"
-
-#~ msgid "Specify a default gateway for routes"
-#~ msgstr "Especificar uma roteador padrão para as rotas"
-
-#~ msgid "Start/Stop"
-#~ msgstr "Iniciar/Parar"
-
-#~ msgid "Started"
-#~ msgstr "Iniciado"
-
-#~ msgid "Switch to advanced configuration"
-#~ msgstr "Mudar para configuração avançada"
-
-#~ msgid "Switch to basic configuration"
-#~ msgstr "Mudar para configuração básica"
-
-#~ msgid "TCP/UDP port # for local (default=1194)"
-#~ msgstr "Porta TCP/UDP para local (padrão=1194)"
-
-#~ msgid "TCP/UDP port # for remote (default=1194)"
-#~ msgstr "Porta TCP/UDP para remoto (padrão=1194)"
-
-#~ msgid "Template based configuration"
-#~ msgstr "Configuração baseada em modelo"
-
-#~ msgid "Temporary directory for client-connect return file"
-#~ msgstr "Diretório temporário para arquivo de retorno de conexão-cliente"
-
-#~ msgid "The 'Name' field must not be empty!"
-#~ msgstr "O campo \"Nome\" não deve estar vazio!"
-
-#~ msgid ""
-#~ "The size of the OVPN config file (%s) is too large for online editing in "
-#~ "LuCI (&ge; 100 KB)."
-#~ msgstr ""
-#~ "O tamanho do arquivo de configuração OVPN (%s) é grande demais para ser "
-#~ "editado através do LuCI (&ge; 100 KB)."
-
-#~ msgid "This completely disables cipher negotiation"
-#~ msgstr "Isso desabilita completamente a negociação de cifras"
-
-#~ msgid "Upload ovpn file"
-#~ msgstr "Enviar arquivo OVPN"
-
-#~ msgid "Write status to file every n seconds"
-#~ msgstr "Escrever estado para arquivo a cada n segundos"
-
-#~ msgid "yes (%i)"
-#~ msgstr "sim (%i)"
-
-#~ msgid "Expecting a valid IPv4 address"
-#~ msgstr "Na expectativa de um endereço IPv4 válido"
-
-#~ msgid "Expecting a valid IPv6 address"
-#~ msgstr "Na expectativa de um endereço IPv6 válido"
-
-#~ msgid ""
-#~ "The network ports on this device can be combined to several <abbr "
-#~ "title=\"Virtual Local Area Network\">VLAN</abbr>s in which computers can "
-#~ "communicate directly with each other. <abbr title=\"Virtual Local Area "
-#~ "Network\">VLAN</abbr>s are often used to separate different network "
-#~ "segments. Often there is by default one Uplink port for a connection to "
-#~ "the next greater network like the internet and other ports for a local "
-#~ "network."
-#~ msgstr ""
-#~ "As portas de rede neste dispositivo podem ser configuradas em diversas "
-#~ "<abbr title=\"Virtual Local Area Network\">VLAN</abbr>s nas quais "
-#~ "computadores podem se comunicar diretamente. <abbr title=\"Virtual Local "
-#~ "Area Network\">VLAN</abbr>s são muitas vezes utilizadas para separar "
-#~ "diferentes segmentos de rede. Em geral, existe uma porta para o enlace "
-#~ "superior (uplink) e as demais portas são utilizadas para a rede local."
-
-#~ msgid "Each key is stored as a file in <code>%s</code>."
-#~ msgstr "Cada chave é armazenada como um arquivo em <code>%s</code>."
-
-#~ msgid ""
-#~ "Further information about WireGuard interfaces and peers at <a "
-#~ "href='http://wireguard.com'>wireguard.com</a>."
-#~ msgstr ""
-#~ "Mais informações sobre interfaces WireGuard e parceiros em<a href='http://"
-#~ "wireguard.com'>wireguard.com</a>."
-
-#~ msgid "No software repository public keys present yet."
-#~ msgstr "Ainda não há chaves públicas de repositório de software presentes."
-
-#~ msgid "Speed: %d Mibit/s, Duplex: %s"
-#~ msgstr "Velocidade: %d Mibit/s, Duplex: %s"
-
-#~ msgid "Tag"
-#~ msgstr "Marcador"
-
-#~ msgid "Enable or disable DHCPv4 services on this interface (odhcpd only)."
-#~ msgstr ""
-#~ "Ativar ou desativar os serviços DHCPv4 nesta interface (apenas odhcpd)."
-
-#~ msgid ""
-#~ "Path to store a hostsfile (IP address to hostname mapping) in. Used by "
-#~ "e.g. <code>dnsmasq</code>."
-#~ msgstr ""
-#~ "Caminho para armazenar um arquivo hosts (mapeamento de endereços IP para "
-#~ "nomes de host). Usado por exemplo pelo <code>dnsmasq</code>."
-
-#~ msgid "Lease time remaining"
-#~ msgstr "Tempo restante da atribuição"
-
-#~ msgid "Announce IPv6 DNS servers"
-#~ msgstr "Servidores DNS IPv6 anunciados"
-
-#~ msgid "RSSI threshold for joining"
-#~ msgstr "Limite de RSSI para a adesão"
-
-#~ msgid ""
-#~ "Specifies a fixed list of IPv6 DNS server addresses to announce via "
-#~ "DHCPv6. If left unspecified, the device will announce itself as IPv6 DNS "
-#~ "server unless the <em>Local IPv6 DNS server</em> option is disabled."
-#~ msgstr ""
-#~ "Define uma lista fixa de endereços de servidor IPv6 DNS para anunciar via "
-#~ "DHCPv6. Caso não seja definido, o dispositivo se anunciará como sendo um "
-#~ "servidor DNS IPv6, a menos que a opção <em>Local IPv6 DNS</em> seja "
-#~ "desativada."
-
-#~ msgid ""
-#~ "Define additional DHCP options, for example "
-#~ "\"<code>6,192.168.2.1,192.168.2.2</code>\" which advertises different DNS "
-#~ "servers to clients."
-#~ msgstr ""
-#~ "Define opções adicionais do DHCP. Por exemplo "
-#~ "\"<code>6,192.168.2.1,192.168.2.2</code>\" que anuncia diferentes "
-#~ "servidores DNS para os clientes."
-
-#~ msgid ""
-#~ "Disable <abbr title=\"Dynamic Host Configuration Protocol\">DHCP</abbr> "
-#~ "for this interface."
-#~ msgstr ""
-#~ "Desabilita <abbr title=\"Dynamic Host Configuration Protocol\">DHCP</"
-#~ "abbr> para esta interface."
-
-#~ msgid "Force DHCP on this network even if another server is detected."
-#~ msgstr "Impor o DHCP nesta rede ainda que outro servidor seja detectado."
-
-#~ msgid ""
-#~ "Override the netmask sent to clients. Normally it is calculated from the "
-#~ "subnet that is served."
-#~ msgstr ""
-#~ "Sobrescrever a máscara de rede enviada aos clientes. Normalmente, ela é "
-#~ "calculada a partir da máscara da subrede de onde o cliente solicitou o "
-#~ "endereço."
-
-#~ msgid "Paste or drag to upload a software repository public key…"
-#~ msgstr ""
-#~ "Cole ou arraste para enviar uma chave pública de repositório de software…"
-
-#~ msgid "Assign new, freeform tags to this entry."
-#~ msgstr "Atribuir novas tags livres a esta entrada."
-
-#~ msgid "DHCP and DNS"
-#~ msgstr "DHCP e DNS"
-
-#~ msgid "DNS search domains"
-#~ msgstr "Domínios de pesquisa do DNS"
-
-#~ msgid ""
-#~ "Dnsmasq is a lightweight <abbr title=\"Dynamic Host Configuration "
-#~ "Protocol\">DHCP</abbr> server and <abbr title=\"Domain Name System\">DNS</"
-#~ "abbr> forwarder."
-#~ msgstr ""
-#~ "Dnsmasq é um servidor enxuto para o <abbr title=\"Protocolo de "
-#~ "Configuração Dinâmica de Hosts\">DHCP</abbr> e o encaminhador para o "
-#~ "<abbr title=\"Sistema dos Nomes de Domínios\">DNS</abbr>."
-
-#~ msgid "IPv6-Suffix (hex)"
-#~ msgstr "Sufixo IPv6 (hexadecimal)"
-
-#~ msgid ""
-#~ "In DHCPv4, it is possible to include more than one mac address. This "
-#~ "allows an IP address to be associated with multiple macaddrs, and dnsmasq "
-#~ "abandons a DHCP lease to one of the macaddrs when another asks for a "
-#~ "lease. It only works reliably if only one of the macaddrs is active at "
-#~ "any time."
-#~ msgstr ""
-#~ "No DHCPv4, é possível incluir mais de um endereço MAC. Isso permite que "
-#~ "um endereço IP seja associado a múltiplos endereços MAC, e o dnsmasq "
-#~ "abandona uma concessão DHCP para um dos endereços MAC quando outro "
-#~ "solicita uma concessão. Funciona de forma confiável apenas se um dos "
-#~ "endereços MAC estiver ativo por vez."
-
-#~ msgid "MAC address(es)"
-#~ msgstr "Endereço(s) MAC"
-
-#~ msgid "No related logs yet!"
-#~ msgstr "Ainda não há logs relacionados!"
-
-#~ msgid "Optional hostname to assign"
-#~ msgstr "Nome de host opcional para atribuir"
-
-#~ msgid "Read {etc_ethers} to configure the DHCP server."
-#~ msgstr "Leia o {etc_ethers} para configurar o servidor DHCP."
-
-#~ msgid ""
-#~ "Specifies a fixed list of DNS search domains to announce via DHCPv6. If "
-#~ "left unspecified, the local device DNS search domain will be announced."
-#~ msgstr ""
-#~ "Define uma lista fixa de domínios de pesquisa DNS para fazer o anúncio "
-#~ "via DHCPv6. Se não for definido, o domínio de pesquisa DNS do dispositivo "
-#~ "local será anunciado."
-
-#~ msgid "Static Leases"
-#~ msgstr "Alocações Estáticas"
-
-#~ msgid "The DHCPv6-DUID (DHCP unique identifier) of this host."
-#~ msgstr "O DUID-DHCPv6 (identificador único DHCP) deste host."
-
-#~ msgid ""
-#~ "The IP address to be used for this host, or <em>ignore</em> to ignore any "
-#~ "DHCP request from this host."
-#~ msgstr ""
-#~ "O endereço IP a ser usado para este host, ou <em>ignorar</em> para "
-#~ "ignorar qualquer solicitação DHCP deste host."
-
-#~ msgid ""
-#~ "The IPv6 interface identifier (address suffix) as hexadecimal number "
-#~ "(max. 16 chars)."
-#~ msgstr ""
-#~ "O identificador de interface IPv6 (sufixo do endereço) como número "
-#~ "hexadecimal (máx. 16 caracteres)."
-
-#~ msgid "The hardware address(es) of this entry/host."
-#~ msgstr "O(s) endereço(s) físico(s) desta entrada/host."
-
-#~ msgid "Use {etc_ethers}"
-#~ msgstr "Usar {etc_ethers}"
-
-#~ msgid ""
-#~ "DHCPv4 <code>leasetime</code> is used as limit and preferred lifetime of "
-#~ "the IPv6 prefix."
-#~ msgstr ""
-#~ "O <code>tempo de concessão</code> do DHCPv4 é usado como limite e tempo "
-#~ "de vida preferencial do prefixo IPv6."
-
-#~ msgid "Follow IPv4 Lifetime"
-#~ msgstr "Seguir o tempo de vida do IPv4"
-
-#~ msgid "IPv6 Prefix Lifetime"
-#~ msgstr "Tempo de vida do prefixo IPv6"
-
-#~ msgid "Preferred lifetime for a prefix."
-#~ msgstr "Tempo de vida preferencial para um prefixo."
-
-#~ msgid "Set Static"
-#~ msgstr "Define como estático"

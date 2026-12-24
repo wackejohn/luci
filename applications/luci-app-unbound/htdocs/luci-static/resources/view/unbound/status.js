@@ -1,11 +1,86 @@
 'use strict';
-'require dom';
 'require fs';
 'require poll';
 'require uci';
 'require view';
 
-const FILENAME = '/usr/sbin/unbound-control';
+const LOGREAD = '/sbin/logread';
+const UC = '/usr/sbin/unbound-control';
+const UC_CONF = '/var/lib/unbound/unbound.conf';
+const MAX_SIZE = 262144;
+
+/*
+ * Cut text to MAX_SIZE at the last line break, used in the progress
+ * handler and on success, as the response may complete before a
+ * progress event above MAX_SIZE is handled.
+ */
+function capText(text) {
+	if (text == null || text.length <= MAX_SIZE)
+		return [text, false];
+
+	text = text.substring(0, MAX_SIZE);
+
+	return [text.substring(0, text.lastIndexOf('\n') + 1), true];
+}
+
+/*
+ * Run unbound-control and stop reading after MAX_SIZE bytes.
+ * Aborting the request closes the cgi-exec pipe, so unbound-control
+ * terminates early instead of streaming huge local-zone or cache dumps.
+ */
+function ucExec(cmd) {
+	let partial = null;
+
+	return fs.exec_direct(UC, ['-c', UC_CONF, cmd], 'text', false, false, (ev) => {
+		const xhr = ev.target;
+
+		if (partial === null && ev.loaded > MAX_SIZE) {
+			partial = capText(xhr.responseText)[0];
+			xhr.abort();
+		}
+	}).then((res) => capText(res), (err) => {
+		if (partial === null)
+			throw err;
+
+		return [partial, true];
+	});
+}
+
+function setOutput(node, result, empty, scroll = true) {
+	const [res, truncated] = result || [];
+
+	if (!node)
+		return;
+
+	if (!res || !res.trim())
+		node.value = empty;
+	else if (truncated)
+		node.value = res.trim() + '\n\n' + _('Output truncated after %d KiB.').format(MAX_SIZE / 1024);
+	else
+		node.value = res.trim();
+
+	if (scroll)
+		node.scrollTop = node.scrollHeight;
+}
+
+function textarea(id, rows, placeholder) {
+	return E('textarea', {
+		'id': id,
+		'style': 'width: 100% !important; padding: 5px; font-family: monospace',
+		'readonly': 'readonly',
+		'wrap': 'off',
+		'rows': rows,
+		'placeholder': placeholder
+	});
+}
+
+function pollUc(id, cmd, empty, scroll) {
+	poll.add(() => {
+		return L.resolveDefault(ucExec(cmd), null).then((res) => {
+			setOutput(document.getElementById(id), res, empty, scroll);
+		});
+	});
+}
 
 function parsePortForwards(srvText, extText) {
 	const zoneToPort = { '.': '6053' };
@@ -120,44 +195,10 @@ return view.extend({
 	render([logread, uc, stats, data, zones, cache, forwards, srvText, extText]) {
 		const zoneToPort = parsePortForwards(srvText, extText);
 
-		L.Poll.add(() => {
-			return L.resolveDefault(fs.exec_direct(logread.path, ['-e', 'unbound:'])).then(function(res) {
-				const log = document.getElementById("logfile");
-				log.value = res ? res.trim() : _('No related logs yet!');
-				log.scrollTop = log.scrollHeight;
-			});
-		});
-
-		if (uc.path) {
-			// Stats
-			L.Poll.add(() => {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'stats_noreset'])).then(function(res) {
-					const stats = document.getElementById("stats");
-					stats.value = res ? res.trim() : _('No stats yet!');
-				});
-			});
-			// Local Data
-			L.Poll.add(() => {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_local_data'])).then(function(res) {
-					const ld = document.getElementById("local_data");
-					ld.value = res ? res.trim() : _('No local data yet!');
-					ld.scrollTop = ld.scrollHeight;
-				});
-			});
-			// Zones Data
-			L.Poll.add(() => {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'list_local_zones'])).then(function(res) {
-					const zd = document.getElementById("zones_data");
-					zd.value = res ? res.trim() :_('No zones data yet!');
-					zd.scrollTop = zd.scrollHeight;
-				});
-			});
-			// Cache Dump
-			L.Poll.add(() => {
-				return L.resolveDefault(fs.exec_direct('/usr/sbin/unbound-control', ['-c', '/var/lib/unbound/unbound.conf', 'dump_cache'])).then(function(res) {
-					const dc = document.getElementById("cache_dump");
-					dc.value = res ? (res.length > 262144 ? _('Unbound cache is too large to display in LuCI.') : res.trim()) : _('No cache dump yet!');
-					dc.scrollTop = dc.scrollHeight;
+		if (logread) {
+			poll.add(() => {
+				return L.resolveDefault(fs.exec_direct(LOGREAD, ['-e', 'unbound:']), null).then((res) => {
+					setOutput(document.getElementById('logfile'), [res, false], _('No related logs yet!'));
 				});
 			});
 			// ISP DNS Groups (list_forwards)

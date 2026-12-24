@@ -83,7 +83,7 @@ function render_iface(dev, alias) {
 		E('span', { 'class': 'cbi-tooltip ifacebadge large' }, [
 			E('img', { 'src': L.resource('icons/%s%s.svg').format(
 				type, up ? '' : '_disabled') }),
-			L.itemlist(E('span', { 'class': 'left' }), [
+			ui.itemlist(E('span', { 'class': 'left' }), [
 				_('Type'),      dev ? dev.getTypeI18n() : null,
 				_('Device'),    dev ? dev.getName() : _('Not present'),
 				_('Connected'), up ? _('yes') : _('no'),
@@ -142,7 +142,7 @@ function render_status(node, ifc, with_device) {
 	else if (ifc.isAlias())
 		desc = _('Alias Interface');
 	else if (!uci.get('network', ifc.getName()))
-		return L.itemlist(node, [
+		return ui.itemlist(node, [
 			null, E('em', _('Interface is marked for deletion'))
 		]);
 
@@ -160,7 +160,7 @@ function render_status(node, ifc, with_device) {
 		return Array.isArray(array) ? array.flatMap((item) => [label, item]) : [label, null];
 	}
 
-	return L.itemlist(node, [
+	return ui.itemlist(node, [
 		_('Protocol'), with_device ? null : (desc || '?'),
 		_('Device'), with_device ? (maindev ? maindev.getShortName() : E('em', _('Not present'))) : null,
 		_('Carrier'), (cond02) ? (carrier ? _('Present') : _('Absent')) : null,
@@ -312,6 +312,8 @@ function has_peerdns(proto) {
 	switch (proto) {
 	case 'dhcp':
 	case 'dhcpv6':
+	case '3g':
+	case 'ncm':
 	case 'qmi':
 	case 'ppp':
 	case 'pppoe':
@@ -798,6 +800,14 @@ return view.extend({
 					};
 
 					if (dhcptools.dnsmasqServesDHCP()) {
+						so = ss.taboption('general', form.Value, 'instance', _('Instance'),
+							_('Dnsmasq instance to which this DHCP server is bound. If unspecified, the section is valid for all dnsmasq instances.'));
+						so.value('', _('All instances'));
+						for (const instance of uci.sections('dhcp', 'dnsmasq')) {
+							const [name, display_str] = dhcptools.generateDnsmasqInstanceEntry(instance);
+							so.value(name, display_str);
+						}
+
 						ss.taboption('general', form.Flag, 'ignore', _('Ignore interface'),
 							     _('Disable <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> for this interface (dnsmasq only).'));
 					}
@@ -1312,7 +1322,8 @@ return view.extend({
 				}
 
 				o = nettools.replaceOption(s, 'advanced', form.DynamicList, 'dns', _('Use custom DNS servers'));
-				if (has_peerdns(protoval))
+				// 3G and NCM already allow custom DNS alongside peer DNS.
+				if (has_peerdns(protoval) && protoval !== '3g' && protoval !== 'ncm')
 					o.depends('peerdns', '0');
 				o.datatype = 'ipaddr';
 

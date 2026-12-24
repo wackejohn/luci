@@ -4,17 +4,9 @@
 'require request';
 'require fs';
 'require ui';
-'require rpc';
 'require dom';
 
 /* global Chart -- set up by nlbw.chart.min.js, which render() loads */
-
-const callNetworkRrdnsLookup = rpc.declare({
-	object: 'network.rrdns',
-	method: 'lookup',
-	params: [ 'addrs', 'timeout', 'limit' ],
-	expect: { '': {} }
-});
 
 /* Okabe-Ito colour blind safe qualitative palette (minus its black entry,
  * which would be a poor choice on the dark theme). Its colours are clearly
@@ -41,11 +33,11 @@ let ouiData = [];
 
 return view.extend({
 	load() {
+		this.loadOUI();
 		return Promise.all([
 			this.loadHosts(),
 			this.loadPeriods(),
-			this.loadData(),
-			this.loadOUI()
+			this.loadData()
 		]);
 	},
 
@@ -103,7 +95,7 @@ return view.extend({
 					ipAddrs.push(addr.ip);
 
 			if (ipAddrs.length)
-				return L.resolveDefault(callNetworkRrdnsLookup(ipAddrs, 1000, 1000), {}).then(function(res) {
+				return L.resolveDefault(network.reverseLookup(ipAddrs, 1000, 1000), {}).then(function(res) {
 					hostNames = res;
 				});
 		}, this)).catch(function(err) {
@@ -124,7 +116,7 @@ return view.extend({
 	},
 
 	kpi(id, val1, val2, val3) {
-		const e = L.dom.elem(id) ? id : document.getElementById(id);
+		const e = dom.elem(id) ? id : document.getElementById(id);
 
 		if (val1 && val2 && val3)
 			e.innerHTML = _('%s, %s and %s').format(val1, val2, val3);
@@ -162,8 +154,8 @@ return view.extend({
 			}
 		}
 
-		const node = L.dom.elem(id) ? id : document.getElementById(id);
-		const key = L.dom.elem(id) ? id.id : id;
+		const node = dom.elem(id) ? id : document.getElementById(id);
+		const key = dom.elem(id) ? id.id : id;
 		const ctx = node.getContext('2d');
 
 		if (chartRegistry.hasOwnProperty(key))

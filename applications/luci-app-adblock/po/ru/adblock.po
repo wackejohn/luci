@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LuCI: adblock\n"
 "POT-Creation-Date: 2017-10-22 13:00+0300\n"
-"PO-Revision-Date: 2026-11-07 17:59+0000\n"
+"PO-Revision-Date: 2026-12-08 22:08+0000\n"
 "Last-Translator: SnIPeRSnIPeR <snipersniper@users.noreply.hosted.weblate.org>"
 "\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/openwrt/"
@@ -13,13 +13,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 "Project-Info: Это технический перевод, не дословный. Главное-удобный русский "
 "интерфейс, все проверялось в графическом режиме, совместим с другими apps\n"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:975
 msgid "-- Please choose --"
-msgstr ""
+msgstr "-- Выберите --"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:477
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:488
@@ -140,7 +140,7 @@ msgstr "Разрешено"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:973
 msgid "Allowlist Feed URLs"
-msgstr ""
+msgstr "Разрешённые URL-адреса каналов"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/allowlist.js:59
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/dnsreport.js:110
@@ -564,7 +564,7 @@ msgstr ""
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:971
 msgid "External Allowlist Feeds"
-msgstr ""
+msgstr "Внешние разрешённые списки"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:904
 msgid "External Blocklist Feeds"
@@ -782,7 +782,7 @@ msgstr "Цели фильтрации DNS (интерфейсы)"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:983
 msgid "Invalid URL format, only https URLs are allowed"
-msgstr ""
+msgstr "Неверный формат URL: разрешены только URL с https"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/feeds.js:231
 msgid "Invalid characters"
@@ -989,6 +989,8 @@ msgid ""
 "Plain domain lists, merged with the local allowlist. Allowlisted domains "
 "also cover their subdomains."
 msgstr ""
+"Простые списки доменов, объединяемые с локальным списком разрешённых. "
+"Разрешённые домены также охватывают свои поддомены."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:873
 msgid "Profile used by 'msmtp' for adblock notification E-Mails."
@@ -1443,7 +1445,7 @@ msgstr "Dnsmasq"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:974
 msgid "hagezi Referral Allowlist"
-msgstr ""
+msgstr "Список разрешённых рефералов hagezi"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:772
 msgid "kresd"
@@ -1476,288 +1478,3 @@ msgstr "SmartDNS"
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:769
 msgid "unbound"
 msgstr "Unbound"
-
-#~ msgid "1Hosts List Selection"
-#~ msgstr "Выбор списков 1Hosts"
-
-#~ msgid "Invalid input values, unable to save modifications."
-#~ msgstr "Некорректные значения, изменения не сохранены."
-
-#~ msgid "Upload of the custom feed file failed."
-#~ msgstr "Ошибка загрузки файла подписок."
-
-#~ msgid "Clients"
-#~ msgstr "Клиенты"
-
-#~ msgid "Count"
-#~ msgstr "Кол-во"
-
-#~ msgid "Domains"
-#~ msgstr "Домены"
-
-#~ msgid "Information"
-#~ msgstr "Информация"
-
-#~ msgid "Status / Version"
-#~ msgstr "Статус / Версия"
-
-#~ msgid "Top Statistics"
-#~ msgstr "Топ статистика"
-
-#~ msgid "Blocklist Query"
-#~ msgstr "Поиск в списке блокировок"
-
-#~ msgid "Blocklist Query..."
-#~ msgstr "Поиск в списке блокировок..."
-
-#~ msgid "First instance"
-#~ msgstr "Первый экземпляр"
-
-#~ msgid "No Query results!"
-#~ msgstr "Результаты поиска отсутствуют!"
-
-#~ msgid "Query"
-#~ msgstr "Поиск"
-
-#~ msgid "Query active blocklists and backups for a specific domain."
-#~ msgstr "Поиск домена в активных списках блокировок и их резервных копиях."
-
-#~ msgid "Second instance"
-#~ msgstr "Второй"
-
-#~ msgid ""
-#~ "This tab displays the most recently generated DNS report. Use the "
-#~ "‘Refresh’ button to update it."
-#~ msgstr ""
-#~ "На этой вкладке показан последний сгенерированный отчёт <abbr "
-#~ "title=\"Domain Name System\">DNS</abbr>. Нажмите кнопку 'Обновить' для "
-#~ "получения актуальных данных."
-
-#~ msgid ""
-#~ "IPv4 DNS resolver applied to MACs and interfaces using the filtered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Резолвер IPv4 DNS, применяемый к MAC-адресам и интерфейсам, использующим "
-#~ "политику фильтрующего DNS."
-
-#~ msgid ""
-#~ "IPv4 DNS resolver applied to MACs and interfaces using the unfiltered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Резолвер IPv4 DNS, применяемый к MAC-адресам и интерфейсам, использующим "
-#~ "политику обычного DNS (без фильтрации)."
-
-#~ msgid ""
-#~ "IPv4 DNS resolver applied to MACs using the unfiltered remote DNS policy."
-#~ msgstr ""
-#~ "DNS-резолвер IPv4, применяемый к MAC-адресам, использующим политику "
-#~ "внешнего DNS без фильтрации."
-
-#~ msgid ""
-#~ "IPv6 DNS resolver applied to MACs and interfaces using the filtered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Резолвер IPv6 DNS, применяемый к MAC-адресам и интерфейсам, использующим "
-#~ "политику фильтрующего DNS."
-
-#~ msgid ""
-#~ "IPv6 DNS resolver applied to MACs and interfaces using the unfiltered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Резолвер IPv6 DNS, применяемый к MAC-адресам и интерфейсам, использующим "
-#~ "политику обычного DNS (без фильтрации)."
-
-#~ msgid ""
-#~ "IPv6 DNS resolver applied to MACs using the unfiltered remote DNS policy."
-#~ msgstr ""
-#~ "DNS-резолвер IPv6, применяемый к MAC-адресам, использующим политику "
-#~ "внешнего DNS без фильтрации."
-
-#~ msgid "Run Directories"
-#~ msgstr "Рабочие каталоги"
-
-#~ msgid "Unable to parse the runtime information!"
-#~ msgstr "Не удалось обработать информацию о состоянии системы!"
-
-#~ msgid ""
-#~ "Configuration of the adblock package to block ad/abuse domains by using "
-#~ "DNS. For further information %s"
-#~ msgstr ""
-#~ "Конфигурация пакета Adblock для блокировки рекламных и вредоносных "
-#~ "доменов с помощью DNS. Подробнее: %s"
-
-#~ msgid "check the online documentation"
-#~ msgstr "онлайн-документация"
-
-#~ msgid ""
-#~ "Configuration of the adblock package to block ad/abuse domains by using "
-#~ "DNS. For further information <a href=\"https://github.com/openwrt/"
-#~ "packages/blob/master/net/adblock/files/README.md\" target=\"_blank\" "
-#~ "rel=\"noreferrer noopener\" >check the online documentation</a>"
-#~ msgstr ""
-#~ "Настройка блокировщика рекламы для фильтрации рекламных и вредоносных "
-#~ "доменов с помощью DNS. Для дополнительной информации ознакомьтесь с <a "
-#~ "href=\"https://github.com/openwrt/packages/blob/master/net/adblock/files/"
-#~ "README.md\" target=\"_blank\" rel=\"noreferrer noopener\" >документацией</"
-#~ "a>"
-
-#~ msgid "Allow Local Client IPs"
-#~ msgstr "Разрешать локальные IP-адреса клиентов"
-
-#~ msgid ""
-#~ "Allow all requests of certain DNS clients based on their IP address (RPZ-"
-#~ "CLIENT-IP)."
-#~ msgstr ""
-#~ "Разрешать все запросы от определённых DNS-клиентов по их IP-адресу (RPZ-"
-#~ "CLIENT-IP)."
-
-#~ msgid "Block Local Client IPs"
-#~ msgstr "Блокировать локальные IP-адреса клиентов"
-
-#~ msgid ""
-#~ "Block all requests of certain DNS clients based on their IP address (RPZ-"
-#~ "CLIENT-IP)."
-#~ msgstr ""
-#~ "Блокировать все запросы от определённых DNS-клиентов по их IP-адресу (RPZ-"
-#~ "CLIENT-IP)."
-
-#~ msgid "Blocked DNS Requests"
-#~ msgstr ""
-#~ "Заблокировано <abbr title=\"Domain Name System\">DNS</abbr>-запросов"
-
-#~ msgid ""
-#~ "Builds an additional restrictive DNS blocklist to block access to all "
-#~ "domains except those listed in the allowlist. You can use this "
-#~ "restrictive blocklist e.g. for guest wifi or kidsafe configurations."
-#~ msgstr ""
-#~ "Создаёт дополнительный, более строгий список блокировок, запрещающий "
-#~ "доступ ко всем доменам, кроме разрешённых. Подходит для гостевого Wi-Fi "
-#~ "или родительского контроля."
-
-#~ msgid ""
-#~ "Enable a GeoIP map that shows the geographical location of the blocked "
-#~ "domains. This requires external requests to get the map tiles and "
-#~ "geolocation data."
-#~ msgstr ""
-#~ "Включите карту <abbr title=\"Geographic IP\">GeoIP</abbr>, которая "
-#~ "показывает географическое расположение заблокированных доменов (требует "
-#~ "внешних запросов)."
-
-#~ msgid "End Timestamp"
-#~ msgstr "Время окончания"
-
-#~ msgid "Firewall LAN source zones that should be forced locally."
-#~ msgstr ""
-#~ "Зоны источника LAN межсетевого экрана, которые должны принудительно "
-#~ "обрабатываться локально."
-
-#~ msgid "First instance (default)"
-#~ msgstr "Первый (по умолчанию)"
-
-#~ msgid "Forced Zones"
-#~ msgstr "Перенаправляемые зоны"
-
-#~ msgid "Jail Blocklist"
-#~ msgstr "Изолирующий список блокировок"
-
-#~ msgid "Jail Directory"
-#~ msgstr "Каталог изолирующего списка"
-
-#~ msgid "Space separated list of ports used by tcpdump."
-#~ msgstr "Список портов (через пробел), используемых 'tcpdump'."
-
-#~ msgid "Start Timestamp"
-#~ msgstr "Время начала"
-
-#~ msgid ""
-#~ "Target directory for the generated jail blocklist. If this directory "
-#~ "points to your DNS directory, the jail blocklist replaces your default "
-#~ "blocklist."
-#~ msgstr ""
-#~ "Целевой каталог для сгенерированного изолирующего списка блокировок. Если "
-#~ "указать здесь ваш основной каталог DNS, этот список заменит собой "
-#~ "стандартный."
-
-#~ msgid "Third instance"
-#~ msgstr "Третий"
-
-#~ msgid ""
-#~ "This tab shows the last generated DNS Report, press the 'Refresh' button "
-#~ "to get a current one."
-#~ msgstr ""
-#~ "На этой вкладке показан последний сгенерированный отчёт <abbr "
-#~ "title=\"Domain Name System\">DNS</abbr>. Нажмите кнопку 'Обновить' для "
-#~ "получения актуальных данных."
-
-#~ msgid "Total DNS Requests"
-#~ msgstr "Всего <abbr title=\"Domain Name System\">DNS</abbr>-запросов"
-
-#~ msgid "0.0.0.0<SPACE><DOMAIN>"
-#~ msgstr "0.0.0.0<SPACE><DOMAIN>"
-
-#~ msgid "127.0.0.1<SPACE><DOMAIN>"
-#~ msgstr "127.0.0.1<SPACE><DOMAIN>"
-
-#~ msgid "<ADBLOCK-PLUS>"
-#~ msgstr "<ADBLOCK-PLUS>"
-
-#~ msgid "<DOMAIN> excl. TLDs"
-#~ msgstr "<DOMAIN> Исключая домены верхнего уровня (TLD)"
-
-#~ msgid "<DOMAIN> incl. TLDs"
-#~ msgstr "<DOMAIN> Включая домены верхнего уровня (TLD)"
-
-#~ msgid "<DOMAIN>"
-#~ msgstr "<DOMAIN>"
-
-#~ msgid "<HTTP[S]-URL>"
-#~ msgstr "<HTTP[S]-URL>"
-
-#~ msgid "Firewall source zones that should be forced locally."
-#~ msgstr ""
-#~ "Зоны межсетевого экрана, которые должны быть принудительно обработаны "
-#~ "локально."
-
-#~ msgid "Map..."
-#~ msgstr "Карта..."
-
-#~ msgid ""
-#~ "Redirect all DNS queries from specified zones to the local DNS resolver, "
-#~ "applies to UDP and TCP protocol."
-#~ msgstr ""
-#~ "Перенаправлять все <abbr title=\"Domain Name System\">DNS</abbr>-запросы "
-#~ "из указанных зон на локальный <abbr title=\"Domain Name System\">DNS</"
-#~ "abbr>-сервер. Применяется для протоколов <abbr title=\"User Datagram "
-#~ "Protocol\">UDP</abbr> и <abbr title=\"Transmission Control "
-#~ "Protocol\">TCP</abbr>."
-
-#~ msgid "logread not found on system."
-#~ msgstr "logread не найден в системе."
-
-#~ msgid "Adblock Log"
-#~ msgstr "Журнал Adblock"
-
-#~ msgid "GeoIP Map is not enabled!"
-#~ msgstr "Карта GeoIP не включена!"
-
-#~ msgid "Base Temp Directory"
-#~ msgstr "Расположение временных файлов"
-
-#~ msgid ""
-#~ "Base temp directory for all adblock related runtime operations, e.g. "
-#~ "downloading, sorting, merging etc."
-#~ msgstr ""
-#~ "Базовый временный каталог для всех операций, связанных с adblock во время "
-#~ "выполнения, например, загрузки, сортировки, объединения и т.д."
-
-#~ msgid "Low Priority Service"
-#~ msgstr "Низкий приоритет службы"
-
-#~ msgid ""
-#~ "Reduce the priority of the adblock background processing to take fewer "
-#~ "resources from the system."
-#~ msgstr ""
-#~ "Понизить приоритет процесса блокировки рекламы для экономии ресурсов."
-
-#~ msgid "Run Utils"
-#~ msgstr "Рабочие утилиты"

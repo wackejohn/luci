@@ -6,6 +6,7 @@
 'require fs';
 'require rpc';
 'require firewall';
+'require ui';
 
 return baseclass.extend({
 	title: _('Wireless'),
@@ -72,8 +73,8 @@ return baseclass.extend({
 			uci.set('wireless', wifinet.sid, 'maclist', wifinet.maclist);
 
 			return uci.save()
-				.then(L.bind(L.ui.changes.init, L.ui.changes))
-				.then(L.bind(L.ui.changes.displayChanges, L.ui.changes));
+				.then(L.bind(ui.changes.init, ui.changes))
+				.then(L.bind(ui.changes.displayChanges, ui.changes));
 		}
 	},
 
@@ -177,7 +178,7 @@ return baseclass.extend({
 			E('div', { class: 'ifacebox-head center ' + (radio.isUp() ? 'active' : '') },
 				E('strong', radio.getName())),
 			E('div', { class: 'ifacebox-body left' }, [
-				L.itemlist(E('span'), [
+				ui.itemlist(E('span'), [
 					_('Type'), radio.getI18n().replace(/^Generic | Wireless Controller .+$/g, ''),
 					_('Bitrate'), rate ? '%d %s'.format(rate, _('Mbit/s')) : null,
 					_('Channel'), chan ? '%d (%.3f %s)'.format(chan, freq, _('GHz')) : null,
@@ -207,7 +208,7 @@ return baseclass.extend({
 			const hasWPS = L.hasSystemFeature('hostapd', 'wps');
 
 			for (let i = 0; i < radios_networks_hints.length; i++) {
-				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocList(), []).then(L.bind((net, list) => {
+				tasks.push(L.resolveDefault(radios_networks_hints[i].getAssocListWithSecurity(), []).then(L.bind((net, list) => {
 					net.assoclist = list.sort((a, b) => a.mac.localeCompare(b.mac));
 				}, this, radios_networks_hints[i])));
 
@@ -319,8 +320,11 @@ return baseclass.extend({
 						E('img', { 'src': L.resource('icons/wifi.svg'), 'style': 'width:32px;height:32px' }),
 						E('span', {}, [
 							' ', networks[i].getShortName(),
-							E('small', {}, [ ' (', networks[i].getIfname(), ')' ])
-						])
+							E('small', {}, [ ' (', networks[i].getIfname(), ')' ]),
+							bss.security ? E('br') : null,
+							bss.security ? E('small', [ `${bss.security.akm} · ${bss.security.pairwise_cipher}` +
+								(bss.security.auth_alg == 'ft' ? ` · ${_('FT roam')}` : '') ]) : null
+						].filter(Boolean))
 					]),
 					bss.mac,
 					hint,
@@ -365,7 +369,7 @@ return baseclass.extend({
 						assoclist.firstElementChild.appendChild(E('th', { 'class': 'th cbi-section-actions' }));
 
 					if (macfilter != null && macfilter != 'disable' && !maclist[bss.mac]) {
-						row.push(new L.ui.ComboButton('button', {
+						row.push(new ui.ComboButton('button', {
 								'addlist': macfilter == 'allow' ?  _('Add to Whitelist') : _('Add to Blacklist'),
 								'disconnect': _('Disconnect')
 							}, {

@@ -3,8 +3,7 @@
 
 'use strict';
 
-import { basename, mkstemp, popen } from 'fs';
-import { urldecode } from 'luci.http';
+import { basename, mkstemp, open, popen } from 'fs';
 
 // Decode a given string into arguments following shell quoting rules
 // [[abc\ def "foo\"bar" abc'def']] -> [[abc def]] [[foo"bar]] [[abcdef]]
@@ -43,7 +42,8 @@ function parse_args(str) {
 			const m = ismeta(byte);
 
 			if (esc) {
-				if (!m)
+				// Keep backslashes before ordinary characters inside quotes.
+				if (quote && !m && (quote != 34 || byte != 34))
 					push(res, 92);
 
 				push(res, byte);
@@ -117,19 +117,28 @@ function test_binary(str) {
 	return false;
 }
 
+function shellquote(v) {
+	return `'${replace(v, "'", "'\\''")}'`;
+}
+
 function parse_cmdline(cmdid, args) {
 	if (uci.get('luci', cmdid) == 'command') {
 		let cmd = uci.get_all('luci', cmdid);
-		let argv = parse_args(cmd?.command);
 
+		// Admin-configured command line: keep pipes working
+		let argv = map(parse_args(cmd?.command) ?? [],
+			v => match(v, /[^\w.\/|-]/) ? shellquote(v) : v);
+
+		// User-supplied arguments: always quote, never interpret
 		if (cmd?.param == '1') {
+			if (!length(args))
+				args = http.formvalue('args');
+
 			if (length(args))
-				push(argv, ...(parse_args(urldecode(args)) ?? []));
-			else if (length(args = http.formvalue('args')))
-				push(argv, ...(parse_args(args) ?? []));
+				push(argv, ...map(parse_args(args) ?? [], shellquote));
 		}
 
-		return map(argv, v => match(v, /[^\w.\/|-]/) ? `'${replace(v, "'", "'\\''")}'` : v);
+		return argv;
 	}
 }
 
@@ -137,6 +146,9 @@ function execute_command(callback, ...args) {
 	let argv = parse_cmdline(...args);
 
 	if (argv) {
+		// After a POST request stdin is closed. Take its descriptor, otherwise
+		// outfd becomes number 0 and a command with a pipe loses its output.
+		let nullfd = open('/dev/null');
 		let outfd = mkstemp();
 		let errfd = mkstemp();
 
@@ -148,6 +160,7 @@ function execute_command(callback, ...args) {
 		const stdout = outfd.read(1024 * 512) ?? '';
 		const stderr = errfd.read(1024 * 512) ?? '';
 
+		nullfd.close();
 		outfd.close();
 		errfd.close();
 

@@ -1,20 +1,14 @@
 'use strict';
 'require form';
 'require network';
-'require rpc';
 'require tools.widgets as widgets';
 'require view';
-
-const callHostHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getHostHints',
-	expect: { '': {} }
-});
+'require uci';
 
 return view.extend({
 	load() {
 		return Promise.all([
-			callHostHints(),
+			network.fetchHostHints(),
 		]);
 	},
 
@@ -67,7 +61,7 @@ return view.extend({
 		o.value('Normal', _('normal'));
 		o.value('Low', _('low'));
 
-		Object.values(L.uci.sections('qos', 'class')).forEach(function(val, index) {
+		Object.values(uci.sections('qos', 'class')).forEach(function(val, index) {
 			const n = val['.name'];
 			if (!n.endsWith('_down'))
 				o.value(n);

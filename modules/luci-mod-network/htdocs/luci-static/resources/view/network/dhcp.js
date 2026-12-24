@@ -11,23 +11,31 @@
 'require tools.widgets as widgets';
 'require tools.dhcp as dhcptools';
 
-const callDUIDHints = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getDUIDHints',
-	expect: { '': {} }
-});
-
-var callNetworkDevices = rpc.declare({
-	object: 'luci-rpc',
-	method: 'getNetworkDevices',
-	expect: { '': {} }
-});
-
 const listServices = rpc.declare({
 	object: 'service',
 	method: 'list',
 	expect: { '': {} }
 });
+
+function configureDnsmasqNetworkSelect(option) {
+	option.multiple = true;
+	option.nocreate = true;
+	option.keepunknown = true;
+	option.createlabel = _('custom');
+	// dnsmasq entries may be device names as well as UCI network names.
+	option.dropdownDatatype = 'list(string)';
+
+	option.formvalue = function(section_id) {
+		const selected = form.AbstractValue.prototype.formvalue.call(this, section_id);
+		if (selected == null)
+			return selected;
+
+		const configured = L.toArray(this.cfgvalue(section_id));
+		// The dropdown sorts its choices. Keep the UCI order of retained entries.
+		return configured.filter(name => selected.includes(name))
+			.concat(selected.filter(name => !configured.includes(name)));
+	};
+}
 
 /* Return a form element showing a lease table made by makeTable, filled by the poll in render() */
 function leaseStatus(makeTable, title, id) {
@@ -74,17 +82,8 @@ function calculateNetwork(addr, mask) {
 	];
 }
 
-function generateDnsmasqInstanceEntry(d) {
-	const idx = d['.index'], name = d['.name'], anon = d['.anonymous'];
-	const label = anon ? `dnsmasq[${idx}]` : name;
-	const parts = [`${idx} (${_('Name')}: ${label}`];
-	if (d.domain) parts.push(`${_('Domain')}: ${d.domain}`);
-	if (d.local) parts.push(`${_('Local')}: ${d.local}`);
-	return [name, parts.join(', ') + ')'];
-}
-
 function getDHCPPools() {
-	return uci.load('dhcp').then(function() {
+	return Promise.all([ uci.load('dhcp'), uci.load('network') ]).then(function() {
 		const tasks = [], pools = [];
 
 		for (const section of uci.sections('dhcp', 'dhcp')) {
@@ -92,11 +91,21 @@ function getDHCPPools() {
 				continue;
 
 			tasks.push(network.getNetwork(section.interface).then(L.bind(function(section_id, net) {
-				const cidr = net ? (net.getIPAddrs()[0] || '').split('/') : null;
+				/* fall back to the configured address if the interface is down */
+				let addr = net ? net.getIPAddrs()[0] : null;
 
-				if (cidr && cidr.length == 2) {
-					const net_mask = calculateNetwork(cidr[0], cidr[1]);
+				if (net && !addr) {
+					const ipaddr = L.toArray(uci.get('network', net.getName(), 'ipaddr'))[0];
+					const netmask = uci.get('network', net.getName(), 'netmask');
 
+					if (ipaddr)
+						addr = ipaddr.indexOf('/') > -1 ? ipaddr : (netmask ? '%s/%s'.format(ipaddr, netmask) : null);
+				}
+
+				const cidr = addr ? addr.split('/') : null;
+				const net_mask = cidr?.length === 2 ? calculateNetwork(cidr[0], cidr[1]) : null;
+
+				if (net_mask) {
 					pools.push({
 						section_id: section_id,
 						network: net_mask[0],
@@ -230,11 +239,11 @@ return view.extend({
 	load() {
 		return Promise.all([
 			network.getHostHints(),
-			callDUIDHints(),
+			dhcptools.getDUIDHints(),
 			getDHCPPools(),
 			network.getNetworks(),
 			network.fetchFingerprints(),
-			callNetworkDevices(),
+			network.fetchNetworkDevices(),
 			listServices(),
 		]);
 	},
@@ -248,7 +257,7 @@ return view.extend({
 		m = new form.Map('dhcp', _('DHCP'));
 		m.tabbed = true;
 
-		this.add_leases_cfg(m, hosts.hosts, duids, pools, macdata);
+		this.add_leases_cfg(m, hosts, duids, pools, macdata);
 
 		if (L.hasSystemFeature('dnsmasq'))
 			this.add_dnsmasq_cfg(m, networks, devices, services);
@@ -256,7 +265,9 @@ return view.extend({
 		if (L.hasSystemFeature('odhcpd'))
 			this.add_odhcpd_cfg(m);
 
-		return m.render().then(function(mapEl) {
+		return m.render().then(mapEl => {
+			this.openStaticLeaseFromURL(mapEl);
+
 			poll.add(function() {
 				return dhcptools.getLeases().then(function(leaseinfo) {
 					const leases4 = leaseinfo.dhcp_leases4;
@@ -284,6 +295,23 @@ return view.extend({
 
 			return mapEl;
 		});
+	},
+
+	/* "#host=<section>" (e.g. from the status page) opens that static lease */
+	openStaticLeaseFromURL(mapEl) {
+		const match = /^#host=([A-Za-z0-9_]+)$/.exec(location.hash);
+
+		if (!match)
+			return;
+
+		/* don't reopen it when the page is reloaded */
+		history.replaceState(null, '', location.pathname + location.search);
+
+		if (uci.get('dhcp', match[1])?.['.type'] != 'host')
+			return;
+
+		mapEl.querySelector('.cbi-tabmenu > [data-tab="__leases__"] > a')?.click();
+		requestAnimationFrame(() => this.staticLeases.renderMoreOptionsModal(match[1]));
 	},
 
 	add_dnsmasq_cfg(m, networks, devices, services) {
@@ -381,8 +409,7 @@ return view.extend({
 		o = s.taboption('devices', widgets.NetworkSelect, 'interface',
 			_('Listen interfaces'),
 			_('Listen only on the specified interfaces, and loopback if not excluded explicitly.'));
-		o.multiple = true;
-		o.nocreate = true;
+		configureDnsmasqNetworkSelect(o);
 
 		o = s.taboption('devices', widgets.IPSelect, 'listen_address',
 			_('Listen addresses'),
@@ -393,8 +420,7 @@ return view.extend({
 			_('Exclude interfaces'),
 			_('Do not listen on the specified interfaces.'));
 		o.loopback = true;
-		o.multiple = true;
-		o.nocreate = true;
+		configureDnsmasqNetworkSelect(o);
 		// End devices
 
 		// Begin logging
@@ -574,10 +600,10 @@ return view.extend({
 				_('Dnsmasq instance to which this boot section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
 			so.optional = true;
 
-			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+			for (const instance of uci.sections('dhcp', 'dnsmasq')) {
+				const [name, display_str] = dhcptools.generateDnsmasqInstanceEntry(instance);
 				so.value(name, display_str);
-			});
+			}
 		}
 		// End pxe_tftp
 
@@ -905,6 +931,7 @@ return view.extend({
 		ss.nodescriptions = true;
 		ss.max_cols = 8;
 		ss.modaltitle = _('Edit static lease');
+		this.staticLeases = ss;
 
 		so = ss.option(form.Value, 'name',
 			_('Hostname'),
@@ -928,37 +955,7 @@ return view.extend({
 		so.rmempty  = true;
 		so.cfgvalue = function(section) {
 			const macs = uci.get('dhcp', section, 'mac');
-			let formattedMacs;
-			let hint, entry;
-
-			if(!Array.isArray(macs)){
-				formattedMacs = expandAndFormatMAC(L.toArray(macs));
-			} else {
-				formattedMacs = expandAndFormatMAC(macs);
-			}
-
-			if (!macdata) {
-				return formattedMacs;
-			}
-
-
-			if (Array.isArray(formattedMacs)){
-				for (let mac in formattedMacs) {
-					entry = formattedMacs[mac].toLowerCase();
-					if (macdata[entry]) {
-						hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-						formattedMacs[mac] += ` (${hint})`;
-					}
-				}
-				return formattedMacs;
-			}
-
-			if (formattedMacs) {
-				entry = formattedMacs[0].toLowerCase();
-				hint = macdata[entry].vendor ? macdata[entry].vendor : null;
-				formattedMacs[0] += ` (${hint})`;
-			}
-			return formattedMacs;
+			return expandAndFormatMAC(L.toArray(macs));
 		};
 		so.validate = function(section_id, value) {
 			// check MAC isn't in use in other host entries
@@ -996,14 +993,19 @@ return view.extend({
 			}
 			return isValidMAC(value);
 		}
-		Object.keys(hosts).forEach(function(mac) {
-			let vendor;
-			const lower_mac = mac.toLowerCase();
-			if (macdata)
-				vendor = macdata[lower_mac] ? macdata[lower_mac].vendor : null;
-			const hint = vendor || hosts[mac].name || L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4)[0];
+		for (const [mac, name] of hosts.getMACHints()) {
+			const hint = [name, macdata?.[mac.toLowerCase()]?.vendor].filter(Boolean).join(', ');
 			so.value(mac, hint ? '%s (%s)'.format(mac, hint) : mac);
-		});
+		}
+		if (macdata) {
+			for (const host of uci.sections('dhcp', 'host')) {
+				for (const mac of expandAndFormatMAC(L.toArray(host.mac)) ?? []) {
+					const vendor = macdata[mac.toLowerCase()]?.vendor;
+					if (vendor && !so.keylist?.includes(mac))
+						so.value(mac, '%s (%s)'.format(mac, vendor));
+				}
+			}
+		}
 
 		/* MAC validity depends on the interfaces and the IPv4 address too */
 		const revalidateMAC = function(ev, section_id) {
@@ -1041,14 +1043,8 @@ return view.extend({
 
 			return _('The IP address is outside of any DHCP pool address range');
 		};
-		const ipaddrs = {};
-		Object.keys(hosts).forEach(function(mac) {
-			for (const ip of L.toArray(hosts[mac].ipaddrs || hosts[mac].ipv4))
-				ipaddrs[ip] = hosts[mac].name || mac;
-		});
-		L.sortedKeys(ipaddrs, null, 'addr').forEach(function(ipv4) {
-			o.value(ipv4, ipaddrs[ipv4] ? '%s (%s)'.format(ipv4, ipaddrs[ipv4]) : ipv4);
-		});
+		for (const [ipv4, hint] of hosts.getIPHints('ipv4'))
+			o.value(ipv4, '%s (%s)'.format(ipv4, hint));
 
 		so = ss.option(form.Value, 'leasetime',
 			_('Lease time'),
@@ -1104,10 +1100,15 @@ return view.extend({
 				_('Instance'),
 				_('Dnsmasq instance to which this DHCP host section is bound. If unspecified, the section is valid for all dnsmasq instances.'));
 			so.optional = true;
-			Object.values(L.uci.sections('dhcp', 'dnsmasq')).forEach(function(val, index) {
-				const [name, display_str] = generateDnsmasqInstanceEntry(val);
+			for (const instance of uci.sections('dhcp', 'dnsmasq')) {
+				const [name, display_str] = dhcptools.generateDnsmasqInstanceEntry(instance);
 				so.value(name, display_str);
-			});
+			}
+			// Without DHCP, dnsmasq only uses the lease for its DNS entry
+			if (!dnsmasq_dhcp) {
+				so.depends('dns', '1');
+				so.retain = true;
+			}
 		}
 
 		if (odhcpd_v4 || odhcpd_v6) {

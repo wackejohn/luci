@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-11-09 02:53+0000\n"
+"PO-Revision-Date: 2026-12-14 02:43+0000\n"
 "Last-Translator: Janderson Vieira Santos "
 "<ritew@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -12,11 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:975
 msgid "-- Please choose --"
-msgstr ""
+msgstr "-- Por favor, escolha --"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:477
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:488
@@ -139,7 +139,7 @@ msgstr "Permitido"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:973
 msgid "Allowlist Feed URLs"
-msgstr ""
+msgstr "URLs de Fontes da Lista de Permissão"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/allowlist.js:59
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/dnsreport.js:110
@@ -206,7 +206,7 @@ msgstr "Pesquisa em listas de bloqueio"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/dnsreport.js:627
 msgid "Blocklist Search..."
-msgstr "Pesquisando em listas de bloqueio.."
+msgstr "Pesquisar em listas de bloqueio..."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/blocklist.js:59
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/dnsreport.js:65
@@ -543,16 +543,16 @@ msgstr ""
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:641
 msgid "Entire interfaces or VLANs will be routed to the filtered DNS server."
 msgstr ""
-"Interfaces inteiras ou VLANs serão roteadas para o servidor DNS sem filtro."
+"Interfaces inteiras ou VLANs serão roteadas para o servidor DNS filtrado."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:550
 msgid "Entire interfaces or VLANs will be routed to the unfiltered DNS server."
 msgstr ""
-"Política de DNS Filtrado Externo (Desvio de DNS baseado em MAC/Interface)."
+"Interfaces inteiras ou VLANs serão roteadas para o servidor DNS sem filtro."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:971
 msgid "External Allowlist Feeds"
-msgstr ""
+msgstr "Fontes Externas de Lista de Permissão"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:904
 msgid "External Blocklist Feeds"
@@ -769,7 +769,7 @@ msgstr "Alvos de Filtro DNS de Interface"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:983
 msgid "Invalid URL format, only https URLs are allowed"
-msgstr ""
+msgstr "Formato de URL inválido, apenas URLs https são permitidas"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/feeds.js:231
 msgid "Invalid characters"
@@ -971,6 +971,8 @@ msgid ""
 "Plain domain lists, merged with the local allowlist. Allowlisted domains "
 "also cover their subdomains."
 msgstr ""
+"Listas simples de domínios, mescladas com a lista de permissão local. "
+"Domínios na lista de permissão também abrangem seus subdomínios."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:873
 msgid "Profile used by 'msmtp' for adblock notification E-Mails."
@@ -1314,7 +1316,7 @@ msgstr "Principais Domínios"
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:869
 msgid "Topic for adblock notification E-Mails."
 msgstr ""
-"Defina o assunto dos E-Mais que serão usados nas notificações do bloqueador "
+"Defina o assunto dos E-Mails que serão usados nas notificações do bloqueador "
 "de anúncios."
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/dnsreport.js:561
@@ -1398,7 +1400,7 @@ msgstr ""
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:770
 msgid "bind"
-msgstr "vincular"
+msgstr "bind"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:582
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:599
@@ -1421,7 +1423,7 @@ msgstr "dnsmasq"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:974
 msgid "hagezi Referral Allowlist"
-msgstr ""
+msgstr "Lista de Permissão de Referência hagezi"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:772
 msgid "kresd"
@@ -1453,268 +1455,4 @@ msgstr "smartdns"
 
 #: applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js:769
 msgid "unbound"
-msgstr "desvincular"
-
-#~ msgid "1Hosts List Selection"
-#~ msgstr "Seleção da Lista de Hosts"
-
-#~ msgid "Invalid input values, unable to save modifications."
-#~ msgstr ""
-#~ "Valores de entrada inválidos, não é possível salvar as modificações."
-
-#~ msgid "Upload of the custom feed file failed."
-#~ msgstr "O envio do arquivo de fonte personalizada falhou."
-
-#~ msgid "Clients"
-#~ msgstr "Clientes"
-
-#~ msgid "Count"
-#~ msgstr "Contagem"
-
-#~ msgid "Domains"
-#~ msgstr "Domínios"
-
-#~ msgid "Information"
-#~ msgstr "Informações"
-
-#~ msgid "Status / Version"
-#~ msgstr "Condição Geral / Versão"
-
-#~ msgid "Top Statistics"
-#~ msgstr "Principais estatísticas"
-
-#~ msgid "Blocklist Query"
-#~ msgstr "Consulta na Lista de Bloqueio"
-
-#~ msgid "Blocklist Query..."
-#~ msgstr "Pesquisando a Lista de Bloqueio..."
-
-#~ msgid "First instance"
-#~ msgstr "Primeira instância"
-
-#~ msgid "No Query results!"
-#~ msgstr "A Consulta Não Retornou Resultados!"
-
-#~ msgid "Query"
-#~ msgstr "Consulta"
-
-#~ msgid "Query active blocklists and backups for a specific domain."
-#~ msgstr ""
-#~ "Consulta as listas de bloqueios ativos e as cópias de segurança para um "
-#~ "domínio específico."
-
-#~ msgid "Second instance"
-#~ msgstr "Segunda instância"
-
-#~ msgid ""
-#~ "This tab displays the most recently generated DNS report. Use the "
-#~ "‘Refresh’ button to update it."
-#~ msgstr ""
-#~ "Esta aba exibe o relatório DNS gerado mais recentemente. Use o botão "
-#~ "'Atualizar' para atualizá-lo."
-
-#~ msgid ""
-#~ "IPv4 DNS resolver applied to MACs and interfaces using the filtered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Resolvedor DNS IPv4 aplicado a MACs e interfaces usando a política de DNS "
-#~ "filtrado."
-
-#~ msgid ""
-#~ "IPv4 DNS resolver applied to MACs and interfaces using the unfiltered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Resolvedor DNS IPv4 aplicado a MACs e interfaces usando a política de DNS "
-#~ "sem filtro."
-
-#~ msgid ""
-#~ "IPv6 DNS resolver applied to MACs and interfaces using the filtered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Resolvedor DNS IPv6 aplicado a MACs e interfaces usando a política de DNS "
-#~ "filtrado."
-
-#~ msgid ""
-#~ "IPv6 DNS resolver applied to MACs and interfaces using the unfiltered DNS "
-#~ "policy."
-#~ msgstr ""
-#~ "Resolvedor DNS IPv6 aplicado a MACs e interfaces usando a política de DNS "
-#~ "sem filtro."
-
-#~ msgid "Run Directories"
-#~ msgstr "Executar Diretórios"
-
-#~ msgid "Unable to parse the runtime information!"
-#~ msgstr "Não foi possível analisar as informações de tempo de execução!"
-
-#~ msgid ""
-#~ "Configuration of the adblock package to block ad/abuse domains by using "
-#~ "DNS. For further information %s"
-#~ msgstr ""
-#~ "Configuração do pacote adblock para bloquear domínios de anúncios/abuso "
-#~ "usando DNS. Para mais informações %s"
-
-#~ msgid "check the online documentation"
-#~ msgstr "verifique a documentação online"
-
-#~ msgid ""
-#~ "Configuration of the adblock package to block ad/abuse domains by using "
-#~ "DNS. For further information <a href=\"https://github.com/openwrt/"
-#~ "packages/blob/master/net/adblock/files/README.md\" target=\"_blank\" "
-#~ "rel=\"noreferrer noopener\" >check the online documentation</a>"
-#~ msgstr ""
-#~ "Configuração do pacote de adblock para bloquear domínios de anúncio/abuso "
-#~ "usando DNS. Para obter mais informações <a href=\"https://github.com/"
-#~ "openwrt/packages/blob/master/net/adblock/files/README.md\" "
-#~ "target=\"_blank\" rel=\"noreferrer noopener\" >verifique a documentação "
-#~ "on-line</a>"
-
-#~ msgid "Allow Local Client IPs"
-#~ msgstr "Permita os IPs dos clientes locais"
-
-#~ msgid ""
-#~ "Allow all requests of certain DNS clients based on their IP address (RPZ-"
-#~ "CLIENT-IP)."
-#~ msgstr ""
-#~ "Permitir todas as solicitações de determinados clientes DNS com base no "
-#~ "endereço IP (RPZ-CLIENT-IP)."
-
-#~ msgid "Block Local Client IPs"
-#~ msgstr "Bloqueie os IPs dos clientes locais"
-
-#~ msgid ""
-#~ "Block all requests of certain DNS clients based on their IP address (RPZ-"
-#~ "CLIENT-IP)."
-#~ msgstr ""
-#~ "Bloquear todas as solicitações de determinados clientes DNS com base no "
-#~ "endereço IP (RPZ-CLIENT-IP)."
-
-#~ msgid "Blocked DNS Requests"
-#~ msgstr "Requisições bloqueadas do DNS"
-
-#~ msgid ""
-#~ "Builds an additional restrictive DNS blocklist to block access to all "
-#~ "domains except those listed in the allowlist. You can use this "
-#~ "restrictive blocklist e.g. for guest wifi or kidsafe configurations."
-#~ msgstr ""
-#~ "Cria uma lista de bloqueio DNS mais restrita, permitindo acesso apenas "
-#~ "aos domínios autorizados. Útil para redes de convidados ou para proteger "
-#~ "crianças na internet."
-
-#~ msgid ""
-#~ "Enable a GeoIP map that shows the geographical location of the blocked "
-#~ "domains. This requires external requests to get the map tiles and "
-#~ "geolocation data."
-#~ msgstr ""
-#~ "Mostra um mapa com a localização dos domínios bloqueados (GeoIP). Requer "
-#~ "acesso externo para carregar os dados do mapa."
-
-#~ msgid "End Timestamp"
-#~ msgstr "Fim da marca temporal"
-
-#~ msgid "Firewall LAN source zones that should be forced locally."
-#~ msgstr "Zonas de origem LAN do firewall que devem ser forçadas localmente."
-
-#~ msgid "First instance (default)"
-#~ msgstr "Primeira instância (padrão)"
-
-#~ msgid "Forced Zones"
-#~ msgstr "Zonas Impostas"
-
-#~ msgid "Jail Blocklist"
-#~ msgstr "Lista de bloqueio restrita"
-
-#~ msgid "Jail Directory"
-#~ msgstr "Diretório Prisional"
-
-#~ msgid "Space separated list of ports used by tcpdump."
-#~ msgstr "Lista separada por espaço das portas utilizadas pelo tcpdump."
-
-#~ msgid "Start Timestamp"
-#~ msgstr "Início da marca temporal"
-
-#~ msgid ""
-#~ "Target directory for the generated jail blocklist. If this directory "
-#~ "points to your DNS directory, the jail blocklist replaces your default "
-#~ "blocklist."
-#~ msgstr ""
-#~ "Diretório destino para a lista de bloqueio restrita gerada. Se esse "
-#~ "diretório for o mesmo do seu DNS, a lista restrita substituirá a lista "
-#~ "padrão."
-
-#~ msgid "Third instance"
-#~ msgstr "Terceira instância"
-
-#~ msgid ""
-#~ "This tab shows the last generated DNS Report, press the 'Refresh' button "
-#~ "to get a current one."
-#~ msgstr ""
-#~ "Esta guia mostra o último relatório gerado do DNS, clique no botão "
-#~ "'Atualizar' para obter o mais atual."
-
-#~ msgid "Total DNS Requests"
-#~ msgstr "Total das solicitações do DNS"
-
-#~ msgid "0.0.0.0<SPACE><DOMAIN>"
-#~ msgstr "0.0.0.0<SPACE><DOMAIN>"
-
-#~ msgid "127.0.0.1<SPACE><DOMAIN>"
-#~ msgstr "127.0.0.1<SPACE><DOMAIN>"
-
-#~ msgid "<ADBLOCK-PLUS>"
-#~ msgstr "<ADBLOCK-PLUS>"
-
-#~ msgid "<DOMAIN> excl. TLDs"
-#~ msgstr "<DOMAIN> exc. TLDs"
-
-#~ msgid "<DOMAIN> incl. TLDs"
-#~ msgstr "<DOMAIN> incl. TLDs"
-
-#~ msgid "<DOMAIN>"
-#~ msgstr "<DOMAIN>"
-
-#~ msgid "<HTTP[S]-URL>"
-#~ msgstr "<HTTP[S]-URL>"
-
-#~ msgid "Firewall source zones that should be forced locally."
-#~ msgstr "Zonas de origem do firewall que devem ser imposta localmente."
-
-#~ msgid "Map..."
-#~ msgstr "Mapa..."
-
-#~ msgid ""
-#~ "Redirect all DNS queries from specified zones to the local DNS resolver, "
-#~ "applies to UDP and TCP protocol."
-#~ msgstr ""
-#~ "Redirecione todas as consultas DNS das zonas especificadas para o "
-#~ "resolvedor do DNS local, aplica-se ao protocolo UDP e TCP."
-
-#~ msgid "logread not found on system."
-#~ msgstr "logread não encontrado no sistema."
-
-#~ msgid "GeoIP Map is not enabled!"
-#~ msgstr "O Mapa GeoIP não está ativado!"
-
-#~ msgid "Base Temp Directory"
-#~ msgstr "Diretório Base Temporário"
-
-#~ msgid ""
-#~ "Base temp directory for all adblock related runtime operations, e.g. "
-#~ "downloading, sorting, merging etc."
-#~ msgstr ""
-#~ "Diretório temporário base para todas as operações em tempo de execução "
-#~ "relacionadas ao bloqueador de anúncios, por exemplo, download, ordenação, "
-#~ "mesclagem, etc."
-
-#~ msgid "Low Priority Service"
-#~ msgstr "Serviço de Baixa Prioridade"
-
-#~ msgid ""
-#~ "Reduce the priority of the adblock background processing to take fewer "
-#~ "resources from the system."
-#~ msgstr ""
-#~ "Reduzir a prioridade do processamento em segundo plano do bloqueador de "
-#~ "anúncios para consumir menos recursos do sistema."
-
-#~ msgid "Run Utils"
-#~ msgstr "Executar Utilitários"
+msgstr "unbound"

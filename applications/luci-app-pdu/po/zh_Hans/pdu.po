@@ -521,3 +521,15 @@ msgstr "电压趋势"
 
 msgid "Collecting history samples (every 30s)..."
 msgstr "正在采集历史采样点（每 30 秒一个点）..."
+
+msgid "Configure Modbus RTU serial bus, alarm thresholds, relay boards, per-outlet timers, and front-panel ST7789V LCD."
+msgstr "配置内部 Modbus RTU 串口、告警阈值、继电器子板、每路插座延时参数及前面板 ST7789V 屏幕。"
+
+msgid "LCD Language"
+msgstr "屏幕显示语言"
+
+msgid "Chinese (中文)"
+msgstr "中文"
+
+msgid "English"
+msgstr "English"
